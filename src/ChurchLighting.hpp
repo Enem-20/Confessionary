@@ -44,7 +44,7 @@ class ChurchLighting {
     bool load(Batch& batch) {
         return field_.load(batch, vision.angle, vision.radius, vision.near, vision.peripheral);
     }
-    void aim(Point p, const Alpha::Engine::CameraFollow2D& camera, Region area, Point aim,
+    void aim(Point p, const Alpha::Engine::CameraProjection2D& camera, Region area, Point aim,
              Alpha::Engine::PointerInput input, bool tracking) {
         Point origin = p + Point{0, vision.eye};
         lantern_ = p + Point{0, .45f};
@@ -65,7 +65,7 @@ class ChurchLighting {
     bool left() const { return direction_.x < 0; }
     bool visible(Point p) const { return field_.visible(p); }
     static unsigned tint(unsigned color) { return decltype(field_)::tint(color, 0x8e849e); }
-    bool draw(Batch& batch, Region area, const Alpha::Engine::CameraFollow2D& camera, float faith,
+    bool draw(Batch& batch, Region area, const Alpha::Engine::CameraProjection2D& camera, float faith,
               float brightness, float time, auto&& actors) {
         if (faith_ != faith || brightness_ != brightness) {
             field_.clear();

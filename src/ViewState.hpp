@@ -4,7 +4,7 @@
 
 namespace Gameplay {
 struct ViewState {
-    Alpha::Engine::CameraFollow2D view;
+    Alpha::Engine::CameraProjection2D view;
     unsigned background{};
     int camera{-1}, player{}, priority{};
     float originY{120}, cameraZ{}, fov{}, time{};

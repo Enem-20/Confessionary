@@ -6,7 +6,7 @@
 namespace Gameplay {
 struct Procession {
     using Batch = Alpha::Engine::SpriteBatch2D;
-    static bool draw(Batch& batch, Region v, const Alpha::Engine::CameraFollow2D& camera,
+    static bool draw(Batch& batch, Region v, const Alpha::Engine::CameraProjection2D& camera,
                      const ChurchLighting& lights, const Service& game, Batch::Image sheet, bool visitors,
                      auto&& players) {
         bool ok = true;

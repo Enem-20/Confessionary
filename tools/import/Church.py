@@ -124,7 +124,8 @@ def build(compiler):
                       component('PlayerBody', width=.44, height=.44, radius=.22,
                                 offsetX=x-(round(160+x*10)-160)/10,
                                 offsetY=y-(155-round(155-(y+17/16)*10))/10),
-                      component('CameraFollower', mode=f['followType'], deadZone=f['quadSideRelative'] * 2),
+                      component('CameraFollower', mode=f['followType'], deadZone=f['quadSideRelative'] * 2,
+                                smoothSpeed=5, deadZoneSpeed=1),
                       component('Vision', angle=v['_angle'], radius=v['_range'], near=v['_near'],
                                 peripheral=v['_peripheral'], eye=v['_offset']['y'])]
             w, h, y, order = 26/16, 36/16, y+17/16, 25

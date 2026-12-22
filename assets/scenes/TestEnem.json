@@ -301,6 +301,14 @@
             {
               "name": "deadZone",
               "value": 0.560062
+            },
+            {
+              "name": "smoothSpeed",
+              "value": 5
+            },
+            {
+              "name": "deadZoneSpeed",
+              "value": 1
             }
           ]
         },

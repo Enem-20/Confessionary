@@ -161,7 +161,8 @@ def samples(source, dest, compiler):
                         z = target['Transform']['m_LocalPosition']['z']
                         depth = abs(z - transform['m_LocalPosition']['z'])
                         zone *= abs(z) / max(depth, .001)
-                    parts.append(component('CameraFollower', mode=script['followType'], deadZone=zone))
+                    parts.append(component('CameraFollower', mode=script['followType'], deadZone=zone,
+                                smoothSpeed=5, deadZoneSpeed=1))
                 if '_selectionMode' in script:
                     parts.append(component('Interactor', mode=script['_selectionMode'], radius=script['_interactionRange']))
                 if 'waypoints' in script:

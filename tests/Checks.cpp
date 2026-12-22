@@ -1,3 +1,4 @@
+#include "CameraFollow.hpp"
 #include "Service.hpp"
 #include "PortableContracts.hpp"
 #include <Alpha/Engine/Visibility2D.hpp>
@@ -345,7 +346,35 @@ bool serviceFlow() {
     return game.round == 2 && game.position == 1 && game.spirit.effects.size() == 3;
 }
 
+bool cameraFollow() {
+    using Alpha::Engine::Point2D;
+    Alpha::Engine::CameraProjection2D view;
+    Components::CameraFollower settings;
+    followCamera(view, {6, -4}, settings, .25f);
+    if (view.centre != Point2D{}) return false;
+    followCamera(view, {8, 4}, settings, .25f);
+    if (view.centre != Point2D{2, 1}) return false;
+    settings.deadZoneSpeed = 2;
+    followCamera(view, {2, -7}, settings, .25f);
+    if (view.centre != Point2D{2, -3}) return false;
+    settings.mode = 1;
+    followCamera(view, {4, -1}, settings, .1f);
+    if (view.centre != Point2D{3, -2}) return false;
+    settings.smoothSpeed = 2;
+    followCamera(view, {5, 0}, settings, .25f);
+    if (view.centre != Point2D{4, -1}) return false;
+    followCamera(view, {8, 0}, settings, 2);
+    if (view.centre != Point2D{8, 0}) return false;
+    settings.mode = 0;
+    followCamera(view, {1, 2}, settings, 0);
+    return view.centre == Point2D{1, 2};
+}
+
 int main() {
+    if (!cameraFollow()) {
+        std::puts("Camera follow test failed");
+        return 3;
+    }
     if (!portableContracts() || !visibility() || !serviceFlow()) {
         std::puts("Church service failed");
         return 5;

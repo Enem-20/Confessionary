@@ -21,6 +21,7 @@ struct Movement {
 struct CameraFollower {
     int mode{2};
     float deadZone{.5f};
+    float smoothSpeed{5}, deadZoneSpeed{1};
 };
 
 struct Spirituality {

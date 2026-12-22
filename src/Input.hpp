@@ -4,7 +4,7 @@
 #include "components/Church.hpp"
 #include "components/Prototype.hpp"
 #include <Alpha/Engine/Controller2D.hpp>
-#include <Alpha/Engine/CameraFollow2D.hpp>
+#include <Alpha/Engine/CameraProjection2D.hpp>
 #include "Commands.hpp"
 #include <Alpha/Engine/Display2D.hpp>
 #if ALPHA_GAME_OPTIONAL_SCENES

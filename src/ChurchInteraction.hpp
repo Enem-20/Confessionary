@@ -10,7 +10,7 @@ struct ChurchInteraction {
     unsigned nearby{};
     bool clean{}, reachable{};
 
-    void update(Service& service, Point p, const Alpha::Engine::CameraFollow2D& camera, Region area,
+    void update(Service& service, Point p, const Alpha::Engine::CameraProjection2D& camera, Region area,
                 Alpha::Engine::PointerInput pointer, auto&& visible) {
         reachable = booth.distance(p) <= range;
         nearby = 0;

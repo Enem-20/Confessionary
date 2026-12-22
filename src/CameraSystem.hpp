@@ -1,5 +1,6 @@
 #pragma once
 
+#include "CameraFollow.hpp"
 #include "ViewState.hpp"
 #include "ServiceState.hpp"
 
@@ -23,7 +24,8 @@ struct CameraSystem {
         auto* follower = player->getComponent<Components::CameraFollower>();
         if (!follower) follower = camera->getComponent<Components::CameraFollower>();
         if (follower) {
-            world.view.follow(state.service().inside ? state.booth : actor->position(), *follower, dt);
+            followCamera(world.view, state.service().inside ? state.booth : actor->position(),
+                         *follower, dt);
             world.place(*camera, world.view.centre);
         }
         return {};
