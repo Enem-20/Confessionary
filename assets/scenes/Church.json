@@ -331,6 +331,47 @@
       "material": "materials/BackWall.mat",
       "components": [
         {
+          "type": "WindowLight",
+          "fields": [
+            {
+              "name": "x",
+              "value": -6.5
+            },
+            {
+              "name": "y",
+              "value": -2.3
+            },
+            {
+              "name": "spacing",
+              "value": 5
+            },
+            {
+              "name": "width",
+              "value": 1.25
+            },
+            {
+              "name": "slope",
+              "value": 1.2
+            },
+            {
+              "name": "drop",
+              "value": 8
+            },
+            {
+              "name": "intensity",
+              "value": 0.86
+            },
+            {
+              "name": "height",
+              "value": 2.8
+            },
+            {
+              "name": "openingMask",
+              "value": 11
+            }
+          ]
+        },
+        {
           "type": "TraceSite",
           "fields": [
             {

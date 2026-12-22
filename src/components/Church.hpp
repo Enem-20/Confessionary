@@ -34,6 +34,13 @@ struct Service {
     int streak{3};
     float chance{.65f}, reach{2.2f}, brightness{2.25f};
 };
+struct WindowLight {
+    float x{}, y{}, spacing{5}, width{1.25f};
+    float slope{1.2f}, drop{8}, intensity{.75f};
+    float height{2.8f};
+    int openingMask{1};
+};
+
 struct Vision {
     float angle{105}, radius{10}, near{2}, peripheral{.36f}, eye{.3f};
 };

@@ -153,6 +153,9 @@ def build(compiler):
             points = o['EdgeCollider2D']['m_Points']
             shape = ',\n'.join('    {%sf, %sf}' % xy(pt) for pt in points)
             (dest / 'Boundary.inc').write_text(shape + '\n')
+        if name == 'BackWall':
+            parts.append(component('WindowLight', x=-6.5, y=-2.3, spacing=5, width=1.25,
+                                   slope=1.2, drop=8, intensity=.86, height=2.8, openingMask=11))
         if name == 'booth':
             parts.append(component('Interactive', range=1.9))
         if name == 'Church service':

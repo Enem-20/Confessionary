@@ -13,7 +13,7 @@ class ChurchLighting {
         int seed;
     };
     Alpha::Engine::GameList<Candle, capacity> candles_;
-    Alpha::Engine::SceneLights2D<capacity + 2> field_;
+    Alpha::Engine::SceneLights2D<capacity + 2>::WithShaftCapacity<24> field_;
     Point direction_{-1, 0}, pointer_{}, lantern_{};
     bool usingStick_{};
     float faith_{-1}, brightness_{-1};
@@ -30,7 +30,19 @@ class ChurchLighting {
         booth = point;
     }
     bool bind(Alpha::Engine::GameObject& obj, Point position) {
-
+        if (auto* window = obj.getComponent<Components::WindowLight>()) {
+            auto sill = position + Point{window->x, window->y};
+            const float pane = window->width / 3;
+            for (unsigned mask = unsigned(std::max(0, window->openingMask)); mask; mask >>= 1) {
+                if (mask & 1)
+                    for (int i = -1; i <= 1; ++i)
+                        if (!field_.shaft({sill + Point{i * pane, 0}, window->slope, window->drop,
+                                           pane * .37f, window->intensity * (i == 0 ? 1.f : .82f),
+                                           0xbadfff, window->height}))
+                            return false;
+                sill.x += window->spacing;
+            }
+        }
         if (auto* candle = obj.getComponent<Components::Candle>()) {
             Point offset =
                 obj.getComponent<Components::Relic>() ? Point{-.5f / 16, 6.5f / 16} : Point{0, 13.5f / 16};
@@ -58,7 +70,7 @@ class ChurchLighting {
         if (tracking && !usingStick_ && input.hover && area.hit(pointer.x, pointer.y)) {
             auto at = camera.project(origin, area.x, area.y, area.w, area.h);
             Point delta{pointer.x - at.x, at.y - pointer.y};
-            if (delta.dot(delta) > .01f) direction_ = delta.limit(1);
+            if (delta.dot(delta) > 1.f) direction_ = delta * (1.f / delta.length());
         }
         field_.aim(origin, direction_);
     }
@@ -68,22 +80,20 @@ class ChurchLighting {
     bool draw(Batch& batch, Region area, const Alpha::Engine::CameraProjection2D& camera, float faith,
               float brightness, float time, auto&& actors) {
         if (faith_ != faith || brightness_ != brightness) {
-            field_.clear();
+            field_.clearSources();
             for (auto& c : candles_)
-                if (!field_.add(c.at, 0xff6117, c.intensity * brightness * (.95f + 1.2f * faith), 4.8f, 0, {},
+                if (!field_.add(c.at, 0xff802e, c.intensity * brightness * (.76f + .95f * faith), 4.8f, 0, {},
                                 -1, {0xf4a747, 0xffdb73, c.intensity, float(c.seed)}))
                     return false;
-            if (!field_.add(booth + Point{.35f, -1.35f}, 0xff9c5c, brightness * (.95f + .6f * faith), 4.5f,
-                            .9f) ||
-                !field_.add({-4.3f, 8.5f}, 0x4d8cff, brightness * .65f, 12, 0, Point{.45f, -1}.limit(1),
-                            .968f))
+            if (!field_.add(booth + Point{.35f, -1.35f}, 0xff9c5c, brightness * (.64f + .4f * faith), 4.5f,
+                            .9f))
                 return false;
             faith_ = faith;
             brightness_ = brightness;
         }
         float a = brightness * (.12f + .16f * faith);
         return field_.draw(batch, area, camera, {.32f * a, .46f * a, .85f * a}, lantern_, 0x887451,
-                           brightness * (.24f + .2f * faith), brightness * 1.35f, time, actors);
+                           brightness * (.24f + .2f * faith), brightness * .88f, time, actors);
     }
 };
 }
