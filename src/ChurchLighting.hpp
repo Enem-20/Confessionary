@@ -7,6 +7,23 @@ namespace Gameplay {
 class ChurchLighting {
     using Batch = Alpha::Engine::SpriteBatch2D;
     static constexpr unsigned capacity = Alpha::Engine::GameLimits::objects;
+    struct Style {
+        float brightness, faith, time;
+        Alpha::Engine::Vec3 ambient() const {
+            float a = brightness * (.12f + .16f * faith);
+            return {.32f * a, .46f * a, .85f * a};
+        }
+        float overlayFrame() const { return std::floor(time * 20.f); }
+        float lanternStrength() const { return brightness * .88f; }
+        unsigned coneColor() const { return 0x887451; }
+        float coneGain() const { return brightness * (.24f + .2f * faith); }
+        struct Dust {
+            unsigned count = 7;
+            float speed = .014f, variation = .018f, drift = .51f, shimmer = 1.4f;
+            float size = .075f, spread = .065f, brightness = 230.f;
+        };
+        Dust dust() const { return {}; }
+    };
     struct Candle {
         Point at;
         float intensity;
@@ -38,7 +55,7 @@ class ChurchLighting {
                     for (int i = -1; i <= 1; ++i)
                         if (!field_.shaft({sill + Point{i * pane, 0}, window->slope, window->drop,
                                            pane * .37f, window->intensity * (i == 0 ? 1.f : .82f),
-                                           0xbadfff, window->height}))
+                                           0xbadfff, window->height, static_cast<unsigned short>(i + 1), 3}))
                             return false;
                 sill.x += window->spacing;
             }
@@ -91,9 +108,7 @@ class ChurchLighting {
             faith_ = faith;
             brightness_ = brightness;
         }
-        float a = brightness * (.12f + .16f * faith);
-        return field_.draw(batch, area, camera, {.32f * a, .46f * a, .85f * a}, lantern_, 0x887451,
-                           brightness * (.24f + .2f * faith), brightness * .88f, time, actors);
+        return field_.draw(batch, area, camera, lantern_, Style{brightness, faith, time}, actors);
     }
 };
 }
