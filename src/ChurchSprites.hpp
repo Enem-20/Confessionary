@@ -48,7 +48,7 @@ class ChurchSprites {
         float stride{};
         bool left{};
     };
-    SceneList<Character, "Movement"> characters_;
+    Scenes::Storage::List<Character, "Movement"> characters_;
     Batch batch_;
     Batch::Image relic_[2]{}, sheet_;
     Alpha::Engine::GameList<Item, Alpha::Engine::GameLimits::objects> items_;

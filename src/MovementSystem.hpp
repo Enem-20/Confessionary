@@ -1,12 +1,8 @@
 #pragma once
 
 #include "ViewSystem.hpp"
-#include "SceneList.hpp"
-#if !ALPHA_PS1
-#include <deque>
-#endif
 #if ALPHA_GAME_OPTIONAL_SCENES
-#include "PathSystem.hpp"
+#include "systems/optional/PathSystem.hpp"
 #endif
 
 namespace Gameplay {
@@ -39,27 +35,14 @@ struct MovementSystem {
             player = binding ? binding->player : -1;
         }
     };
-#if ALPHA_PS1
-    SceneList<Actor, "Movement"> actors;
-#else
-    std::deque<Actor> actors;
-    std::vector<Actor*> byIndex;
-#endif
+    Scenes::Storage::Indexed<Actor, "Movement"> actors;
     bool pathsPresent{}, otherBodies{};
 
-    Actor* find(unsigned index) {
-#if ALPHA_PS1
-        for (auto& actor : actors)
-            if (actor.index == index) return &actor;
-        return nullptr;
-#else
-        return index < byIndex.size() ? byIndex[index] : nullptr;
-#endif
-    }
+    Actor* find(unsigned index) { return actors.find(index); }
     Status attach(Scenes& scenes, unsigned i, Object& obj, Point origin) {
         if (obj.getComponent<Components::RigidBody2D>())
             return fail("Movement and RigidBody2D cannot own the same body");
-        if (actors.size() == actors.max_size()) return fail("Movement storage exhausted");
+        if (actors.full()) return fail("Movement storage exhausted");
         Actor actor;
         actor.index = i;
         actor.bind(obj);
@@ -77,11 +60,7 @@ struct MovementSystem {
         if (!actor.controller.spawn(scenes.physics.plane(), actor.anchor(obj), size))
             return fail("Cannot create movement body");
         if (auto* offset = obj.getComponent<Components::SpriteOffset>()) actor.depth = offset->z;
-        actors.push_back(actor);
-#if !ALPHA_PS1
-        if (i >= byIndex.size()) byIndex.resize(i + 1);
-        byIndex[i] = &actors.back();
-#endif
+        if (!actors.append(actor)) return fail("Movement storage exhausted");
         return {};
     }
     Actor* focus(int player) {

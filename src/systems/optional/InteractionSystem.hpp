@@ -47,6 +47,7 @@ class InteractionSystem {
     }
 
   public:
+    static constexpr int order = 30;
     using Dependencies = Uses<ViewSystem, MovementSystem, DialogueSystem>;
     Status start(Runtime& runtime, Scenes& scenes, ViewSystem&, MovementSystem& movement, DialogueSystem&) {
         for (auto& actor : movement.actors) {

@@ -18,8 +18,8 @@ struct ServiceSystem {
         float range;
         unsigned session;
     };
-    SceneList<Session, "Service"> sessions;
-    SceneList<Booth, "Interactive"> booths;
+    Scenes::Storage::List<Session, "Service"> sessions;
+    Scenes::Storage::List<Booth, "Interactive"> booths;
     ChurchInteraction interaction;
     Point booth{};
     unsigned current{};

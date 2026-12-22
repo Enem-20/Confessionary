@@ -1,11 +1,7 @@
 #pragma once
 
-#include "CameraSystem.hpp"
-#include "ConfessionSystem.hpp"
-#if ALPHA_GAME_OPTIONAL_SCENES
-#include "LayerSystem.hpp"
-#include "InteractionSystem.hpp"
-#endif
+#include "Input.hpp"
+#include <GameSystems.hpp>
 
 namespace Gameplay {
 struct Settings {
@@ -18,14 +14,5 @@ struct Settings {
     static constexpr auto sceneVariable = "CONFESSIONARY_SCENE";
 };
 
-using Game = Alpha::Engine::Game::SceneApplication<Scenes, Input, Settings,
-    ViewSystem,
-#if ALPHA_GAME_OPTIONAL_SCENES
-    PathSystem,
-#endif
-    MovementSystem, ServiceSystem, CameraSystem, VisionSystem, SpriteSystem,
-#if ALPHA_GAME_OPTIONAL_SCENES
-    LayerSystem, DialogueSystem, InteractionSystem,
-#endif
-    ConfessionSystem>;
+using Game = Alpha::Engine::Game::RegisteredApplication<Scenes, Input, Settings, GameSystems>;
 }

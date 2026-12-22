@@ -6,6 +6,7 @@
 
 namespace Gameplay {
 struct ConfessionSystem {
+    static constexpr int order = 40;
     using Dependencies = Uses<ViewSystem, MovementSystem, ServiceSystem, VisionSystem, SpriteSystem>;
     ConfessionView hud;
 

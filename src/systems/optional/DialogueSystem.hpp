@@ -5,6 +5,7 @@
 
 namespace Gameplay {
 struct DialogueSystem {
+    static constexpr int order = 10;
     using Dependencies = Uses<ViewSystem>;
     struct Conversation {
         Alpha::Engine::UI::DialogueView panel;
@@ -58,7 +59,7 @@ struct DialogueSystem {
         }
         return {};
     }
-    Status draw(Runtime& runtime, Scenes& scenes, ViewSystem&) {
+    Status paint(Runtime& runtime, Scenes& scenes) {
         if (!viewport && conversations.empty()) return {};
         auto area = bounds(runtime, scenes);
         if (area.w < 2 || area.h < 2) return {};

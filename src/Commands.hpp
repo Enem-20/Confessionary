@@ -1,11 +1,7 @@
 #pragma once
 
-#include <Alpha/Engine/PlayerInput2D.hpp>
 #include <Alpha/Engine/DialogueInput.hpp>
-
-#if !ALPHA_PS1
-#include <map>
-#endif
+#include <Alpha/Engine/PlayerPorts.hpp>
 
 namespace Gameplay {
 struct PlayerCommands {
@@ -60,28 +56,8 @@ struct PlayerCommands {
 };
 
 struct Commands {
-    struct Port {
-        Alpha::Engine::PlayerInput2D device;
-        PlayerCommands commands;
-        bool active{};
-    };
-#if ALPHA_PS1
-    Port ports[2]{};
-#else
-    Port primary;
-    std::map<int, Port> ports;
-#endif
+    Alpha::Engine::PlayerPorts<PlayerCommands> players;
     int scene{-1};
-
-    const PlayerCommands& forPlayer(int player) const {
-        static constexpr PlayerCommands idle{};
-#if ALPHA_PS1
-        return unsigned(player) < 2 ? ports[player].commands : idle;
-#else
-        if (player == 0) return primary.commands;
-        auto it = ports.find(player);
-        return it != ports.end() && it->second.active ? it->second.commands : idle;
-#endif
-    }
+    const PlayerCommands& forPlayer(int player) const { return players.forPlayer(player); }
 };
 }

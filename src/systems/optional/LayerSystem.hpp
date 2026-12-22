@@ -181,7 +181,7 @@ class LayerSystem {
             auto c = world.view.projectAt(p, item.z, world.cameraZ, world.fov, v.x, v.y, v.w, v.h);
             auto* material = obj->getComponent<Material>();
             unsigned tint = obj->getComponent<Components::LitSprite>() ? lighting_.colorAt(p) : 0xffffff;
-#if ALPHA_EDITOR || ALPHA_SCENE_SPRITES
+#if ALPHA_SCENE_SPRITES
             if (auto* clip = scenes.spriteClip(item.index)) {
                 auto frame = clip->settings.index(clip->count,world.time);
                 float scale = unit*.1f;

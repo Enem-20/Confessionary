@@ -6,7 +6,7 @@
 
 namespace Gameplay {
 namespace Clips {
-#include "../assets/Clips.inc"
+#include "../../../assets/Clips.inc"
 }
 
 struct PathSystem {

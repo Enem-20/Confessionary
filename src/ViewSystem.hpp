@@ -11,6 +11,7 @@ using Alpha::Engine::fail;
 using Alpha::Engine::Game::Uses;
 
 struct ViewSystem {
+    static constexpr int order = -1;
     Alpha::Engine::CameraFollow2D view;
     unsigned background{};
     int camera{-1}, player{}, priority{};
