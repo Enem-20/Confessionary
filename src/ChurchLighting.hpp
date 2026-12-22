@@ -1,0 +1,89 @@
+#pragma once
+
+#include "Input.hpp"
+#include <Alpha/Engine/SceneLights2D.hpp>
+
+namespace Gameplay {
+class ChurchLighting {
+    using Batch = Alpha::Engine::SpriteBatch2D;
+    static constexpr unsigned capacity = Alpha::Engine::GameLimits::objects;
+    struct Candle {
+        Point at;
+        float intensity;
+        int seed;
+    };
+    Alpha::Engine::GameList<Candle, capacity> candles_;
+    Alpha::Engine::SceneLights2D<capacity + 2> field_;
+    Point direction_{-1, 0}, pointer_{}, lantern_{};
+    bool usingStick_{};
+    float faith_{-1}, brightness_{-1};
+
+  public:
+    Components::Vision vision;
+    Point booth{};
+    bool add(Point p, const Components::Obstacle& obstacle, bool casts) {
+        return field_.obstacle(p + Point{obstacle.x, obstacle.y},
+                               {obstacle.width * .5f, obstacle.height * .5f}, casts);
+    }
+    void setBooth(Point point) {
+        if (booth != point) brightness_ = -1;
+        booth = point;
+    }
+    bool bind(Alpha::Engine::GameObject& obj, Point position) {
+
+        if (auto* candle = obj.getComponent<Components::Candle>()) {
+            Point offset =
+                obj.getComponent<Components::Relic>() ? Point{-.5f / 16, 6.5f / 16} : Point{0, 13.5f / 16};
+            if (!candles_.try_push_back({position + offset, candle->brightness, candle->seed})) return false;
+        }
+        if (auto* block = obj.getComponent<Components::Obstacle>())
+            if (!obj.getComponent<Components::Boundary>())
+                return add(position, *block, obj.getComponent<Components::ShadowCaster>() != nullptr);
+        return true;
+    }
+    bool load(Batch& batch) {
+        return field_.load(batch, vision.angle, vision.radius, vision.near, vision.peripheral);
+    }
+    void aim(Point p, const Alpha::Engine::CameraFollow2D& camera, Region area, Point aim,
+             Alpha::Engine::PointerInput input, bool tracking) {
+        Point origin = p + Point{0, vision.eye};
+        lantern_ = p + Point{0, .45f};
+        Point pointer{input.x, input.y};
+        if (tracking && aim.dot(aim) > .05f) {
+            usingStick_ = true;
+            direction_ = aim * (1.f / aim.length());
+        } else if (pointer != pointer_)
+            usingStick_ = false;
+        pointer_ = pointer;
+        if (tracking && !usingStick_ && input.hover && area.hit(pointer.x, pointer.y)) {
+            auto at = camera.project(origin, area.x, area.y, area.w, area.h);
+            Point delta{pointer.x - at.x, at.y - pointer.y};
+            if (delta.dot(delta) > .01f) direction_ = delta.limit(1);
+        }
+        field_.aim(origin, direction_);
+    }
+    bool left() const { return direction_.x < 0; }
+    bool visible(Point p) const { return field_.visible(p); }
+    static unsigned tint(unsigned color) { return decltype(field_)::tint(color, 0x8e849e); }
+    bool draw(Batch& batch, Region area, const Alpha::Engine::CameraFollow2D& camera, float faith,
+              float brightness, float time, auto&& actors) {
+        if (faith_ != faith || brightness_ != brightness) {
+            field_.clear();
+            for (auto& c : candles_)
+                if (!field_.add(c.at, 0xff6117, c.intensity * brightness * (.95f + 1.2f * faith), 4.8f, 0, {},
+                                -1, {0xf4a747, 0xffdb73, c.intensity, float(c.seed)}))
+                    return false;
+            if (!field_.add(booth + Point{.35f, -1.35f}, 0xff9c5c, brightness * (.95f + .6f * faith), 4.5f,
+                            .9f) ||
+                !field_.add({-4.3f, 8.5f}, 0x4d8cff, brightness * .65f, 12, 0, Point{.45f, -1}.limit(1),
+                            .968f))
+                return false;
+            faith_ = faith;
+            brightness_ = brightness;
+        }
+        float a = brightness * (.12f + .16f * faith);
+        return field_.draw(batch, area, camera, {.32f * a, .46f * a, .85f * a}, lantern_, 0x887451,
+                           brightness * (.24f + .2f * faith), brightness * 1.35f, time, actors);
+    }
+};
+}

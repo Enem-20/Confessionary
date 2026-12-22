@@ -1,0 +1,389 @@
+{
+  "buildPresets": [
+    {
+      "configurePreset": "linux",
+      "jobs": 5,
+      "name": "linux"
+    },
+    {
+      "configurePreset": "linux-debug",
+      "jobs": 5,
+      "name": "linux-debug"
+    },
+    {
+      "configurePreset": "linux-editor",
+      "jobs": 5,
+      "name": "linux-editor"
+    },
+    {
+      "configurePreset": "linux-release",
+      "jobs": 5,
+      "name": "linux-release"
+    },
+    {
+      "configurePreset": "all",
+      "name": "all"
+    },
+    {
+      "configurePreset": "desktop",
+      "name": "desktop"
+    },
+    {
+      "configurePreset": "all-debug",
+      "name": "all-debug"
+    },
+    {
+      "configurePreset": "all-release",
+      "name": "all-release"
+    },
+    {
+      "configurePreset": "desktop-debug",
+      "name": "desktop-debug"
+    },
+    {
+      "configurePreset": "desktop-release",
+      "name": "desktop-release"
+    },
+    {
+      "configurePreset": "ps1",
+      "jobs": 5,
+      "name": "ps1",
+      "targets": [
+        "ConfessionaryDisc"
+      ]
+    }
+  ],
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "ALPHA_EXPECTED_SDK_TARGET": "linux-x86_64",
+        "ALPHA_HOST_TOOLS_DIR": "${sourceDir}/external/preloaded/host-tools",
+        "ALPHA_LTO": "AUTO",
+        "ALPHA_LTO_OBJECTS": "FAT",
+        "ALPHA_LUA_HINTS": false,
+        "ALPHA_MANAGED_TARGET": "linux-x86_64",
+        "ALPHA_OPTIMIZATION": "AUTO",
+        "ALPHA_TOOLCHAIN_V2_OFFLINE": true,
+        "ALPHA_TOOLCHAIN_V2_PACKAGES": "${sourceDir}/external/preloaded/packages",
+        "ALPHA_USE_PREBUILT_TOOLCHAINS": true,
+        "AlphaEngine_DIR": "${sourceDir}/external/preloaded/implibs/AlphaEngine/linux-x86_64/release/lib/cmake/AlphaEngine",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_SCAN_FOR_MODULES": false,
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "CMAKE_PREFIX_PATH": "${sourceDir}/external/preloaded/implibs/AlphaEngine/linux-x86_64/release"
+      },
+      "generator": "Ninja",
+      "installDir": "${sourceDir}/build/dist/${presetName}",
+      "name": "linux",
+      "toolchainFile": "${sourceDir}/cmake/ManagedToolchain.cmake"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "ALPHA_EXPECTED_SDK_TARGET": "linux-x86_64",
+        "ALPHA_HOST_TOOLS_DIR": "${sourceDir}/external/preloaded/host-tools",
+        "ALPHA_LTO": "OFF",
+        "ALPHA_LTO_OBJECTS": "FAT",
+        "ALPHA_LUA_HINTS": false,
+        "ALPHA_MANAGED_TARGET": "linux-x86_64",
+        "ALPHA_OPTIMIZATION": "AUTO",
+        "ALPHA_TOOLCHAIN_V2_OFFLINE": true,
+        "ALPHA_TOOLCHAIN_V2_PACKAGES": "${sourceDir}/external/preloaded/packages",
+        "ALPHA_USE_PREBUILT_TOOLCHAINS": true,
+        "AlphaEngine_DIR": "${sourceDir}/external/preloaded/implibs/AlphaEngine/linux-x86_64/debug/lib/cmake/AlphaEngine",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_SCAN_FOR_MODULES": false,
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "CMAKE_PREFIX_PATH": "${sourceDir}/external/preloaded/implibs/AlphaEngine/linux-x86_64/debug"
+      },
+      "generator": "Ninja",
+      "installDir": "${sourceDir}/build/dist/${presetName}",
+      "name": "linux-debug",
+      "toolchainFile": "${sourceDir}/cmake/ManagedToolchain.cmake"
+    },
+    {
+      "cacheVariables": {
+        "ALPHA_EDITOR": true
+      },
+      "inherits": "linux-debug",
+      "name": "linux-editor"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "ALPHA_EXPECTED_SDK_TARGET": "linux-x86_64",
+        "ALPHA_HOST_TOOLS_DIR": "${sourceDir}/external/preloaded/host-tools",
+        "ALPHA_LTO": "AUTO",
+        "ALPHA_LTO_OBJECTS": "FAT",
+        "ALPHA_LUA_HINTS": false,
+        "ALPHA_MANAGED_TARGET": "linux-x86_64",
+        "ALPHA_OPTIMIZATION": "AUTO",
+        "ALPHA_TOOLCHAIN_V2_OFFLINE": true,
+        "ALPHA_TOOLCHAIN_V2_PACKAGES": "${sourceDir}/external/preloaded/packages",
+        "ALPHA_USE_PREBUILT_TOOLCHAINS": true,
+        "AlphaEngine_DIR": "${sourceDir}/external/preloaded/implibs/AlphaEngine/linux-x86_64/release/lib/cmake/AlphaEngine",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_SCAN_FOR_MODULES": false,
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "CMAKE_PREFIX_PATH": "${sourceDir}/external/preloaded/implibs/AlphaEngine/linux-x86_64/release"
+      },
+      "generator": "Ninja",
+      "installDir": "${sourceDir}/build/dist/${presetName}",
+      "name": "linux-release",
+      "toolchainFile": "${sourceDir}/cmake/ManagedToolchain.cmake"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/groups/all",
+      "cacheVariables": {
+        "ALPHA_GROUP": "all"
+      },
+      "description": "linux",
+      "generator": "Ninja",
+      "name": "all"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/groups/desktop",
+      "cacheVariables": {
+        "ALPHA_GROUP": "desktop"
+      },
+      "description": "linux",
+      "generator": "Ninja",
+      "name": "desktop"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/groups/all-debug",
+      "cacheVariables": {
+        "ALPHA_GROUP_CONFIGURATION": "debug"
+      },
+      "inherits": "all",
+      "name": "all-debug"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/groups/all-release",
+      "cacheVariables": {
+        "ALPHA_GROUP_CONFIGURATION": "release"
+      },
+      "inherits": "all",
+      "name": "all-release"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/groups/desktop-debug",
+      "cacheVariables": {
+        "ALPHA_GROUP_CONFIGURATION": "debug"
+      },
+      "inherits": "desktop",
+      "name": "desktop-debug"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/groups/desktop-release",
+      "cacheVariables": {
+        "ALPHA_GROUP_CONFIGURATION": "release"
+      },
+      "inherits": "desktop",
+      "name": "desktop-release"
+    },
+    {
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "ALPHA_BUILD_PS1_GCC": false,
+        "ALPHA_EXPECTED_SDK_TARGET": "ps1-mipsel",
+        "ALPHA_FETCH_PS1_SDK": false,
+        "ALPHA_HOST_TOOLS_DIR": "${sourceDir}/external/preloaded/host-tools",
+        "ALPHA_LTO": "OFF",
+        "ALPHA_LTO_OBJECTS": "FAT",
+        "ALPHA_LUA_HINTS": false,
+        "ALPHA_MANAGED_TARGET": "ps1-mipsel",
+        "ALPHA_OPTIMIZATION": "AUTO",
+        "ALPHA_PS1_CXX26": true,
+        "ALPHA_PS1_SDK": "${sourceDir}/external/preloaded/toolchains/ps1/sdk",
+        "ALPHA_TOOLCHAIN_V2_OFFLINE": true,
+        "ALPHA_TOOLCHAIN_V2_PACKAGES": "${sourceDir}/external/preloaded/packages",
+        "ALPHA_USE_PREBUILT_TOOLCHAINS": true,
+        "AlphaEngine_DIR": "${sourceDir}/external/preloaded/implibs/AlphaEngine/ps1-mipsel/release/lib/cmake/AlphaEngine",
+        "BUILD_TESTING": true,
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_SCAN_FOR_MODULES": false,
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "CMAKE_PREFIX_PATH": "${sourceDir}/external/preloaded/implibs/AlphaEngine/ps1-mipsel/release",
+        "CMAKE_PROJECT_INCLUDE_BEFORE": "${sourceDir}/cmake/ManagedToolchain.cmake"
+      },
+      "generator": "Ninja",
+      "installDir": "${sourceDir}/build/dist/${presetName}",
+      "name": "ps1"
+    }
+  ],
+  "testPresets": [
+    {
+      "configurePreset": "ps1",
+      "execution": {
+        "noTestsAction": "error"
+      },
+      "name": "ps1",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ],
+  "version": 6,
+  "workflowPresets": [
+    {
+      "name": "linux",
+      "steps": [
+        {
+          "name": "linux",
+          "type": "configure"
+        },
+        {
+          "name": "linux",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "name": "linux-debug",
+      "steps": [
+        {
+          "name": "linux-debug",
+          "type": "configure"
+        },
+        {
+          "name": "linux-debug",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "name": "linux-editor",
+      "steps": [
+        {
+          "name": "linux-editor",
+          "type": "configure"
+        },
+        {
+          "name": "linux-editor",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "name": "linux-release",
+      "steps": [
+        {
+          "name": "linux-release",
+          "type": "configure"
+        },
+        {
+          "name": "linux-release",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "displayName": "linux",
+      "name": "all",
+      "steps": [
+        {
+          "name": "all",
+          "type": "configure"
+        },
+        {
+          "name": "all",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "displayName": "linux",
+      "name": "desktop",
+      "steps": [
+        {
+          "name": "desktop",
+          "type": "configure"
+        },
+        {
+          "name": "desktop",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "displayName": "linux",
+      "name": "all-debug",
+      "steps": [
+        {
+          "name": "all-debug",
+          "type": "configure"
+        },
+        {
+          "name": "all-debug",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "displayName": "linux",
+      "name": "all-release",
+      "steps": [
+        {
+          "name": "all-release",
+          "type": "configure"
+        },
+        {
+          "name": "all-release",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "displayName": "linux",
+      "name": "desktop-debug",
+      "steps": [
+        {
+          "name": "desktop-debug",
+          "type": "configure"
+        },
+        {
+          "name": "desktop-debug",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "displayName": "linux",
+      "name": "desktop-release",
+      "steps": [
+        {
+          "name": "desktop-release",
+          "type": "configure"
+        },
+        {
+          "name": "desktop-release",
+          "type": "build"
+        }
+      ]
+    },
+    {
+      "name": "ps1",
+      "steps": [
+        {
+          "name": "ps1",
+          "type": "configure"
+        },
+        {
+          "name": "ps1",
+          "type": "build"
+        },
+        {
+          "name": "ps1",
+          "type": "test"
+        }
+      ]
+    }
+  ]
+}

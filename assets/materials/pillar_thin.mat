@@ -1,0 +1,5 @@
+{
+  "texture": "materials/pillar_thin.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

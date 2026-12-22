@@ -1,0 +1,5 @@
+{
+  "texture": "materials/Floor.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

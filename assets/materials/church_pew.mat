@@ -1,0 +1,5 @@
+{
+  "texture": "materials/church_pew.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

@@ -1,0 +1,6 @@
+{
+  "texture": "materials/Campfire.png",
+  "blend": "alpha",
+  "filter": "nearest",
+  "scaleU": 0.14285714285714285
+}

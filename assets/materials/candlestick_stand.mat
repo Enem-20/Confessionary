@@ -1,0 +1,5 @@
+{
+  "texture": "materials/candlestick_stand.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

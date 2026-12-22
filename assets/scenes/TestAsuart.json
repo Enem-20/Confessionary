@@ -1,0 +1,883 @@
+{
+  "name": "TestAsuart",
+  "objects": [
+    {
+      "id": 1,
+      "parent": 0,
+      "name": "OutlineShroom",
+      "role": "Block",
+      "x": 110,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "FollowPath",
+          "fields": [
+            {
+              "name": "speed",
+              "value": 1
+            },
+            {
+              "name": "rotate",
+              "value": 0
+            },
+            {
+              "name": "turnSpeed",
+              "value": 180
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0.5
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "parent": 0,
+      "name": "GlobalLight",
+      "role": "Block",
+      "x": 142,
+      "y": 117,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Light2D",
+          "fields": [
+            {
+              "name": "kind",
+              "value": 4
+            },
+            {
+              "name": "r",
+              "value": 1
+            },
+            {
+              "name": "g",
+              "value": 0.915503
+            },
+            {
+              "name": "b",
+              "value": 0.616981
+            },
+            {
+              "name": "intensity",
+              "value": 0.4
+            },
+            {
+              "name": "inner",
+              "value": 0
+            },
+            {
+              "name": "radius",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0.45193
+            },
+            {
+              "name": "dy",
+              "value": -0.24227
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "parent": 4,
+      "name": "Campfire_0",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 10,
+      "height": 10,
+      "color": "#ffffff",
+      "material": "materials/Campfire.mat",
+      "components": [
+        {
+          "type": "Campfire",
+          "fields": [
+            {
+              "name": "offset",
+              "value": 0.37
+            }
+          ]
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0
+            },
+            {
+              "name": "dh",
+              "value": 0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "parent": 10,
+      "name": "TestLight",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Flicker",
+          "fields": [
+            {
+              "name": "radiusDelta",
+              "value": 0.25
+            },
+            {
+              "name": "intensityDelta",
+              "value": 0.7
+            },
+            {
+              "name": "rate",
+              "value": 0.9
+            },
+            {
+              "name": "secondary",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "type": "Light2D",
+          "fields": [
+            {
+              "name": "kind",
+              "value": 3
+            },
+            {
+              "name": "r",
+              "value": 1
+            },
+            {
+              "name": "g",
+              "value": 0.45
+            },
+            {
+              "name": "b",
+              "value": 0.1
+            },
+            {
+              "name": "intensity",
+              "value": 2
+            },
+            {
+              "name": "inner",
+              "value": 0
+            },
+            {
+              "name": "radius",
+              "value": 2.5
+            }
+          ]
+        },
+        {
+          "type": "Inactive",
+          "fields": [
+            {
+              "name": "value",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "parent": 10,
+      "name": "ConeLight",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "LightCone",
+          "fields": [
+            {
+              "name": "angleOffset",
+              "value": 0
+            },
+            {
+              "name": "width",
+              "value": 1
+            },
+            {
+              "name": "radius",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "parent": 0,
+      "name": "LevelTileMap",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "parent": 0,
+      "name": "MainLight",
+      "role": "Block",
+      "x": 160,
+      "y": 124,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Light2D",
+          "fields": [
+            {
+              "name": "kind",
+              "value": 3
+            },
+            {
+              "name": "r",
+              "value": 0.679245
+            },
+            {
+              "name": "g",
+              "value": 0.092916
+            },
+            {
+              "name": "b",
+              "value": 0.162903
+            },
+            {
+              "name": "intensity",
+              "value": 2.55
+            },
+            {
+              "name": "inner",
+              "value": 0.09
+            },
+            {
+              "name": "radius",
+              "value": 3.68
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": -0.24
+            },
+            {
+              "name": "dy",
+              "value": 0.1
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "parent": 4,
+      "name": "TestLightSource (1)",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Light2D",
+          "fields": [
+            {
+              "name": "kind",
+              "value": 3
+            },
+            {
+              "name": "r",
+              "value": 0.783019
+            },
+            {
+              "name": "g",
+              "value": 0.188251
+            },
+            {
+              "name": "b",
+              "value": 0.077563
+            },
+            {
+              "name": "intensity",
+              "value": 7.81
+            },
+            {
+              "name": "inner",
+              "value": 0.09
+            },
+            {
+              "name": "radius",
+              "value": 1.13
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "parent": 0,
+      "name": "MainCamera",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "View2D",
+          "fields": [
+            {
+              "name": "halfHeight",
+              "value": 5
+            },
+            {
+              "name": "r",
+              "value": 1
+            },
+            {
+              "name": "g",
+              "value": 1
+            },
+            {
+              "name": "b",
+              "value": 1
+            },
+            {
+              "name": "cameraZ",
+              "value": -5
+            },
+            {
+              "name": "sky",
+              "value": 0
+            },
+            {
+              "name": "fov",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": -5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "parent": 0,
+      "name": "Shroom",
+      "role": "Player",
+      "x": 160,
+      "y": 120,
+      "width": 5,
+      "height": 5,
+      "color": "#ffffff",
+      "material": "materials/Shroom.mat",
+      "components": [
+        {
+          "type": "PlayerBody",
+          "fields": [
+            {
+              "name": "width",
+              "value": 0.5
+            },
+            {
+              "name": "height",
+              "value": 0.5
+            }
+          ]
+        },
+        {
+          "type": "Interactor",
+          "fields": [
+            {
+              "name": "mode",
+              "value": 0
+            },
+            {
+              "name": "radius",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "PlayerInput",
+          "fields": [
+            {
+              "name": "player",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "type": "Movement",
+          "fields": [
+            {
+              "name": "speed",
+              "value": 1
+            },
+            {
+              "name": "acceleration",
+              "value": 2
+            },
+            {
+              "name": "deceleration",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "parent": 6,
+      "name": "HeightLayer",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 320,
+      "height": 240,
+      "color": "#ffffff",
+      "material": "materials/HeightLayer.mat",
+      "components": [
+        {
+          "type": "HeightLayer",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0
+            },
+            {
+              "name": "dh",
+              "value": 0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "parent": 0,
+      "name": "Freeform Light 2D",
+      "role": "Block",
+      "x": 97,
+      "y": 119,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Light2D",
+          "fields": [
+            {
+              "name": "kind",
+              "value": 1
+            },
+            {
+              "name": "r",
+              "value": 0.849057
+            },
+            {
+              "name": "g",
+              "value": 0.807525
+            },
+            {
+              "name": "b",
+              "value": 0.658419
+            },
+            {
+              "name": "intensity",
+              "value": 0.94
+            },
+            {
+              "name": "inner",
+              "value": 0
+            },
+            {
+              "name": "radius",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": -0.1
+            },
+            {
+              "name": "dy",
+              "value": -0.039729
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "parent": 1,
+      "name": "ShroomSprite",
+      "role": "Block",
+      "x": 114,
+      "y": 122,
+      "width": 5,
+      "height": 5,
+      "color": "#ffffff",
+      "material": "materials/Shroom.mat",
+      "components": [
+        {
+          "type": "LitSprite",
+          "fields": []
+        },
+        {
+          "type": "Pounce",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0.07
+            },
+            {
+              "name": "dy",
+              "value": 0.01
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

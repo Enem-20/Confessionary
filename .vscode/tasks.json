@@ -1,0 +1,61 @@
+{
+  "options" : 
+  {
+    "cwd" : "${workspaceFolder}"
+  },
+  "tasks" : 
+  [
+    {
+      "args" : [ "--workflow", "--preset", "all" ],
+      "command" : "cmake",
+      "group" : 
+      {
+        "isDefault" : true,
+        "kind" : "build"
+      },
+      "label" : "Build all",
+      "problemMatcher" : "$gcc",
+      "type" : "process"
+    },
+    {
+      "args" : [ "--workflow", "--preset", "linux" ],
+      "command" : "cmake",
+      "group" : "build",
+      "label" : "Build linux",
+      "problemMatcher" : "$gcc",
+      "type" : "process"
+    },
+    {
+      "args" : [ "--workflow", "--preset", "linux-debug" ],
+      "command" : "cmake",
+      "group" : "build",
+      "label" : "Build linux-debug",
+      "problemMatcher" : "$gcc",
+      "type" : "process"
+    },
+    {
+      "args" : [ "--workflow", "--preset", "linux-editor" ],
+      "command" : "cmake",
+      "group" : "build",
+      "label" : "Build linux-editor",
+      "problemMatcher" : "$gcc",
+      "type" : "process"
+    },
+    {
+      "args" : 
+      [
+        "--build",
+        "--preset",
+        "linux-editor",
+        "--target",
+        "ConfessionaryPlay"
+      ],
+      "command" : "cmake",
+      "group" : "build",
+      "label" : "Build ConfessionaryPlay (linux)",
+      "problemMatcher" : "$gcc",
+      "type" : "process"
+    }
+  ],
+  "version" : "2.0.0"
+}

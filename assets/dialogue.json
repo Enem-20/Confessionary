@@ -1,0 +1,26 @@
+{
+  "entry": "hello_friend",
+  "layout": "ui/Dialogue.ui.json",
+  "font": "ui/LiberationSans.fnt",
+  "preview": 2,
+  "profiles": [
+    {
+      "locales": ["dialogues/confessions.en.json", "dialogues/confessions.ru.json"],
+      "requireEntry": true,
+      "sentences": 1,
+      "minReplies": 1,
+      "maxReplies": 3,
+      "actions": ["forgive", "banish"]
+    }
+  ],
+  "locales": [
+    {
+      "name": "ru",
+      "path": "dialogues/ru.json"
+    },
+    {
+      "name": "en",
+      "path": "dialogues/en.json"
+    }
+  ]
+}

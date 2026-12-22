@@ -1,0 +1,5 @@
+{
+  "texture": "materials/confessional_booth.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

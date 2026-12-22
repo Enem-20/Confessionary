@@ -1,0 +1,210 @@
+{
+  "characters": [
+    { "id": "viewer", "name": "Observer" },
+    { "id": "elliot", "name": "Elliot" },
+    { "id": "mr_robot", "name": "Mr. Robot" }
+  ],
+  "nodes": [
+    {
+      "id": "hello_friend",
+      "characterId": "elliot",
+      "nextId": null,
+      "sentences": [
+        "Hello, friend.",
+        "Hello, friend? This is crazy. Maybe I should come up with a name for you?",
+        "But that's a slippery slope. You're only in my head, after all. We need to remember that..."
+      ],
+      "options": [
+        { "id": "hello_friend_0_o0", "text": "Hello" },
+        { "id": "hello_friend_1_o1", "text": "Where am I?" },
+        { "id": "hello_friend_2_o2", "text": "Who are you?" }
+      ]
+    },
+    {
+      "id": "hello_friend_0_o0",
+      "characterId": "elliot",
+      "nextId": "hello_friend_end",
+      "sentences": [
+        "You... answered?",
+        "Okay. So this is really happening. Or is it just another hallucination from withdrawal?",
+        "Doesn't matter. The point is, what I'm about to tell you is a secret. Top secret. There's a conspiracy..."
+      ],
+      "options": []
+    },
+    {
+      "id": "hello_friend_1_o1",
+      "characterId": "elliot",
+      "nextId": "hello_friend_end",
+      "sentences": [
+        "You're right where I am. In a trap. In a room where we're constantly being watched.",
+        "More precisely, they watch me. They can't see you — you're not real. But you're here to listen.",
+        "To listen to what they hide from us. About a group of powerful people who secretly run the world..."
+      ],
+      "options": []
+    },
+    {
+      "id": "hello_friend_2_o2",
+      "characterId": "elliot",
+      "nextId": "hello_friend_end",
+      "sentences": [
+        "Good question. Sometimes I don't even know myself.",
+        "By day I'm just a cybersecurity engineer at Allsafe. But at night... at night I do what I have to.",
+        "But right now it's not about who I am. It's about what I want to share with you.",
+        "I know things others don't. About those who play God without permission..."
+      ],
+      "options": []
+    },
+    {
+      "id": "hello_friend_end",
+      "characterId": "elliot",
+      "nextId": "first_meet_scene_0",
+      "sentences": [
+        "...I'm talking about the top 1% of the top 1%. The ones who run the world. The ones nobody knows about.",
+        "The invisible ones. They're watching us. E Corp — or as I call it, Evil Corp — they're everywhere.",
+        "And I think... I think they're hunting me"
+      ],
+      "options": []
+    },
+    {
+      "id": "first_meet_scene_0",
+      "characterId": "elliot",
+      "nextId": null,
+      "sentences": [
+        "(The subway car sways gently. Elliot sits in the corner, hood up. He glances at the men in black suits at the other end of the car, then turns his gaze into the void — at you).",
+        "They're watching me. See those two? They're everywhere. Or am I just losing my mind?",
+        "You see them too, right? Tell me I'm not going crazy.",
+        "Although... if you're just a figment of my imagination, your opinion hardly counts as an independent assessment..."
+      ],
+      "options": [
+        { "id": "first_meet_scene_0_o0", "text": "Calm down, they're just regular passengers" },
+        { "id": "first_meet_scene_0_o1", "text": "Yes, I see them. You need to run" },
+        { "id": "first_meet_scene_0_o2", "text": "Who's that strange man across from you?" }
+      ]
+    },
+    {
+      "id": "first_meet_scene_0_o0",
+      "characterId": "elliot",
+      "nextId": "mr_robot_approaches",
+      "sentences": [
+        "Regular? Men in identical expensive suits who won't take their eyes off me in a half-empty car?",
+        "No, you don't get it. Evil Corp doesn't leave people like me alone, not after what I did to Terry Colby.",
+        "They know I hacked their network. They know about the data. Oh god, they know..."
+      ],
+      "options": []
+    },
+    {
+      "id": "first_meet_scene_0_o1",
+      "characterId": "elliot",
+      "nextId": "mr_robot_approaches",
+      "sentences": [
+        "Run? Where? You can't run from them, they control everything.",
+        "Phones, cameras, servers... If I run, I'll only give myself away. I need to act natural.",
+        "But my heart is pounding like it's about to jump out. We need... need to shift attention.",
+        "Look over there, at that bum in the seat across from us..."
+      ],
+      "options": []
+    },
+    {
+      "id": "first_meet_scene_0_o2",
+      "characterId": "elliot",
+      "nextId": "mr_robot_approaches",
+      "sentences": [
+        "You noticed him too? He's... he's strange. He's wearing a jacket that says 'Mr. Robot'.",
+        "He sits there like this train belongs to him. And he... is he smiling at me? No, this is insane.",
+        "Why is he looking at me like he knows everything about me? Like he knows I deleted those files.."
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_approaches",
+      "characterId": "elliot",
+      "nextId": "mr_robot_proposal",
+      "sentences": [
+        "(The train brakes sharply in the tunnel, the lights flicker for a second. When they come back on, the man in the 'Mr. Robot' jacket is already sitting in the seat next to Elliot. Elliot freezes and silently turns to you)",
+        "He moved closer. I can smell cheap tobacco and booze.",
+        "My pulse is through the roof. And then he says to me... no, he says to us: \u201eHey, kid. Nice hoodie. Wanna talk about saving the world?\u201c",
+        "Damn. What do I say to him? Friend, help me out..."
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_proposal",
+      "characterId": "mr_robot",
+      "nextId": "mr_robot_choice",
+      "sentences": [
+        "(Mr. Robot brings Elliot to Coney Island and leads him into an abandoned arcade called 'Fun Society', where some letters fell off the sign to form fsociety. Old terminals, neon lights, and a few hackers on laptops. Mr. Robot turns to Elliot to make him the biggest offer of his life.)",
+        "(He leans against a 'Space Invaders' cabinet, takes a drag from his e-cigarette and studies Elliot.)",
+        "Well, Elliot. Welcome to headquarters. We're about to pull off something great. The biggest redistribution of wealth in human history. We'll erase every debt record Evil Corp holds. We'll free people from their debt slavery. Are you in? Or will you stay a good little cog in their machine?"
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_choice",
+      "characterId": "elliot",
+      "nextId": null,
+      "sentences": [
+        "(Panic in his head, he glances fearfully at Darlene and Romero working at their computers.)",
+        "Did you hear that? He's insane. What they're planning is terrorism. A financial apocalypse. If I help them, the FBI will lock me up for life. But what if they're right... what if this is a chance to actually fix everything? Friend, I need your advice. What do I tell him?"
+      ],
+      "options": [
+        { "id": "mr_robot_choice_o0", "text": "Say yes. This is your chance to destroy Evil Corp" },
+        { "id": "mr_robot_choice_o1", "text": "It's too dangerous, get out of here right now" },
+        { "id": "mr_robot_choice_o2", "text": "Ask him why you? How does he know you?" }
+      ]
+    },
+    {
+      "id": "mr_robot_choice_o0",
+      "characterId": "elliot",
+      "nextId": "mr_robot_choice_o0_reply",
+      "sentences": [
+        "Let's say I'm in. But Evil Corp has data backups all over the world. If we just delete their main database, they'll restore everything in a couple of days. We need a systemic approach..."
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_choice_o0_reply",
+      "characterId": "mr_robot",
+      "nextId": null,
+      "sentences": [
+        "(He grins predatorily.) Oh, I knew you'd catch on, kid! That's exactly why we need you. You'll help us get past their defenses at the Steel Mountain data center. Let's start the revolution."
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_choice_o1",
+      "characterId": "elliot",
+      "nextId": "mr_robot_choice_o1_reply",
+      "sentences": [
+        "No. I can't. This is insane. You'll ruin the lives of millions of ordinary people, the economy will collapse. I'm leaving..."
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_choice_o1_reply",
+      "characterId": "mr_robot",
+      "nextId": null,
+      "sentences": [
+        "(He blocks the way, puts a hand on Elliot's shoulder.) You think you can just walk away, Elliot? You're already in the game. You turned in Terry Colby by planting those files. You already made your first move. There's no going back. Sit down at the terminal."
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_choice_o2",
+      "characterId": "elliot",
+      "nextId": "mr_robot_choice_o2_reply",
+      "sentences": [
+        "Why me? There are plenty of talented hackers out there. Why did you track me down in the subway? What do you really want from me?"
+      ],
+      "options": []
+    },
+    {
+      "id": "mr_robot_choice_o2_reply",
+      "characterId": "mr_robot",
+      "nextId": null,
+      "sentences": [
+        "(He laughs.) Because you're special, Elliot. You don't just defend corporations by day, you punish scumbags by night. I saw what you did to that owner of the child porn site. You see the bugs in this world the same way I do. You're already one of us."
+      ],
+      "options": []
+    }
+  ]
+}

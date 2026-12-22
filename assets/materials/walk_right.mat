@@ -1,0 +1,6 @@
+{
+  "texture": "materials/walk_right.png",
+  "blend": "alpha",
+  "filter": "nearest",
+  "scaleU": 0.125
+}

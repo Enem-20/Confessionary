@@ -1,0 +1,6 @@
+{
+  "texture": "materials/HeightLayer.png",
+  "filter": "nearest",
+  "blend": "alpha",
+  "a": 0.5019608
+}

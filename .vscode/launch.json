@@ -1,0 +1,24 @@
+{
+  "configurations" : 
+  [
+    {
+      "MIMode" : "gdb",
+      "cwd" : "${workspaceFolder}/build/linux-debug/bin",
+      "name" : "Confessionary (linux Debug)",
+      "preLaunchTask" : "Build linux-debug",
+      "program" : "${workspaceFolder}/build/linux-debug/bin/Confessionary",
+      "request" : "launch",
+      "type" : "cppdbg"
+    },
+    {
+      "MIMode" : "gdb",
+      "cwd" : "${workspaceFolder}/build/linux-editor/bin",
+      "name" : "Confessionary Editor (linux)",
+      "preLaunchTask" : "Build linux-editor",
+      "program" : "${workspaceFolder}/build/linux-editor/bin/ConfessionaryEditor",
+      "request" : "launch",
+      "type" : "cppdbg"
+    }
+  ],
+  "version" : "0.2.0"
+}

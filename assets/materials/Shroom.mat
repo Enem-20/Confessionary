@@ -1,0 +1,6 @@
+{
+  "texture": "materials/Shroom.png",
+  "blend": "alpha",
+  "filter": "nearest",
+  "scaleU": 1
+}

@@ -1,0 +1,237 @@
+{
+  "name": "TestMole",
+  "objects": [
+    {
+      "id": 1,
+      "parent": 0,
+      "name": "EventSystem",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "parent": 0,
+      "name": "Canvas",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "parent": 0,
+      "name": "Main Camera",
+      "role": "Block",
+      "x": 160,
+      "y": 110,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "View2D",
+          "fields": [
+            {
+              "name": "halfHeight",
+              "value": 5
+            },
+            {
+              "name": "r",
+              "value": 0.192157
+            },
+            {
+              "name": "g",
+              "value": 0.301961
+            },
+            {
+              "name": "b",
+              "value": 0.47451
+            },
+            {
+              "name": "cameraZ",
+              "value": -10
+            },
+            {
+              "name": "sky",
+              "value": 0
+            },
+            {
+              "name": "fov",
+              "value": 60
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": -10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "parent": 0,
+      "name": "Directional Light",
+      "role": "Block",
+      "x": 160,
+      "y": 90,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "SpriteOffset",
+          "fields": [
+            {
+              "name": "dx",
+              "value": 0
+            },
+            {
+              "name": "dy",
+              "value": 0
+            },
+            {
+              "name": "dw",
+              "value": 0.0
+            },
+            {
+              "name": "dh",
+              "value": 0.0
+            },
+            {
+              "name": "z",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "parent": 0,
+      "name": "DialogueSystem",
+      "role": "Block",
+      "x": 160,
+      "y": 120,
+      "width": 1,
+      "height": 1,
+      "color": "#ffffff",
+      "material": "materials/Empty.mat",
+      "components": [
+        {
+          "type": "Group",
+          "fields": []
+        },
+        {
+          "type": "DialoguePanel",
+          "fields": [
+            {
+              "name": "autoStart",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

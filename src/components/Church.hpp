@@ -1,0 +1,57 @@
+#pragma once
+
+namespace Gameplay::Components {
+struct Group {};
+struct Boundary {};
+
+struct ChurchSprite {
+    int order{};
+    float dx{}, dy{}, dw{}, dh{};
+};
+
+struct Obstacle {
+    float x{}, y{}, width{1}, height{1};
+    bool capsule{};
+};
+
+struct Movement {
+    float speed{1}, acceleration{2}, deceleration{3};
+};
+
+struct CameraFollower {
+    int mode{2};
+    float deadZone{.5f};
+};
+
+struct Spirituality {
+    float value{65};
+};
+
+struct Service {
+    int visitors{5}, minimum{1}, maximum{4};
+    float reward{6}, penalty{12};
+    int streak{3};
+    float chance{.65f}, reach{2.2f}, brightness{2.25f};
+};
+struct Vision {
+    float angle{105}, radius{10}, near{2}, peripheral{.36f}, eye{.3f};
+};
+struct TraceSite {
+    int kind{};
+    float x{}, y{};
+    bool wall{};
+};
+struct ShadowCaster {};
+struct Relic {
+    bool chalice{};
+};
+
+struct Interactive {
+    float range{1};
+};
+
+struct Candle {
+    float brightness{1};
+    int seed{};
+};
+}

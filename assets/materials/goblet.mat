@@ -1,0 +1,5 @@
+{
+  "texture": "materials/goblet.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

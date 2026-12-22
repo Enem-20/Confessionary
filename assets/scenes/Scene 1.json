@@ -1,0 +1,53 @@
+{
+  "name": "Scene 1",
+  "objects": [
+    {
+      "color": "#cccccc",
+      "components": [],
+      "depth": 100,
+      "height": 100,
+      "id": 575421529,
+      "material": "",
+      "model": "",
+      "name": "Main Camera",
+      "origin": "",
+      "parent": 0,
+      "role": "Camera",
+      "rx": -23,
+      "ry": 32,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 48,
+      "x": 320,
+      "y": 260,
+      "z": 520
+    },
+    {
+      "color": "#e0e0e0",
+      "components": [],
+      "depth": 100,
+      "height": 100,
+      "id": 619136061,
+      "material": "",
+      "model": "models/uploads_files_2787791_Mercedes+Benz+GLS+580.obj",
+      "name": "Model",
+      "origin": "",
+      "parent": 575421529,
+      "role": "Model",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 100,
+      "x": -16,
+      "y": -7,
+      "z": 14
+    }
+  ],
+  "unitAlias": "",
+  "unitScale": 1.0
+}

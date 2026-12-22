@@ -1,0 +1,305 @@
+{
+  "characters": [
+    {
+      "id": "visitor",
+      "name": "Visitor"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "The Poor Box (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "Я взял деньги из кружки для бедных. Никто не видел."
+      ],
+      "options": [
+        {
+          "text": "Как вернёшь украденное?",
+          "id": "The Poor Box (Repentance)",
+          "alternate": "The Poor Box (Impostor)"
+        },
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Poor Box (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Завтра продам часы и верну всё до последней монеты."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Poor Box (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Благослови мою руку, чтобы в следующий раз замок открылся сам."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "Market Rumour (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "Я пустил слух о соседе. Теперь на рынке с ним никто не говорит."
+      ],
+      "options": [
+        {
+          "text": "Как вернёшь соседу доброе имя?",
+          "id": "Market Rumour (Repentance)",
+          "alternate": "Market Rumour (Impostor)"
+        },
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "Market Rumour (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Встану утром у его лавки и скажу всем, что солгал."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "Market Rumour (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Пусть каждый, кто услышит мой голос, повторит эту ложь."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "River Crossing (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "Я погасил огонь у переправы. Двое так и не вернулись."
+      ],
+      "options": [
+        {
+          "text": "Что сделаешь для пропавших?",
+          "id": "River Crossing (Repentance)",
+          "alternate": "River Crossing (Impostor)"
+        },
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "River Crossing (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Я пойду искать их. А потом каждую ночь буду зажигать там фонарь."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "River Crossing (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Мне понравилась тишина. Ты ведь позволишь мне погасить и твои свечи?"
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Traveller (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "Я не пустил путника в дом. Наутро на пороге остался один его башмак."
+      ],
+      "options": [
+        {
+          "text": "Как поможешь путнику?",
+          "id": "The Traveller (Repentance)",
+          "alternate": "The Traveller (Impostor)"
+        },
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Traveller (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Пойду по его следам. Если найду, отдам ему свой плащ."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Traveller (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Отдай мне ключ от храма. К утру за этой дверью замёрзнут все."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Letter (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "Я подменил письмо. Мать думает, что сын от неё отрёкся."
+      ],
+      "options": [
+        {
+          "text": "Как исправишь обман?",
+          "id": "The Letter (Repentance)",
+          "alternate": "The Letter (Impostor)"
+        },
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Letter (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Подлинник у меня. Прочту ей письмо и признаюсь, что сделал."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Letter (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Мне нужен её плач. Дай мне услышать его ещё раз."
+      ],
+      "options": [
+        {
+          "text": "Отпустить грехи",
+          "action": "forgive"
+        },
+        {
+          "text": "Изгнать",
+          "action": "banish"
+        }
+      ]
+    }
+  ]
+}

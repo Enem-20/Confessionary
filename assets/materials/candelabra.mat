@@ -1,0 +1,5 @@
+{
+  "texture": "materials/candelabra.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

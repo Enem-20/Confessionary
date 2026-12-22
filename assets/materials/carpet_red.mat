@@ -1,0 +1,5 @@
+{
+  "texture": "materials/carpet_red.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

@@ -1,0 +1,10 @@
+{
+  "scenes": [
+    "scenes/Church.json",
+    "scenes/TestMole.json",
+    "scenes/TestEnem.json",
+    "scenes/TestAsuart.json",
+    "scenes/SampleScene.json",
+    "scenes/Scene 1.json"
+  ]
+}

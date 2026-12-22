@@ -1,0 +1,5 @@
+{
+  "texture": "materials/wall_diagonal.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

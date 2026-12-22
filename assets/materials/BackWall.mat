@@ -1,0 +1,5 @@
+{
+  "texture": "materials/BackWall.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

@@ -1,0 +1,5 @@
+{
+  "texture": "materials/altar_table.png",
+  "blend": "alpha",
+  "filter": "nearest"
+}

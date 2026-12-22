@@ -1,0 +1,332 @@
+{
+  "NextButton": {
+    "parent": "DialoguePanel",
+    "anchorMin": [
+      0,
+      0.5
+    ],
+    "anchorMax": [
+      1,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      1,
+      1
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "visible": false,
+    "color": "#ffffffff",
+    "sprite": "ui/UISprite.png",
+    "normal": "#ffffffff",
+    "highlighted": "#f5f5f5ff",
+    "pressed": "#c8c8c8ff",
+    "selected": "#f5f5f5ff",
+    "disabled": "#c8c8c880",
+    "fade": 0.1,
+    "spriteSize": [
+      16.0,
+      16.0
+    ],
+    "border": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ]
+  },
+  "DialogueText": {
+    "parent": "DialoguePlacement",
+    "anchorMin": [
+      0.25,
+      0
+    ],
+    "anchorMax": [
+      1,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "fontSize": 36,
+    "text": "New Text",
+    "color": "#ffffffff",
+    "align": 1,
+    "vertical": 256
+  },
+  "DialoguePanel": {
+    "parent": "",
+    "anchorMin": [
+      0,
+      0
+    ],
+    "anchorMax": [
+      1,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      1,
+      1
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "visible": true,
+    "color": "#ffffff64",
+    "sprite": "ui/Background.png",
+    "spriteSize": [
+      16.0,
+      16.0
+    ],
+    "border": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "spriteFill": "#d6d6d6ff"
+  },
+  "DialogueCharacter": {
+    "parent": "DialoguePlacement",
+    "anchorMin": [
+      0,
+      0
+    ],
+    "anchorMax": [
+      0.25,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "position": [
+      0,
+      0
+    ]
+  },
+  "Name": {
+    "parent": "DialogueCharacter",
+    "anchorMin": [
+      0,
+      0
+    ],
+    "anchorMax": [
+      1,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "fontSize": 36,
+    "minFontSize": 18,
+    "wrapText": false,
+    "text": "New Text",
+    "color": "#ffffffff",
+    "align": 1,
+    "vertical": 256
+  },
+  "NextButtonText": {
+    "parent": "NextButton",
+    "anchorMin": [
+      0,
+      0
+    ],
+    "anchorMax": [
+      1,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "fontSize": 24,
+    "wrapText": false,
+    "color": "#323232ff",
+    "align": 2,
+    "vertical": 512
+  },
+  "DialogueOptionsPanel": {
+    "parent": "DialoguePanel",
+    "anchorMin": [
+      0,
+      0
+    ],
+    "anchorMax": [
+      1,
+      0.5
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      1,
+      1
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "spacing": 0,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "expandHeight": true,
+    "controlHeight": false,
+    "alignment": 3
+  },
+  "DialoguePlacement": {
+    "parent": "DialoguePanel",
+    "anchorMin": [
+      0,
+      0.5
+    ],
+    "anchorMax": [
+      1,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      0.5,
+      1
+    ],
+    "position": [
+      0,
+      0
+    ]
+  },
+  "DialogueOptionButtonText": {
+    "parent": "DialogueOptionButton",
+    "anchorMin": [
+      0,
+      0
+    ],
+    "anchorMax": [
+      1,
+      1
+    ],
+    "sizeDelta": [
+      0,
+      0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "fontSize": 24,
+    "text": "Button",
+    "color": "#323232ff",
+    "align": 2,
+    "vertical": 512
+  },
+  "DialogueOptionButton": {
+    "parent": "",
+    "anchorMin": [
+      0.5,
+      0.5
+    ],
+    "anchorMax": [
+      0.5,
+      0.5
+    ],
+    "sizeDelta": [
+      50,
+      30
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "visible": true,
+    "color": "#ffffffff",
+    "sprite": "ui/UISprite.png",
+    "normal": "#ffffffff",
+    "highlighted": "#f5f5f5ff",
+    "pressed": "#c8c8c8ff",
+    "selected": "#f5f5f5ff",
+    "disabled": "#c8c8c880",
+    "fade": 0.1,
+    "spriteSize": [
+      16.0,
+      16.0
+    ],
+    "border": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ]
+  },
+  "$pixelScale": 1,
+  "InteractionViewport": {
+    "color": "#ffffff64",
+    "sprite": "ui/Background.png",
+    "spriteSize": [
+      16.0,
+      16.0
+    ],
+    "spriteFill": "#d6d6d6ff",
+    "border": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ]
+  }
+}

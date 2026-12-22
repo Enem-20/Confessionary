@@ -1,0 +1,305 @@
+{
+  "characters": [
+    {
+      "id": "visitor",
+      "name": "Visitor"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "The Poor Box (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "I took money from the poor box. No one saw me."
+      ],
+      "options": [
+        {
+          "text": "How will you return what you stole?",
+          "id": "The Poor Box (Repentance)",
+          "alternate": "The Poor Box (Impostor)"
+        },
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Poor Box (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Tomorrow I’ll sell my watch and pay back every last coin."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Poor Box (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Bless my hand so the lock will open by itself next time."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "Market Rumour (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "I spread a rumour about my neighbour. Now no one at the market will speak to him."
+      ],
+      "options": [
+        {
+          "text": "How will you clear your neighbour’s name?",
+          "id": "Market Rumour (Repentance)",
+          "alternate": "Market Rumour (Impostor)"
+        },
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "Market Rumour (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "In the morning I’ll stand by his stall and tell everyone I lied."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "Market Rumour (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Let everyone who hears my voice repeat that lie."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "River Crossing (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "I put out the fire at the river crossing. Two people never came back."
+      ],
+      "options": [
+        {
+          "text": "What will you do for those two?",
+          "id": "River Crossing (Repentance)",
+          "alternate": "River Crossing (Impostor)"
+        },
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "River Crossing (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "I’ll go look for them. Then I’ll light a lantern there every night."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "River Crossing (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "I liked the silence. You’ll let me put out your candles too, won’t you?"
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Traveller (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "I turned a traveller away. In the morning all that was left on my doorstep was one of his shoes."
+      ],
+      "options": [
+        {
+          "text": "How will you help the traveller?",
+          "id": "The Traveller (Repentance)",
+          "alternate": "The Traveller (Impostor)"
+        },
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Traveller (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "I’ll follow his tracks. If I find him, I’ll give him my cloak."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Traveller (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "Give me the key to the church. By morning everyone behind that door will have frozen to death."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Letter (Confession)",
+      "characterId": "visitor",
+      "entry": true,
+      "sentences": [
+        "I swapped a letter for a fake. Now a mother thinks her son has disowned her."
+      ],
+      "options": [
+        {
+          "text": "How will you put this right?",
+          "id": "The Letter (Repentance)",
+          "alternate": "The Letter (Impostor)"
+        },
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Letter (Repentance)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "I have the original. I’ll read it to her and confess what I did."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    },
+    {
+      "id": "The Letter (Impostor)",
+      "characterId": "visitor",
+      "entry": false,
+      "sentences": [
+        "I need to hear her weep. Let me hear it one more time."
+      ],
+      "options": [
+        {
+          "text": "Grant absolution",
+          "action": "forgive"
+        },
+        {
+          "text": "Banish",
+          "action": "banish"
+        }
+      ]
+    }
+  ]
+}
