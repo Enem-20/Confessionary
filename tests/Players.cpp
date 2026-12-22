@@ -1,4 +1,5 @@
 #include "../src/components/Church.hpp"
+#include <SceneComponents.hpp>
 #include <PlayModules.hpp>
 #include <Alpha/Engine/GameLoop.hpp>
 #include <SDL3/SDL.h>
@@ -9,7 +10,7 @@
 
 namespace {
 using namespace Alpha::Engine;
-using namespace Gameplay::Layout;
+using namespace Alpha::Engine::Levels;
 
 struct Pad {
     SDL_JoystickID id{};
@@ -53,12 +54,12 @@ Status checkPlayers(Runtime& runtime, const Editor::PlayApi* api) {
                          .components = components, .componentCount = unsigned(std::size(components))};
     };
     const Placement objects[]{
-        place("Third", Role::Player, 240, 60, third),
-        place("First", Role::Player, 40, 60, first),
-        place("Second", Role::Player, 120, 60, second),
-        place("Automatic", Role::Block, 80, 160, automatic),
-        place("Free", Role::Block, 200, 160, free),
-        place("Service", Role::Block, 160, 120, service)
+        place("Third", Role::Rectangle, 240, 60, third),
+        place("First", Role::Rectangle, 40, 60, first),
+        place("Second", Role::Rectangle, 120, 60, second),
+        place("Automatic", Role::Rectangle, 80, 160, automatic),
+        place("Free", Role::Rectangle, 200, 160, free),
+        place("Service", Role::Rectangle, 160, 120, service)
     };
     const Level scene{"Players", objects, std::size(objects)};
     std::unique_ptr<void, decltype(api->destroy)> game(api->create(&scene, 1, 0), api->destroy);
