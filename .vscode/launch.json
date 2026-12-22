@@ -15,7 +15,8 @@
       "cwd" : "${workspaceFolder}/build/linux-editor/bin",
       "name" : "Confessionary Editor (linux)",
       "preLaunchTask" : "Build linux-editor",
-      "program" : "${workspaceFolder}/build/linux-editor/bin/ConfessionaryEditor",
+      "program" : "AlphaEditor",
+      "args" : ["${workspaceFolder}"],
       "request" : "launch",
       "type" : "cppdbg"
     }
