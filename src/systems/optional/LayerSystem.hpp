@@ -1,8 +1,8 @@
 #pragma once
 
-#include "DialogueSystem.hpp"
-#include "PathSystem.hpp"
-#include "SpriteSystem.hpp"
+#include "DialogueState.hpp"
+#include "PathState.hpp"
+#include "SpriteState.hpp"
 
 namespace Gameplay {
 class LayerSystem {
@@ -29,7 +29,7 @@ class LayerSystem {
         return true;
     }
 
-    void backdrop(Canvas& canvas, const ViewSystem& world, const DialogueSystem& ui) const {
+    void backdrop(Canvas& canvas, const ViewState& world, const DialogueState& ui) const {
         auto v = canvas.area;
         if (!world.sky) {
             canvas.box(v, ui.viewport || ui.active() ? ui.background : world.background);
@@ -47,7 +47,7 @@ class LayerSystem {
     }
 
     void heightLayer(unsigned index, Canvas& canvas, Runtime& runtime, Scenes& scenes,
-                     const ViewSystem& world) const {
+                     const ViewState& world) const {
         auto* item = scenes.object(runtime, index);
         if (!item || !active(scenes, runtime, index)) return;
         auto v = canvas.area;
@@ -60,7 +60,7 @@ class LayerSystem {
                       0xffffff, item->getComponent<Material>());
     }
 
-    bool light(Runtime& runtime, Scenes& scenes, Region view, const ViewSystem& world) {
+    bool light(Runtime& runtime, Scenes& scenes, Region view, const ViewState& world) {
         using namespace Alpha::Engine;
         Vec3 ambient{};
         sources_.clear();
@@ -115,9 +115,8 @@ class LayerSystem {
     }
 
   public:
-    using Dependencies = Uses<ViewSystem, PathSystem, DialogueSystem, SpriteSystem>;
-    Status start(Runtime& runtime, Scenes& scenes, ViewSystem& world, PathSystem&, DialogueSystem&,
-                 SpriteSystem&) {
+    static constexpr auto phase = FramePhase::Rendering;
+    Status start(Runtime& runtime, Scenes& scenes, const ViewState& world) {
         using Alpha::Engine::Rectangle;
         auto bind = [&](unsigned i, Object& obj) -> Status {
             if (obj.getComponent<Components::Light2D>() || obj.getComponent<Components::LightCone>())
@@ -140,14 +139,13 @@ class LayerSystem {
                          [](auto& a, auto& b) { return a.z == b.z ? a.width > b.width : a.z > b.z; });
         return {};
     }
-    Status update(Runtime&, Scenes&, float, const Commands& keys, ViewSystem&, PathSystem&, DialogueSystem&,
-                  SpriteSystem&) {
+    Status update(Runtime&, Scenes&, float, const Commands& keys) {
         const auto& input = keys.forPlayer(0).dialogue;
         mouse_ = {input.x, input.y};
         return {};
     }
-    Status draw(Runtime& runtime, Scenes& scenes, ViewSystem& world, PathSystem& paths, DialogueSystem& ui,
-                SpriteSystem& sprites) {
+    Status draw(Runtime& runtime, Scenes& scenes, const ViewState& world, const PathState& paths, const DialogueState& ui,
+                const SpriteState& sprites) {
         if (sprites_.empty() && lights_.empty() && heightLayers_.empty() &&
             (world.camera < 0 || sprites.ready))
             return {};

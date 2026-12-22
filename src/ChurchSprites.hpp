@@ -1,7 +1,8 @@
 #pragma once
 
 #include "Procession.hpp"
-#include "MovementSystem.hpp"
+#include "MovementState.hpp"
+#include "ViewState.hpp"
 #include <bit>
 
 namespace Gameplay {
@@ -43,7 +44,7 @@ class ChurchSprites {
     };
 
     struct Character {
-        MovementSystem::Actor* actor;
+        MovementState::Actor* actor;
         Batch::Image image;
         float stride{};
         bool left{};
@@ -106,7 +107,7 @@ class ChurchSprites {
   public:
     using Loader = Batch::Loader;
     void origin(float y) { originY_ = y; }
-    void animate(const MovementSystem::Actor* focus, const MovementSystem::Actor* portrait, bool left) {
+    void animate(const MovementState::Actor* focus, const MovementState::Actor* portrait, bool left) {
         for (auto& sprite : characters_) {
             auto& actor = *sprite.actor;
             if (&actor == portrait) sheet_ = sprite.image;
@@ -132,7 +133,7 @@ class ChurchSprites {
         return lights.load(batch_);
     }
     Status bind(Runtime& runtime, const Scenes& scenes, Loader& loader, Object& obj, const Rectangle& shape,
-                unsigned i, MovementSystem::Actor* actor) {
+                unsigned i, MovementState::Actor* actor) {
         using Alpha::Engine::fail;
         if (auto* art = obj.getComponent<Components::ChurchSprite>()) {
             auto image = loader.load(batch_, obj.getComponent<Material>());
@@ -157,7 +158,7 @@ class ChurchSprites {
         return batch_.draw(sheet_, r, tint, std::fmod(time, 3.f) < 2.45f ? 2 : 1, 8, false, false, 1,
                            {3, 1, 20, 18, 26, 36});
     }
-    Status draw(Runtime& runtime, const Scenes& scenes, Region v, const ViewSystem& camera,
+    Status draw(Runtime& runtime, const Scenes& scenes, Region v, const ViewState& camera,
                 ChurchLighting& lights, const Service& g, bool visitors, float faith, float time) {
         if (auto status = batch_.begin(runtime.draw(), v, camera.background); !status) return status;
         float unit = v.h / (camera.view.halfHeight * 2);

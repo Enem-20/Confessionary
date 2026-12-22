@@ -1,19 +1,20 @@
 #pragma once
 
-#include "MovementSystem.hpp"
-#include "ServiceSystem.hpp"
+#include "ViewState.hpp"
+#include "ServiceState.hpp"
 
 namespace Gameplay {
 struct CameraSystem {
-    using Dependencies = Uses<ViewSystem, MovementSystem, ServiceSystem>;
-    Status start(Runtime&, Scenes&, ViewSystem& world, MovementSystem& movement, ServiceSystem&) {
+    static constexpr auto phase = FramePhase::Camera;
+
+    Status start(Runtime&, Scenes&, ViewState& world, MovementState& movement) {
         auto* actor = movement.focus(world.player);
         if (actor && world.fov > 0)
             world.view.halfHeight = world.view.halfHeightAt(actor->depth, world.cameraZ, world.fov);
         return {};
     }
-    Status update(Runtime& runtime, Scenes& scenes, float dt, const Commands&, ViewSystem& world,
-                  MovementSystem& movement, ServiceSystem& state) {
+    Status update(Runtime& runtime, Scenes& scenes, float dt, const Commands&, ViewState& world,
+                  MovementState& movement, const ServiceState& state) {
         auto* actor = movement.focus(world.player);
         if (world.camera < 0 || !actor) return {};
         auto* player = scenes.object(runtime, actor->index);

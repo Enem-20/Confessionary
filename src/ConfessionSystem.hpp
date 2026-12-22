@@ -1,22 +1,23 @@
 #pragma once
 
-#include "SpriteSystem.hpp"
+#include "SpriteState.hpp"
+#include "VisionState.hpp"
 #include "ConfessionController.hpp"
 #include "ConfessionView.hpp"
 
 namespace Gameplay {
 struct ConfessionSystem {
+    static constexpr auto phase = FramePhase::Rendering;
+
     static constexpr int order = 40;
-    using Dependencies = Uses<ViewSystem, MovementSystem, ServiceSystem, VisionSystem, SpriteSystem>;
     ConfessionView hud;
 
-    Status start(Runtime&, Scenes&, ViewSystem&, MovementSystem&, ServiceSystem& state, VisionSystem&,
-                 SpriteSystem&) {
+    Status start(Runtime&, Scenes&, const ServiceState& state) {
         if (state.present() && !hud.load()) return fail("Cannot load confession interface");
         return {};
     }
-    Status update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, ViewSystem& world,
-                  MovementSystem& movement, ServiceSystem& state, VisionSystem& vision, SpriteSystem&) {
+    Status update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, const ViewState& world,
+                  MovementState& movement, ServiceState& state, VisionState& vision) {
         auto* faith = state.faith(runtime, scenes);
         if (!faith) return {};
         auto area = bounds(runtime, scenes);
@@ -39,8 +40,7 @@ struct ConfessionSystem {
         }
         return {};
     }
-    Status draw(Runtime& runtime, Scenes& scenes, ViewSystem& world, MovementSystem&, ServiceSystem& state,
-                VisionSystem&, SpriteSystem& render) {
+    Status draw(Runtime& runtime, Scenes& scenes, const ViewState& world, ServiceState& state, SpriteState& render) {
         auto* faith = state.faith(runtime, scenes);
         if (!faith) return {};
         auto area = bounds(runtime, scenes);

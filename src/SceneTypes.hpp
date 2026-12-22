@@ -1,0 +1,20 @@
+#pragma once
+
+#include "Input.hpp"
+#include <Alpha/Engine/SceneApplication.hpp>
+
+namespace Gameplay {
+using Runtime = Alpha::Engine::Runtime;
+using Status = Alpha::Engine::Status;
+using Object = Alpha::Engine::GameObject;
+using Alpha::Engine::fail;
+using FramePhase = Alpha::Engine::Game::Phase;
+using Alpha::Engine::Game::between;
+
+namespace Phases {
+inline constexpr auto Service = between<FramePhase::Physics, FramePhase::Animation>();
+inline constexpr auto Vision = between<FramePhase::Camera, FramePhase::Rendering>();
+inline constexpr auto Sprites = between<Vision, FramePhase::Rendering>();
+inline constexpr auto Dialogue = between<Sprites, FramePhase::Rendering>();
+}
+}

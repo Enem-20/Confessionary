@@ -1,8 +1,9 @@
 #pragma once
 
-#include "ViewSystem.hpp"
+#include "ViewState.hpp"
+#include "MovementState.hpp"
 #if ALPHA_GAME_OPTIONAL_SCENES
-#include "systems/optional/PathSystem.hpp"
+#include "systems/optional/PathState.hpp"
 #endif
 
 namespace Gameplay {
@@ -11,39 +12,14 @@ inline constexpr Point boundary[]{
 };
 
 struct MovementSystem {
-#if ALPHA_GAME_OPTIONAL_SCENES
-    using Dependencies = Uses<ViewSystem, PathSystem>;
-#else
-    using Dependencies = Uses<ViewSystem>;
-#endif
-    struct Actor {
-        unsigned index{};
-        int player{-1};
-        Physics controller;
-        Point offset{}, displacement{}, direction{};
-        float depth{};
-        bool paused{}, active{true}, present{};
-        Components::Movement config;
-        Point position() const { return controller.position(); }
-        Point anchor(Object& obj) const {
-            const auto& p = obj.transform().position;
-            return Point{p.x / 10 - controller.origin.x, controller.origin.y - p.y / 10} + offset;
-        }
-        bool walking() const { return controller.velocity.length() > .02f; }
-        void bind(Object& obj) {
-            auto* binding = obj.getComponent<Components::PlayerInput>();
-            player = binding ? binding->player : -1;
-        }
-    };
-    Scenes::Storage::Indexed<Actor, "Movement"> actors;
-    bool pathsPresent{}, otherBodies{};
+    static constexpr auto phase = FramePhase::Physics;
+    using Resource = MovementState;
 
-    Actor* find(unsigned index) { return actors.find(index); }
-    Status attach(Scenes& scenes, unsigned i, Object& obj, Point origin) {
+    Status attach(MovementState& state, Scenes& scenes, unsigned i, Object& obj, Point origin) {
         if (obj.getComponent<Components::RigidBody2D>())
             return fail("Movement and RigidBody2D cannot own the same body");
-        if (actors.full()) return fail("Movement storage exhausted");
-        Actor actor;
+        if (state.actors.full()) return fail("Movement storage exhausted");
+        MovementState::Actor actor;
         actor.index = i;
         actor.bind(obj);
         actor.controller.origin = origin;
@@ -60,30 +36,20 @@ struct MovementSystem {
         if (!actor.controller.spawn(scenes.physics.plane(), actor.anchor(obj), size))
             return fail("Cannot create movement body");
         if (auto* offset = obj.getComponent<Components::SpriteOffset>()) actor.depth = offset->z;
-        if (!actors.append(actor)) return fail("Movement storage exhausted");
+        if (!state.actors.append(actor)) return fail("Movement storage exhausted");
         return {};
     }
-    Actor* focus(int player) {
-        Actor* first{};
-        for (auto& actor : actors) {
-            if (!actor.active) continue;
-            if (actor.player == player) return &actor;
-            if (!first || (actor.player >= 0 && (first->player < 0 || actor.player < first->player)))
-                first = &actor;
-        }
-        return first;
-    }
-    Status start(Runtime& runtime, Scenes& scenes, ViewSystem& view, auto&...) {
+    Status start(Runtime& runtime, Scenes& scenes, const ViewState& view, MovementState& state) {
         Physics geometry;
         geometry.origin = {16, view.originY / 10};
         return scenes.each(runtime, [&](unsigned i, Object& obj) -> Status {
             auto* rigid = obj.getComponent<Components::RigidBody2D>();
-            if (rigid) otherBodies = true;
+            if (rigid) state.otherBodies = true;
 #if ALPHA_PHYSICS_3D
-            if (obj.getComponent<Components::RigidBody3D>()) otherBodies = true;
+            if (obj.getComponent<Components::RigidBody3D>()) state.otherBodies = true;
 #endif
             if (obj.getComponent<Components::Movement>()) {
-                if (auto status = attach(scenes, i, obj, geometry.origin); !status) return status;
+                if (auto status = attach(state, scenes, i, obj, geometry.origin); !status) return status;
             } else if (obj.getComponent<Components::PlayerBody>())
                 return fail("PlayerBody requires Movement");
             if (obj.getComponent<Components::Boundary>() &&
@@ -92,20 +58,23 @@ struct MovementSystem {
             if (auto* obstacle = obj.getComponent<Components::Obstacle>())
                 if (!rigid && !geometry.obstacle(scenes.physics.plane(), view.position(obj), *obstacle))
                     return fail("Cannot create obstacle");
-            if (obj.getComponent<Components::FollowPath>()) pathsPresent = true;
+            if (obj.getComponent<Components::FollowPath>()) state.pathsPresent = true;
             return {};
         });
     }
-    Status update(Runtime& runtime, Scenes& scenes, float dt, const Commands& keys, ViewSystem& view,
-                  auto&... paths) {
-        bool simulate = pathsPresent || otherBodies;
+    Status update(Runtime& runtime, Scenes& scenes, float dt, const Commands& keys, const ViewState& view,
+#if ALPHA_GAME_OPTIONAL_SCENES
+                  PathState& paths,
+#endif
+                  MovementState& state) {
+        bool simulate = state.pathsPresent || state.otherBodies;
         bool controlled = false;
-        for (auto& actor : actors) actor.present = false;
+        for (auto& actor : state.actors) actor.present = false;
         auto control = [&](unsigned i, Object& obj, const Components::Movement& movement) -> Status {
-            auto* known = find(i);
+            auto* known = state.find(i);
             if (!known) {
-                if (auto result = attach(scenes, i, obj, {16, view.originY / 10}); !result) return result;
-                known = &actors.back();
+                if (auto result = attach(state, scenes, i, obj, {16, view.originY / 10}); !result) return result;
+                known = &state.actors.back();
             }
             auto& actor = *known;
             if (!actor.active) {
@@ -129,12 +98,12 @@ struct MovementSystem {
             return {};
         };
         if (auto status = scenes.each<Components::Movement>(runtime, control); !status) return status;
-        for (auto& actor : actors)
+        for (auto& actor : state.actors)
             if (!actor.present && actor.active) {
                 actor.active = actor.paused = false;
                 actor.controller.setEnabled(false);
             }
-        if (view.camera < 0 && !controlled && !pathsPresent) return scenes.updateControls(runtime, dt);
+        if (view.camera < 0 && !controlled && !state.pathsPresent) return scenes.updateControls(runtime, dt);
         if (!simulate) {
             scenes.sync(runtime);
             return {};
@@ -142,18 +111,22 @@ struct MovementSystem {
         scenes.simulate(
             runtime, dt,
             [&](float step) {
-                for (auto& actor : actors) {
+                for (auto& actor : state.actors) {
                     if (!actor.active) continue;
                     if (!actor.paused)
                         actor.controller.steer(actor.direction, actor.config, step);
                     else
                         actor.controller.stop();
                 }
-                (paths.step(runtime, scenes, step), ...);
+#if ALPHA_GAME_OPTIONAL_SCENES
+                paths.step(runtime, scenes, step);
+#endif
             },
             .02f);
-        (paths.sync(runtime, scenes, view), ...);
-        for (auto& actor : actors) {
+#if ALPHA_GAME_OPTIONAL_SCENES
+        paths.sync(runtime, scenes, view);
+#endif
+        for (auto& actor : state.actors) {
             if (!actor.active || actor.paused) continue;
             auto p = actor.position();
             actor.displacement = p - actor.displacement;

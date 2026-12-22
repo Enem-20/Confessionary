@@ -1,7 +1,7 @@
 #pragma once
 
-#include "DialogueSystem.hpp"
-#include "MovementSystem.hpp"
+#include "DialogueState.hpp"
+#include "MovementState.hpp"
 #include <Alpha/Engine/Interaction2D.hpp>
 #include <cstdio>
 
@@ -9,7 +9,7 @@ namespace Gameplay {
 class InteractionSystem {
     using Interactions = Alpha::Engine::Physics::Interaction2D;
     struct Contact {
-        MovementSystem::Actor* actor;
+        MovementState::Actor* actor;
         Interactions contacts;
         std::string hint;
     };
@@ -17,7 +17,7 @@ class InteractionSystem {
     std::vector<unsigned> labels_;
     std::vector<unsigned> targets_;
 
-    void interact(Runtime& runtime, Scenes& scenes, Object& player, bool use, const ViewSystem& view,
+    void interact(Runtime& runtime, Scenes& scenes, Object& player, bool use, const ViewState& view,
                   Contact& contact) {
         auto* input = player.getComponent<Components::Interactor>();
         auto* body = player.getComponent<Components::PlayerBody>();
@@ -47,9 +47,9 @@ class InteractionSystem {
     }
 
   public:
+    static constexpr auto phase = FramePhase::Rendering;
     static constexpr int order = 30;
-    using Dependencies = Uses<ViewSystem, MovementSystem, DialogueSystem>;
-    Status start(Runtime& runtime, Scenes& scenes, ViewSystem&, MovementSystem& movement, DialogueSystem&) {
+    Status start(Runtime& runtime, Scenes& scenes, MovementState& movement) {
         for (auto& actor : movement.actors) {
             auto* obj = scenes.object(runtime, actor.index);
             if (obj && obj->getComponent<Components::Interactor>()) contacts_.push_back({&actor, {}, {}});
@@ -66,8 +66,7 @@ class InteractionSystem {
                 return {};
             });
     }
-    Status update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, ViewSystem& view,
-                  MovementSystem&, DialogueSystem&) {
+    Status update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, const ViewState& view) {
         if (targets_.empty()) return {};
         for (auto& contact : contacts_) {
             auto& actor = *contact.actor;
@@ -77,7 +76,7 @@ class InteractionSystem {
         }
         return {};
     }
-    Status draw(Runtime& runtime, Scenes& scenes, ViewSystem& world, MovementSystem&, DialogueSystem& ui) {
+    Status draw(Runtime& runtime, Scenes& scenes, const ViewState& world, const DialogueState& ui) {
         if (labels_.empty() || contacts_.empty()) return {};
         auto v = bounds(runtime, scenes);
         if (v.w < 2 || v.h < 2) return {};
