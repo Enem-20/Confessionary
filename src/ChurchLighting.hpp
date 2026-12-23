@@ -14,6 +14,7 @@ class ChurchLighting {
             return {.32f * a, .46f * a, .85f * a};
         }
         float overlayFrame() const { return std::floor(time * 20.f); }
+        static constexpr auto lightShader() { return "shaders/church-light.slang"; }
         float lanternStrength() const { return brightness * .88f; }
         unsigned coneColor() const { return 0x887451; }
         float coneGain() const { return brightness * (.24f + .2f * faith); }
