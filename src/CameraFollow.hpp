@@ -8,16 +8,17 @@
 namespace Gameplay {
 inline void followCamera(Alpha::Engine::CameraProjection2D& view, Alpha::Engine::Point2D target,
                          const Components::CameraFollower& settings, float dt) {
-    constexpr int immediate = 0, withDeadZone = 2;
+    using Mode = Components::CameraFollower::Mode;
+    const auto mode = settings.followMode();
     float speed = settings.smoothSpeed;
-    if (settings.mode == withDeadZone) {
+    if (mode == Mode::DeadZone) {
         const auto delta = target - view.centre;
         const float zone = std::clamp(settings.deadZone, 0.f, 1.f);
         if (std::abs(delta.x) <= zone * view.halfWidth && std::abs(delta.y) <= zone * view.halfHeight)
             return;
         speed = settings.deadZoneSpeed;
     }
-    const float weight = settings.mode == immediate ? 1.f : std::clamp(speed * dt, 0.f, 1.f);
+    const float weight = mode == Mode::Instant ? 1.f : std::clamp(speed * dt, 0.f, 1.f);
     view.centre = view.centre.lerp(target, weight);
 }
 }

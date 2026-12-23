@@ -19,9 +19,19 @@ struct Movement {
 };
 
 struct CameraFollower {
-    int mode{2};
+    enum class Mode : int { Instant = 0, Smooth = 1, DeadZone = 2 };
+
+    int mode{static_cast<int>(Mode::DeadZone)};
     float deadZone{.5f};
     float smoothSpeed{5}, deadZoneSpeed{1};
+
+    constexpr Mode followMode() const noexcept { return static_cast<Mode>(mode); }
+
+    static constexpr void editorChoices(auto&& choice) {
+        choice("mode", static_cast<int>(Mode::Instant), "Instant");
+        choice("mode", static_cast<int>(Mode::Smooth), "Smooth");
+        choice("mode", static_cast<int>(Mode::DeadZone), "Dead Zone");
+    }
 };
 
 struct Spirituality {
