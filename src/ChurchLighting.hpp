@@ -156,8 +156,10 @@ class ChurchLighting {
 #if !ALPHA_PS1
         const auto* fog = obj.getComponent<Components::SightFogOccluder>();
         const auto footprint = sightFogFootprint(fog, block);
-        if (footprint)
-            fog_.add(position + footprint->centre, footprint->half, fog ? fog->opacity : 1.f);
+        if (footprint) {
+            if (fog) fog_.add(position + footprint->centre, footprint->half, fog->opacity, fog->falloffDistance);
+            else fog_.add(position + footprint->centre, footprint->half);
+        }
 #endif
         if (block) {
             const Point centre = position + Point{block->x, block->y};

@@ -1210,6 +1210,10 @@
             {
               "name": "opacity",
               "value": 0.55
+            },
+            {
+              "name": "falloffDistance",
+              "value": 3.1
             }
           ]
         },
@@ -1404,6 +1408,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -1485,6 +1493,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -1566,6 +1578,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -1647,6 +1663,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -1728,6 +1748,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -1809,6 +1833,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -1890,6 +1918,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -1971,6 +2003,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -2052,6 +2088,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -2133,6 +2173,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -2235,6 +2279,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },
@@ -2316,6 +2364,10 @@
             {
               "name": "opacity",
               "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
             }
           ]
         },

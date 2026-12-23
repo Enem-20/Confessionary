@@ -28,11 +28,11 @@ class SightFog {
     using Area = Alpha::Engine::UI::WidgetArea;
     struct Blocker {
         Box box;
-        float opacity;
+        float opacity, falloffDistance;
     };
     struct Bounds {
         Point low, high;
-        float opacity;
+        float opacity, falloffDistance;
     };
     std::vector<Blocker> blockers_;
     std::vector<Bounds> relative_;
@@ -54,11 +54,11 @@ class SightFog {
     void updateBlockers() {
         relative_.clear();
         relative_.reserve(blockers_.size());
-        for (const auto& [box, opacity] : blockers_) {
+        for (const auto& [box, opacity, falloffDistance] : blockers_) {
             const auto centre = box.centre - eye_;
             const auto low = centre - box.half, high = centre + box.half;
             if (!(low.x <= 0 && low.y <= 0 && high.x >= 0 && high.y >= 0))
-                relative_.push_back({low, high, opacity});
+                relative_.push_back({low, high, opacity, falloffDistance});
         }
         lastEye_ = eye_;
     }
@@ -80,11 +80,11 @@ class SightFog {
         dirty_ = true;
     }
 
-    void add(Point centre, Point half, float opacity = 1) {
+    void add(Point centre, Point half, float opacity = 1, float falloffDistance = 0) {
         if (!(half.x > 0 && half.y > 0 && opacity > 0) ||
             !std::isfinite(centre.x + half.x) || !std::isfinite(centre.y + half.y))
             return;
-        blockers_.push_back({{centre, half}, std::min(1.f, opacity)});
+        blockers_.push_back({{centre, half}, std::min(1.f, opacity), std::max(0.f, falloffDistance)});
         dirty_ = true;
     }
 
@@ -96,7 +96,8 @@ class SightFog {
         const Point low{std::min(0.f, delta.x), std::min(0.f, delta.y)};
         const Point high{std::max(0.f, delta.x), std::max(0.f, delta.y)};
         const Point inverse{delta.x ? 1 / delta.x : 0, delta.y ? 1 / delta.y : 0};
-        const float depth = std::max(std::abs(delta.x), std::abs(delta.y)) / softness_;
+        const float depth = std::max(std::abs(delta.x), std::abs(delta.y));
+        const float inverseSoftness = 1 / softness_;
         float amount = 0;
         for (const auto& box : relative_) {
             if (box.opacity <= amount) continue;
@@ -104,8 +105,18 @@ class SightFog {
             float entry = 0, exit = 1;
             if (!intersect(delta.x, inverse.x, box.low.x, box.high.x, entry, exit) ||
                 !intersect(delta.y, inverse.y, box.low.y, box.high.y, entry, exit)) continue;
-            const float fade = Alpha::Engine::ViewLight2D::smooth((1 - exit) * depth);
-            amount = std::max(amount, box.opacity * fade);
+            const float behind = (1 - exit) * depth;
+            const float edge = Alpha::Engine::ViewLight2D::smooth(behind * inverseSoftness);
+            float coverage = box.opacity * edge;
+            if (box.opacity < 1) {
+                const float observerDistance = entry * depth;
+                const float reach = box.falloffDistance > 0
+                    ? std::min(observerDistance, softness_ + box.falloffDistance) : observerDistance;
+                if (behind >= reach) continue;
+                const float fadeStart = std::min(softness_, reach * .5f);
+                coverage *= 1 - Alpha::Engine::ViewLight2D::smooth((behind - fadeStart) / (reach - fadeStart));
+            }
+            amount = std::max(amount, coverage);
             if (amount >= 1) return opacity_;
         }
         return opacity_ * amount;

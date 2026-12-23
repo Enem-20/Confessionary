@@ -19,6 +19,7 @@ struct SightFogOccluder {
     float x{}, y{}, width{1}, height{1};
     bool enabled{true};
     float opacity{1};
+    float falloffDistance{2.5f};
     bool useObstacle{};
 };
 
