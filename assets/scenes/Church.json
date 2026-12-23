@@ -394,6 +394,10 @@
             {
               "name": "dh",
               "value": 0
+            },
+            {
+              "name": "visionSurface",
+              "value": 1
             }
           ]
         }
@@ -495,6 +499,10 @@
             {
               "name": "dh",
               "value": 0
+            },
+            {
+              "name": "visionSurface",
+              "value": 1
             }
           ]
         }
@@ -534,6 +542,10 @@
             {
               "name": "dh",
               "value": 0.0
+            },
+            {
+              "name": "visionSurface",
+              "value": 1
             }
           ]
         }
@@ -551,6 +563,27 @@
       "color": "#ffffff",
       "material": "materials/pillar_thin.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.0625
+            },
+            {
+              "name": "y",
+              "value": -4.65625
+            },
+            {
+              "name": "width",
+              "value": 1.375
+            },
+            {
+              "name": "height",
+              "value": 0.375
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -619,6 +652,27 @@
       "color": "#ffffff",
       "material": "materials/pillar_thin.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.0625
+            },
+            {
+              "name": "y",
+              "value": -4.65625
+            },
+            {
+              "name": "width",
+              "value": 1.375
+            },
+            {
+              "name": "height",
+              "value": 0.375
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -730,6 +784,10 @@
             {
               "name": "dh",
               "value": 0.25
+            },
+            {
+              "name": "visionSurface",
+              "value": 1
             }
           ]
         }
@@ -747,6 +805,27 @@
       "color": "#ffffff",
       "material": "materials/pillar_thin.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.0625
+            },
+            {
+              "name": "y",
+              "value": -4.65625
+            },
+            {
+              "name": "width",
+              "value": 1.375
+            },
+            {
+              "name": "height",
+              "value": 0.375
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -815,6 +894,27 @@
       "color": "#ffffff",
       "material": "materials/pillar_thin.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.0625
+            },
+            {
+              "name": "y",
+              "value": -4.65625
+            },
+            {
+              "name": "width",
+              "value": 1.375
+            },
+            {
+              "name": "height",
+              "value": 0.375
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -944,6 +1044,10 @@
             {
               "name": "dh",
               "value": -0.5
+            },
+            {
+              "name": "visionSurface",
+              "value": 1
             }
           ]
         }
@@ -2666,6 +2770,14 @@
             {
               "name": "eye",
               "value": 0.3
+            },
+            {
+              "name": "occlusionOpacity",
+              "value": 0.88
+            },
+            {
+              "name": "occlusionSoftness",
+              "value": 0.22
             }
           ]
         },

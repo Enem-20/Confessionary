@@ -7,11 +7,17 @@ struct Boundary {};
 struct ChurchSprite {
     int order{};
     float dx{}, dy{}, dw{}, dh{};
+    bool visionSurface{};
 };
 
 struct Obstacle {
     float x{}, y{}, width{1}, height{1};
     bool capsule{};
+};
+
+struct SightFogOccluder {
+    float x{}, y{}, width{1}, height{1};
+    bool enabled{true};
 };
 
 struct Movement {
@@ -64,6 +70,7 @@ struct PointLight {
 
 struct Vision {
     float angle{105}, radius{10}, near{2}, peripheral{.36f}, eye{.3f};
+    float occlusionOpacity{}, occlusionSoftness{.2f};
 };
 #if !ALPHA_PS1
 struct LightingStyle {

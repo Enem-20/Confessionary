@@ -3,6 +3,7 @@
 #include "Input.hpp"
 #include <Alpha/Engine/SceneLights2D.hpp>
 #if !ALPHA_PS1
+#include "SightFog.hpp"
 #include <string>
 #include <string_view>
 #endif
@@ -63,6 +64,7 @@ class ChurchLighting {
     Alpha::Engine::SceneLights2D<capacity>::WithShaftCapacity<24> field_;
 #if !ALPHA_PS1
     std::string shader_;
+    SightFog fog_;
 #endif
     Point direction_{-1, 0}, pointer_{}, lantern_{};
     bool usingStick_{};
@@ -112,10 +114,6 @@ class ChurchLighting {
         if (asset) shader_ = (*asset)->shader;
     }
 #endif
-    bool add(Point p, const Components::Obstacle& obstacle, bool casts) {
-        return field_.obstacle(p + Point{obstacle.x, obstacle.y},
-                               {obstacle.width * .5f, obstacle.height * .5f}, casts);
-    }
     void setBooth(Point point) {
         booth = point;
     }
@@ -151,25 +149,40 @@ class ChurchLighting {
                                std::max(0.f, light->intensity), std::max(0.f, light->faithGain), radius,
                                std::clamp(light->innerRadius, 0.f, radius)});
         }
-        if (auto* block = obj.getComponent<Components::Obstacle>()) {
-            if (obj.getComponent<Components::Boundary>()) return true;
+        if (obj.getComponent<Components::Boundary>()) return true;
+        const auto* block = obj.getComponent<Components::Obstacle>();
+#if !ALPHA_PS1
+        if (const auto* fog = obj.getComponent<Components::SightFogOccluder>()) {
+            if (fog->enabled) fog_.add(position + Point{fog->x, fog->y}, {fog->width * .5f, fog->height * .5f});
+        } else if (block) {
+            fog_.add(position + Point{block->x, block->y}, {block->width * .5f, block->height * .5f});
+        }
+#endif
+        if (block) {
             bool casts = obj.getComponent<Components::ShadowCaster>() != nullptr;
 #if !ALPHA_PS1
             casts &= obj.getComponent<Components::ChurchSprite>() == nullptr;
 #endif
-            return add(position, *block, casts);
+            return field_.obstacle(position + Point{block->x, block->y}, {block->width * .5f, block->height * .5f}, casts);
         }
         return true;
     }
 #if !ALPHA_PS1
     void spriteShadows(std::span<const Alpha::Engine::Occluder2D> shapes) { field_.spriteShadows(shapes); }
+    SightFog& fog() { return fog_; }
 #endif
     bool load(Batch& batch) {
+#if !ALPHA_PS1
+        fog_.configure(vision.occlusionOpacity, vision.occlusionSoftness);
+#endif
         return field_.load(batch, vision.angle, vision.radius, vision.near, vision.peripheral);
     }
     void aim(Point p, const Alpha::Engine::CameraProjection2D& camera, Region area, Point aim,
              Alpha::Engine::PointerInput input, bool tracking) {
         Point origin = p + Point{0, vision.eye};
+#if !ALPHA_PS1
+        fog_.aim(origin);
+#endif
         lantern_ = p + Point{profile_.lantern.x, profile_.lantern.y};
         Point pointer{input.x, input.y};
         if (tracking && aim.dot(aim) > .05f) {

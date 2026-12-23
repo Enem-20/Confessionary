@@ -45,8 +45,9 @@ class ChurchSprites {
         float depth{};
         Batch::Placement placement{};
 #if !ALPHA_PS1
-        bool casts{};
+        bool casts{}, visionSurface{};
         std::optional<Alpha::Engine::Occluder2D> fallback;
+        std::optional<Alpha::Engine::Occluder2D> fogFootprint;
 #endif
     };
 
@@ -167,9 +168,15 @@ class ChurchSprites {
 #if !ALPHA_PS1
                 auto& item = items_[items_.size() - 1];
                 item.casts = obj.getComponent<Components::ShadowCaster>() != nullptr;
+                item.visionSurface = art->visionSurface;
                 if (auto* obstacle = obj.getComponent<Components::Obstacle>())
                     item.fallback = Alpha::Engine::Occluder2D{{obstacle->x, obstacle->y},
                         {obstacle->width * .5f, obstacle->height * .5f}};
+                if (auto* occluder = obj.getComponent<Components::SightFogOccluder>()) {
+                    if (occluder->enabled && occluder->width > 0 && occluder->height > 0)
+                        item.fogFootprint = Alpha::Engine::Occluder2D{{occluder->x, occluder->y},
+                            {occluder->width * .5f, occluder->height * .5f}};
+                } else item.fogFootprint = item.fallback;
 #endif
             }
         }
@@ -193,14 +200,37 @@ class ChurchSprites {
         refreshSprites(runtime, scenes, unit);
         auto origin = project({});
         int ox = int(origin.x * 256) + 128, oy = int(origin.y * 256) + 128;
-        for (auto& item : items_) {
-            if (!batch_.draw(item.image, item.placement.project(ox, oy), item.tint))
-                return Alpha::Engine::fail("Cannot draw church");
+        auto drawItem = [&](const Item& item, unsigned tint) {
+            return batch_.draw(item.image, item.placement.project(ox, oy), tint);
+        };
 #if !ALPHA_PS1
-            if (item.casts)
-                shadows_.add(item.image.source, item.position.centre(originY_), {item.width, item.height},
-                             0, false, item.fallback);
+        auto& fog = lights.fog();
+        const bool fogEnabled = fog.enabled();
+        if (fogEnabled) {
+            for (const auto& item : items_)
+                if (item.visionSurface && !drawItem(item, item.tint))
+                    return Alpha::Engine::fail("Cannot draw church surfaces");
+            if (!fog.draw(batch_.frame(), v, camera.view)) return Alpha::Engine::fail("Cannot draw sight fog");
+        }
 #endif
+        for (auto& item : items_) {
+#if !ALPHA_PS1
+            const auto centre = item.position.centre(originY_);
+            if (item.casts)
+                shadows_.add(item.image.source, centre, {item.width, item.height}, 0, false, item.fallback);
+            if (fogEnabled) {
+                if (item.visionSurface) continue;
+                const Point foot = centre - Point{0, item.height * .5f};
+                const auto darkness = item.fogFootprint
+                    ? fog.darkness(foot, {centre + item.fogFootprint->centre, item.fogFootprint->half})
+                    : fog.darkness(foot);
+                const unsigned shade = unsigned((1 - darkness) * 255 + .5f);
+                if (!drawItem(item, Alpha::Engine::detail::modulate(item.tint, shade * 0x010101)))
+                    return Alpha::Engine::fail("Cannot draw church props");
+                continue;
+            }
+#endif
+            if (!drawItem(item, item.tint)) return Alpha::Engine::fail("Cannot draw church");
         }
 #if !ALPHA_PS1
         for (auto& sprite : characters_) {
