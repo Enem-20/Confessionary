@@ -6,6 +6,8 @@
 namespace Gameplay {
 struct Procession {
     using Batch = Alpha::Engine::SpriteBatch2D;
+    static constexpr Point figureSize{26.f / 16, 36.f / 16};
+    static constexpr Point figureOffset{0, 17.f / 16};
     static bool draw(Batch& batch, Region v, const Alpha::Engine::CameraProjection2D& camera,
                      const ChurchLighting& lights, const Service& game, Batch::Image sheet, bool visitors,
                      auto&& players) {
@@ -15,9 +17,9 @@ struct Procession {
         auto draw = [&](Batch::Image image, Point at, int frame, bool flip, unsigned color, float opacity) {
             if (!image || opacity <= 0) return;
             auto spot = project(at);
-            float pixel = unit / 16;
-            Region box{int(spot.x - 13 * pixel), int(spot.y - 35 * pixel), int(26 * pixel + .5f),
-                       int(36 * pixel + .5f)};
+            Region box{int(spot.x - figureSize.x * .5f * unit),
+                       int(spot.y - (figureOffset.y + figureSize.y * .5f) * unit),
+                       int(figureSize.x * unit + .5f), int(figureSize.y * unit + .5f)};
             ok &= batch.draw(image, box, color, frame, 8, flip, false, opacity);
         };
 

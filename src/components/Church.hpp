@@ -54,6 +54,32 @@ struct WindowLight {
 struct Vision {
     float angle{105}, radius{10}, near{2}, peripheral{.36f}, eye{.3f};
 };
+struct LightingStyle {
+    struct Ambient {
+        float red{.32f}, green{.46f}, blue{.85f};
+        float intensity{.12f}, faithGain{.16f};
+    };
+    struct Lantern {
+        float red{1}, green{.65f}, blue{.32f};
+        float intensity{.88f}, radius{4.1f}, innerRadius{.6f};
+    };
+    struct Shadows {
+        float lightOpacity{.95f}, lightEmitterRadius{.14f};
+        float lanternOpacity{.95f}, lanternEmitterRadius{.18f};
+        float windowSpread{.07f};
+    };
+    Ambient ambient;
+    Lantern lantern;
+    Shadows shadows;
+    float candleRadius{4.8f};
+    bool useShader{true};
+    int priority{};
+
+    static constexpr void editorChoices(auto&& choice) {
+        choice("useShader", 1, "Slang");
+        choice("useShader", 0, "CPU");
+    }
+};
 struct TraceSite {
     int kind{};
     float x{}, y{};

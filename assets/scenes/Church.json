@@ -206,6 +206,87 @@
       "material": "materials/Empty.mat",
       "components": [
         {
+          "type": "LightingStyle",
+          "fields": [
+            {
+              "name": "ambient.red",
+              "value": 0.32
+            },
+            {
+              "name": "ambient.green",
+              "value": 0.46
+            },
+            {
+              "name": "ambient.blue",
+              "value": 0.85
+            },
+            {
+              "name": "ambient.intensity",
+              "value": 0.12
+            },
+            {
+              "name": "ambient.faithGain",
+              "value": 0.16
+            },
+            {
+              "name": "lantern.red",
+              "value": 1
+            },
+            {
+              "name": "lantern.green",
+              "value": 0.65
+            },
+            {
+              "name": "lantern.blue",
+              "value": 0.32
+            },
+            {
+              "name": "lantern.intensity",
+              "value": 0.88
+            },
+            {
+              "name": "lantern.radius",
+              "value": 4.1
+            },
+            {
+              "name": "lantern.innerRadius",
+              "value": 0.6
+            },
+            {
+              "name": "shadows.lightOpacity",
+              "value": 0.95
+            },
+            {
+              "name": "shadows.lightEmitterRadius",
+              "value": 0.14
+            },
+            {
+              "name": "shadows.lanternOpacity",
+              "value": 0.95
+            },
+            {
+              "name": "shadows.lanternEmitterRadius",
+              "value": 0.18
+            },
+            {
+              "name": "shadows.windowSpread",
+              "value": 0.07
+            },
+            {
+              "name": "candleRadius",
+              "value": 4.8
+            },
+            {
+              "name": "useShader",
+              "value": 1
+            },
+            {
+              "name": "priority",
+              "value": 0
+            }
+          ]
+        },
+        {
           "type": "Spirituality",
           "fields": [
             {

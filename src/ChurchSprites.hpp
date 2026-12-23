@@ -4,6 +4,9 @@
 #include "MovementState.hpp"
 #include "ViewState.hpp"
 #include <bit>
+#if !ALPHA_PS1
+#include "ChurchShadows.hpp"
+#endif
 
 namespace Gameplay {
 struct ChurchPosition {
@@ -41,6 +44,10 @@ class ChurchSprites {
         unsigned tint;
         float depth{};
         Batch::Placement placement{};
+#if !ALPHA_PS1
+        bool casts{};
+        std::optional<Alpha::Engine::Occluder2D> fallback;
+#endif
     };
 
     struct Character {
@@ -48,9 +55,15 @@ class ChurchSprites {
         Batch::Image image;
         float stride{};
         bool left{};
+#if !ALPHA_PS1
+        bool casts{};
+#endif
     };
     Scenes::Storage::List<Character, "Movement"> characters_;
     Batch batch_;
+#if !ALPHA_PS1
+    ChurchShadows shadows_;
+#endif
     Batch::Image relic_[2]{}, sheet_;
     Alpha::Engine::GameList<Item, Alpha::Engine::GameLimits::objects> items_;
     float unit_{}, originY_{};
@@ -141,6 +154,9 @@ class ChurchSprites {
             if (actor) {
                 if (!sheet_) sheet_ = *image;
                 characters_.push_back({actor, *image});
+#if !ALPHA_PS1
+                characters_[characters_.size() - 1].casts = obj.getComponent<Components::ShadowCaster>() != nullptr;
+#endif
             } else {
                 if (auto* prop = obj.getComponent<Components::Relic>()) relic_[prop->chalice] = *image;
                 auto depth = spriteDepth(runtime, scenes, obj, i);
@@ -148,6 +164,13 @@ class ChurchSprites {
                 unsigned rgb = unsigned(shape.r) << 16 | unsigned(shape.g) << 8 | shape.b;
                 items_.push_back({i, *image, ChurchPosition::read(obj), (shape.width + art->dw) / 10,
                                   (shape.height + art->dh) / 10, ChurchLighting::tint(rgb), depth});
+#if !ALPHA_PS1
+                auto& item = items_[items_.size() - 1];
+                item.casts = obj.getComponent<Components::ShadowCaster>() != nullptr;
+                if (auto* obstacle = obj.getComponent<Components::Obstacle>())
+                    item.fallback = Alpha::Engine::Occluder2D{{obstacle->x, obstacle->y},
+                        {obstacle->width * .5f, obstacle->height * .5f}};
+#endif
             }
         }
 
@@ -173,7 +196,21 @@ class ChurchSprites {
         for (auto& item : items_) {
             if (!batch_.draw(item.image, item.placement.project(ox, oy), item.tint))
                 return Alpha::Engine::fail("Cannot draw church");
+#if !ALPHA_PS1
+            if (item.casts)
+                shadows_.add(item.image.source, item.position.centre(originY_), {item.width, item.height},
+                             0, false, item.fallback);
+#endif
         }
+#if !ALPHA_PS1
+        for (auto& sprite : characters_) {
+            const auto& actor = *sprite.actor;
+            if (sprite.casts && actor.active && !actor.paused)
+                shadows_.add(sprite.image.source, actor.position() + Procession::figureOffset, Procession::figureSize,
+                             unsigned(sprite.stride), sprite.left);
+        }
+        shadows_.update(runtime, lights);
+#endif
         auto actors = [&] {
             auto players = [&](auto&& figure) {
                 for (auto& sprite : characters_) {
