@@ -101,6 +101,7 @@ struct LightingStyle {
     LightingCandle candle;
     LightingDust dust;
     bool useShader{true};
+    unsigned shaderPreset{};
     int priority{};
 
     static constexpr void editorChoices(auto&& choice) {

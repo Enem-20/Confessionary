@@ -62,7 +62,7 @@ class ChurchLighting {
     Scenes::Storage::List<PointLight, "PointLight"> points_;
     Alpha::Engine::SceneLights2D<capacity>::WithShaftCapacity<24> field_;
 #if !ALPHA_PS1
-    std::string shader_{"shaders/church-light.slang"};
+    std::string shader_;
 #endif
     Point direction_{-1, 0}, pointer_{}, lantern_{};
     bool usingStick_{};
@@ -102,14 +102,14 @@ class ChurchLighting {
         brightness_ = -1;
     }
 #if !ALPHA_PS1
-    void setShader(const auto& resources, const Alpha::Engine::Material* material) {
-        if (!material) return;
-        if (!material->shader.empty()) {
-            shader_ = material->shader;
-        } else if (!material->source.empty()) {
-            auto asset = resources.template load<Alpha::Engine::Material>(material->source);
-            if (asset && !(**asset).shader.empty()) shader_ = (**asset).shader;
-        }
+    void setShader(const auto& resources) {
+        shader_.clear();
+        if (!profile_.useShader) return;
+        const auto path = profile_.shaderPreset == 0
+            ? "materials/church-light.mat"
+            : "materials/church-light-" + std::to_string(profile_.shaderPreset) + ".mat";
+        auto asset = resources.template load<Alpha::Engine::Material>(path);
+        if (asset) shader_ = (*asset)->shader;
     }
 #endif
     bool add(Point p, const Components::Obstacle& obstacle, bool casts) {

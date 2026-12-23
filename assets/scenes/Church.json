@@ -203,7 +203,7 @@
       "width": 1,
       "height": 1,
       "color": "#ffffff",
-      "material": "materials/church-light.mat",
+      "material": "materials/Empty.mat",
       "components": [
         {
           "type": "LightingStyle",
