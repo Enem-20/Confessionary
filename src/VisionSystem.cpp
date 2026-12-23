@@ -7,11 +7,17 @@ Status VisionSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& wo
     auto* focus = movement.focus(world.player);
     Components::LightingStyle style;
     bool hasStyle = false;
+#if !ALPHA_PS1
+    const Alpha::Engine::Material* styleMaterial{};
+#endif
     auto status = scenes.each(runtime, [&](unsigned i, Object& obj) -> Status {
         if (auto* candidate = obj.getComponent<Components::LightingStyle>();
             candidate && (!hasStyle || candidate->priority > style.priority)) {
             style = *candidate;
             hasStyle = true;
+#if !ALPHA_PS1
+            styleMaterial = obj.getComponent<Alpha::Engine::Material>();
+#endif
         }
         if (auto* eye = obj.getComponent<Components::Vision>();
             eye && (!vision.tracking || (focus && i == focus->index))) {
@@ -21,7 +27,12 @@ Status VisionSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& wo
         if (!vision.lights.bind(obj, world.position(obj))) return fail("Too many lights or obstacles");
         return {};
     });
-    if (status) vision.lights.setStyle(style);
+    if (status) {
+        vision.lights.setStyle(style);
+#if !ALPHA_PS1
+        vision.lights.setShader(runtime.resources(), styleMaterial);
+#endif
+    }
     return status;
 }
 

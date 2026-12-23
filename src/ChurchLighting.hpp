@@ -2,23 +2,39 @@
 
 #include "Input.hpp"
 #include <Alpha/Engine/SceneLights2D.hpp>
+#if !ALPHA_PS1
+#include <string>
+#include <string_view>
+#endif
 
 namespace Gameplay {
 class ChurchLighting {
     using Batch = Alpha::Engine::SpriteBatch2D;
-    static constexpr unsigned capacity = Alpha::Engine::GameLimits::objects;
+#if ALPHA_PS1
+    static constexpr unsigned capacity = std::max(Alpha::Engine::GameLimits::objects + 2,
+        Scenes::Storage::capacity("Candle") + Scenes::Storage::capacity("PointLight"));
+#else
+    static constexpr unsigned capacity = 2 * Alpha::Engine::GameLimits::objects;
+#endif
+    static unsigned rgb(int r, int g, int b) {
+        auto channel = [](int value) { return unsigned(std::clamp(value, 0, 255)); };
+        return channel(r) << 16 | channel(g) << 8 | channel(b);
+    }
     struct Style {
         const Components::LightingStyle& profile;
         float brightness, faith, time;
+#if !ALPHA_PS1
+        std::string_view shader;
+#endif
         Alpha::Engine::Vec3 ambient() const {
             const auto& color = profile.ambient;
             const float gain = brightness * (color.intensity + color.faithGain * faith);
             return {color.red * gain, color.green * gain, color.blue * gain};
         }
         float overlayFrame() const { return std::floor(time * 20.f); }
-        const char* lightShader() const { return profile.useShader ? "shaders/church-light.slang" : ""; }
         float lanternStrength() const { return brightness * profile.lantern.intensity; }
 #if !ALPHA_PS1
+        std::string_view lightShader() const { return profile.useShader ? shader : std::string_view{}; }
         Alpha::Engine::DesktopLightSettings2D lighting() const {
             const auto& s = profile.shadows;
             const auto& l = profile.lantern;
@@ -29,21 +45,25 @@ class ChurchLighting {
 #endif
         unsigned coneColor() const { return 0x887451; }
         float coneGain() const { return brightness * (.24f + .2f * faith); }
-        struct Dust {
-            unsigned count = 7;
-            float speed = .014f, variation = .018f, drift = .51f, shimmer = 1.4f;
-            float size = .075f, spread = .065f, brightness = 230.f;
-        };
-        Dust dust() const { return {}; }
+        const auto& dust() const { return profile.dust; }
     };
     struct Candle {
         Point at;
         float intensity;
         int seed;
     };
+    struct PointLight {
+        Point at;
+        unsigned color;
+        float intensity, faithGain, radius, innerRadius;
+    };
     Components::LightingStyle profile_;
-    Alpha::Engine::GameList<Candle, capacity> candles_;
-    Alpha::Engine::SceneLights2D<capacity + 2>::WithShaftCapacity<24> field_;
+    Scenes::Storage::List<Candle, "Candle"> candles_;
+    Scenes::Storage::List<PointLight, "PointLight"> points_;
+    Alpha::Engine::SceneLights2D<capacity>::WithShaftCapacity<24> field_;
+#if !ALPHA_PS1
+    std::string shader_{"shaders/church-light.slang"};
+#endif
     Point direction_{-1, 0}, pointer_{}, lantern_{};
     bool usingStick_{};
     float faith_{-1}, brightness_{-1};
@@ -73,35 +93,63 @@ class ChurchLighting {
         shadows.lanternEmitterRadius = std::max(0.f, shadows.lanternEmitterRadius);
         shadows.windowSpread = std::max(0.f, shadows.windowSpread);
         profile.candleRadius = std::max(.01f, profile.candleRadius);
+        profile.candle.intensity = std::max(0.f, profile.candle.intensity);
+        profile.candle.faithGain = std::max(0.f, profile.candle.faithGain);
+        profile.candle.glow = std::max(0.f, profile.candle.glow);
+        profile.dust.count = std::min(24u, profile.dust.count);
+        profile.dust.brightness = std::max(0.f, profile.dust.brightness);
         profile_ = profile;
         brightness_ = -1;
     }
+#if !ALPHA_PS1
+    void setShader(const auto& resources, const Alpha::Engine::Material* material) {
+        if (!material) return;
+        if (!material->shader.empty()) {
+            shader_ = material->shader;
+        } else if (!material->source.empty()) {
+            auto asset = resources.template load<Alpha::Engine::Material>(material->source);
+            if (asset && !(**asset).shader.empty()) shader_ = (**asset).shader;
+        }
+    }
+#endif
     bool add(Point p, const Components::Obstacle& obstacle, bool casts) {
         return field_.obstacle(p + Point{obstacle.x, obstacle.y},
                                {obstacle.width * .5f, obstacle.height * .5f}, casts);
     }
     void setBooth(Point point) {
-        if (booth != point) brightness_ = -1;
         booth = point;
     }
     bool bind(Alpha::Engine::GameObject& obj, Point position) {
-        if (auto* window = obj.getComponent<Components::WindowLight>()) {
+        if (auto* window = obj.getComponent<Components::WindowLight>();
+            window && window->enabled && window->intensity > 0) {
             auto sill = position + Point{window->x, window->y};
-            const float pane = window->width / 3;
+            const unsigned short panes = std::clamp(window->panes, 1, 8);
+            const float pane = window->width / panes;
+            const unsigned color = rgb(window->red, window->green, window->blue);
             for (unsigned mask = unsigned(std::max(0, window->openingMask)); mask; mask >>= 1) {
                 if (mask & 1)
-                    for (int i = -1; i <= 1; ++i)
-                        if (!field_.shaft({sill + Point{i * pane, 0}, window->slope, window->drop,
-                                           pane * .37f, window->intensity * (i == 0 ? 1.f : .82f),
-                                           0xbadfff, window->height, static_cast<unsigned short>(i + 1), 3}))
+                    for (unsigned short i = 0; i < panes; ++i) {
+                        const float offset = i - (panes - 1) * .5f;
+                        const float gain = std::abs(offset) <= .5f ? 1.f : std::max(0.f, window->sideIntensity);
+                        if (!field_.shaft({sill + Point{offset * pane, 0}, window->slope, window->drop,
+                                           pane * window->beamWidth, window->intensity * gain,
+                                           color, window->height, i, panes}))
                             return false;
+                    }
                 sill.x += window->spacing;
             }
         }
-        if (auto* candle = obj.getComponent<Components::Candle>()) {
-            Point offset =
-                obj.getComponent<Components::Relic>() ? Point{-.5f / 16, 6.5f / 16} : Point{0, 13.5f / 16};
-            if (!candles_.try_push_back({position + offset, candle->brightness, candle->seed})) return false;
+        if (auto* candle = obj.getComponent<Components::Candle>();
+            candle && candle->enabled && candle->brightness > 0) {
+            if (candles_.size() == candles_.max_size()) return false;
+            candles_.push_back({position + Point{candle->x, candle->y}, candle->brightness, candle->seed});
+        }
+        if (auto* light = obj.getComponent<Components::PointLight>(); light && light->enabled) {
+            const auto radius = std::max(.01f, light->radius);
+            if (points_.size() == points_.max_size()) return false;
+            points_.push_back({position + Point{light->x, light->y}, rgb(light->red, light->green, light->blue),
+                               std::max(0.f, light->intensity), std::max(0.f, light->faithGain), radius,
+                               std::clamp(light->innerRadius, 0.f, radius)});
         }
         if (auto* block = obj.getComponent<Components::Obstacle>()) {
             if (obj.getComponent<Components::Boundary>()) return true;
@@ -122,7 +170,7 @@ class ChurchLighting {
     void aim(Point p, const Alpha::Engine::CameraProjection2D& camera, Region area, Point aim,
              Alpha::Engine::PointerInput input, bool tracking) {
         Point origin = p + Point{0, vision.eye};
-        lantern_ = p + Point{0, .45f};
+        lantern_ = p + Point{profile_.lantern.x, profile_.lantern.y};
         Point pointer{input.x, input.y};
         if (tracking && aim.dot(aim) > .05f) {
             usingStick_ = true;
@@ -144,17 +192,26 @@ class ChurchLighting {
               float brightness, float time, auto&& actors) {
         if (faith_ != faith || brightness_ != brightness) {
             field_.clearSources();
+            const auto& candle = profile_.candle;
+            const auto color = rgb(candle.red, candle.green, candle.blue);
             for (auto& c : candles_)
-                if (!field_.add(c.at, 0xff802e, c.intensity * brightness * (.76f + .95f * faith), profile_.candleRadius, 0, {},
-                                -1, {0xf4a747, 0xffdb73, c.intensity, float(c.seed)}))
+                if (!field_.add(c.at, color, c.intensity * brightness * (candle.intensity + candle.faithGain * faith),
+                                profile_.candleRadius, 0, {}, -1,
+                                {0xf4a747, 0xffdb73, c.intensity * candle.glow, float(c.seed)}))
                     return false;
-            if (!field_.add(booth + Point{.35f, -1.35f}, 0xff9c5c, brightness * (.64f + .4f * faith), 4.5f,
-                            .9f))
-                return false;
+            for (const auto& light : points_)
+                if (!field_.add(light.at, light.color, brightness * (light.intensity + light.faithGain * faith),
+                                light.radius, light.innerRadius))
+                    return false;
             faith_ = faith;
             brightness_ = brightness;
         }
-        return field_.draw(batch, area, camera, lantern_, Style{profile_, brightness, faith, time}, actors);
+#if !ALPHA_PS1
+        const Style style{profile_, brightness, faith, time, shader_};
+#else
+        const Style style{profile_, brightness, faith, time};
+#endif
+        return field_.draw(batch, area, camera, lantern_, style, actors);
     }
 };
 }

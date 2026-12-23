@@ -203,7 +203,7 @@
       "width": 1,
       "height": 1,
       "color": "#ffffff",
-      "material": "materials/Empty.mat",
+      "material": "materials/church-light.mat",
       "components": [
         {
           "type": "LightingStyle",
@@ -962,6 +962,47 @@
       "material": "materials/confessional_booth.mat",
       "components": [
         {
+          "type": "PointLight",
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.35
+            },
+            {
+              "name": "y",
+              "value": -1.35
+            },
+            {
+              "name": "red",
+              "value": 255
+            },
+            {
+              "name": "green",
+              "value": 156
+            },
+            {
+              "name": "blue",
+              "value": 92
+            },
+            {
+              "name": "intensity",
+              "value": 0.64
+            },
+            {
+              "name": "faithGain",
+              "value": 0.4
+            },
+            {
+              "name": "radius",
+              "value": 4.5
+            },
+            {
+              "name": "innerRadius",
+              "value": 0.9
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -1138,6 +1179,14 @@
             {
               "name": "seed",
               "value": 35
+            },
+            {
+              "name": "x",
+              "value": -0.03125
+            },
+            {
+              "name": "y",
+              "value": 0.40625
             }
           ]
         },

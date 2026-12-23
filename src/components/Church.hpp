@@ -49,29 +49,57 @@ struct WindowLight {
     float slope{1.2f}, drop{8}, intensity{.75f};
     float height{2.8f};
     int openingMask{1};
+    int panes{3};
+    int red{186}, green{223}, blue{255};
+    float sideIntensity{.82f}, beamWidth{.37f};
+    bool enabled{true};
+};
+
+struct PointLight {
+    float x{}, y{};
+    int red{255}, green{255}, blue{255};
+    float intensity{1}, faithGain{}, radius{4.5f}, innerRadius{};
+    bool enabled{true};
 };
 
 struct Vision {
     float angle{105}, radius{10}, near{2}, peripheral{.36f}, eye{.3f};
 };
+#if !ALPHA_PS1
 struct LightingStyle {
-    struct Ambient {
+#endif
+    struct LightingAmbient {
         float red{.32f}, green{.46f}, blue{.85f};
         float intensity{.12f}, faithGain{.16f};
     };
-    struct Lantern {
+    struct LightingLantern {
         float red{1}, green{.65f}, blue{.32f};
         float intensity{.88f}, radius{4.1f}, innerRadius{.6f};
+        float x{}, y{.45f};
     };
-    struct Shadows {
+    struct LightingShadows {
         float lightOpacity{.95f}, lightEmitterRadius{.14f};
         float lanternOpacity{.95f}, lanternEmitterRadius{.18f};
         float windowSpread{.07f};
     };
-    Ambient ambient;
-    Lantern lantern;
-    Shadows shadows;
+    struct LightingCandle {
+        int red{255}, green{128}, blue{46};
+        float intensity{.76f}, faithGain{.95f}, glow{1};
+    };
+    struct LightingDust {
+        unsigned count{7};
+        float speed{.014f}, variation{.018f}, drift{.51f}, shimmer{1.4f};
+        float size{.075f}, spread{.065f}, brightness{230.f};
+    };
+#if ALPHA_PS1
+struct LightingStyle {
+#endif
+    LightingAmbient ambient;
+    LightingLantern lantern;
+    LightingShadows shadows;
     float candleRadius{4.8f};
+    LightingCandle candle;
+    LightingDust dust;
     bool useShader{true};
     int priority{};
 
@@ -97,5 +125,7 @@ struct Interactive {
 struct Candle {
     float brightness{1};
     int seed{};
+    float x{}, y{13.5f / 16};
+    bool enabled{true};
 };
 }
