@@ -2219,6 +2219,15 @@
       "material": "materials/candlestick_stand.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "enabled",
+              "value": 0
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -2295,6 +2304,15 @@
       "color": "#ffffff",
       "material": "materials/candlestick_stand.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "enabled",
+              "value": 0
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -2373,6 +2391,15 @@
       "material": "materials/candlestick_stand.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "enabled",
+              "value": 0
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -2449,6 +2476,15 @@
       "color": "#ffffff",
       "material": "materials/candlestick_stand.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "enabled",
+              "value": 0
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -2527,6 +2563,15 @@
       "material": "materials/candlestick_stand.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "enabled",
+              "value": 0
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -2603,6 +2648,15 @@
       "color": "#ffffff",
       "material": "materials/candlestick_stand.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "enabled",
+              "value": 0
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
