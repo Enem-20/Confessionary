@@ -160,7 +160,11 @@ class ChurchSprites {
     }
     Status draw(Runtime& runtime, const Scenes& scenes, Region v, const ViewState& camera,
                 ChurchLighting& lights, const Service& g, bool visitors, float faith, float time) {
+#if ALPHA_PS1
         if (auto status = batch_.begin(runtime.draw(), v, camera.background); !status) return status;
+#else
+        if (auto status = batch_.begin(runtime, v, camera.background); !status) return status;
+#endif
         float unit = v.h / (camera.view.halfHeight * 2);
         auto project = [&](Point pos) { return camera.view.project(pos, v.x, v.y, v.w, v.h); };
         refreshSprites(runtime, scenes, unit);
