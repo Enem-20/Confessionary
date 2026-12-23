@@ -209,7 +209,7 @@ class ChurchSprites {
                 shadows_.add(sprite.image.source, actor.position() + Procession::figureOffset, Procession::figureSize,
                              unsigned(sprite.stride), sprite.left);
         }
-        shadows_.update(runtime, lights);
+        shadows_.update(runtime.resources(), runtime.assetRevision(), lights);
 #endif
         auto actors = [&] {
             auto players = [&](auto&& figure) {

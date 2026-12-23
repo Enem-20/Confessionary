@@ -4,68 +4,86 @@
 #include <bit>
 #include <map>
 #include <optional>
-#include <tuple>
 
 namespace Gameplay {
 class ChurchShadows {
     using Material = Alpha::Engine::Material;
     using Shape = Alpha::Engine::Occluder2D;
     using Mask = Alpha::Engine::SpriteShadow2D;
-    using Path = Alpha::Engine::material_storage::Path;
-    using Key = std::tuple<Path, Path, unsigned, std::array<unsigned, 5>>;
+
+    struct Key {
+        std::string source, texture;
+        unsigned frame;
+        std::array<unsigned, 5> sampling;
+        auto operator<=>(const Key&) const = default;
+    };
 
     struct Caster {
         const Material* material;
         Alpha::Engine::Point2D centre, size;
-        unsigned frame;
         bool mirrored;
         std::optional<Shape> fallback;
+        Key key;
         bool operator==(const Caster&) const = default;
     };
-    std::vector<Caster> current_, previous_;
-    std::vector<Shape> shapes_;
-    std::map<Key, std::optional<Mask>> masks_;
-    std::uint64_t revision_{};
 
-    static Key key(const Material& material, unsigned frame) {
-        const auto bits = [](float value) { return std::bit_cast<unsigned>(value); };
-        return {material.source, material.texture, frame,
-                {bits(material.offsetU), bits(material.offsetV), bits(material.scaleU),
-                 bits(material.scaleV), bits(material.a)}};
-    }
+    struct CachedMask {
+        std::optional<Mask> mask;
+        std::optional<std::uint64_t> revision;
+        std::uint64_t used{};
+    };
+
+    std::vector<Caster> current_, previous_;
+    std::size_t count_{};
+    std::vector<Shape> shapes_;
+    std::map<Key, CachedMask> masks_;
+    std::uint64_t revision_{}, update_{};
 
   public:
     void add(const Material* material, Alpha::Engine::Point2D centre, Alpha::Engine::Point2D size,
              unsigned frame = 0, bool mirrored = false, std::optional<Shape> fallback = {}) {
-        if (material) current_.push_back({material, centre, size, frame, mirrored, fallback});
+        if (!material) return;
+        if (count_ == current_.size()) current_.emplace_back();
+        auto& caster = current_[count_++];
+        const auto bits = [](float value) { return std::bit_cast<unsigned>(value); };
+        caster.material = material;
+        caster.centre = centre;
+        caster.size = size;
+        caster.mirrored = mirrored;
+        caster.fallback = fallback;
+        caster.key.source = material->source;
+        caster.key.texture = material->texture;
+        caster.key.frame = frame;
+        caster.key.sampling = {bits(material->offsetU), bits(material->offsetV), bits(material->scaleU),
+                               bits(material->scaleV), bits(material->a)};
     }
 
-    void update(Alpha::Engine::Runtime& runtime, auto& lights) {
-        if (current_.empty() && previous_.empty()) return;
-        const auto revision = runtime.assetRevision();
-        if (revision == revision_ && current_ == previous_) {
-            current_.clear();
-            return;
-        }
-        if (revision != revision_) masks_.clear();
+    void update(const auto& resources, std::uint64_t revision, auto& lights) {
+        current_.resize(count_);
+        count_ = 0;
+        if ((current_.empty() && previous_.empty()) || (revision == revision_ && current_ == previous_)) return;
         revision_ = revision;
+        ++update_;
         shapes_.clear();
         for (const auto& caster : current_) {
-            auto [it, inserted] = masks_.try_emplace(key(*caster.material, caster.frame));
-            if (inserted) {
-                auto mask = Mask::load(runtime.resources(), *caster.material, caster.frame);
-                if (mask) it->second = std::move(*mask);
+            auto& cached = masks_.try_emplace(caster.key).first->second;
+            cached.used = update_;
+            if (cached.revision != revision) {
+                auto mask = Mask::load(resources, *caster.material, caster.key.frame);
+                if (mask) cached.mask = std::move(*mask);
+                cached.revision = revision;
             }
-            if (it->second) it->second->place(shapes_, caster.centre, caster.size, caster.mirrored);
+            if (cached.mask) cached.mask->place(shapes_, caster.centre, caster.size, caster.mirrored);
             else {
                 auto shape = caster.fallback.value_or(Shape{{}, caster.size * .5f});
                 shape.centre = shape.centre + caster.centre;
                 shapes_.push_back(shape);
             }
         }
+        if (masks_.size() > 64)
+            std::erase_if(masks_, [&](const auto& entry) { return entry.second.used != update_; });
         lights.spriteShadows(shapes_);
         previous_.swap(current_);
-        current_.clear();
     }
 };
 }
