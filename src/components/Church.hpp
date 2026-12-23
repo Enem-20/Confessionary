@@ -18,6 +18,8 @@ struct Obstacle {
 struct SightFogOccluder {
     float x{}, y{}, width{1}, height{1};
     bool enabled{true};
+    float opacity{1};
+    bool useObstacle{};
 };
 
 struct Movement {

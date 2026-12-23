@@ -1,21 +1,40 @@
 #pragma once
 
+#include "components/Church.hpp"
 #include <Alpha/Engine/CameraProjection2D.hpp>
 #include <Alpha/Engine/Display2D.hpp>
 #include <Alpha/Engine/GameFrame.hpp>
 #include <Alpha/Engine/Visibility2D.hpp>
+#include <optional>
 #include <vector>
 
 namespace Gameplay {
+inline std::optional<Alpha::Engine::Occluder2D> sightFogFootprint(const Components::SightFogOccluder* fog,
+                                                                 const Components::Obstacle* obstacle) {
+    if (fog && !fog->enabled) return std::nullopt;
+    const auto bounds = [](const auto& shape) -> std::optional<Alpha::Engine::Occluder2D> {
+        if (!(shape.width > 0 && shape.height > 0)) return std::nullopt;
+        return Alpha::Engine::Occluder2D{{shape.x, shape.y}, {shape.width * .5f, shape.height * .5f}};
+    };
+    if (fog && !fog->useObstacle) return bounds(*fog);
+    if (obstacle) return bounds(*obstacle);
+    return std::nullopt;
+}
+
 class SightFog {
     using Point = Alpha::Engine::Point2D;
     using Box = Alpha::Engine::Occluder2D;
     using Camera = Alpha::Engine::CameraProjection2D;
     using Area = Alpha::Engine::UI::WidgetArea;
+    struct Blocker {
+        Box box;
+        float opacity;
+    };
     struct Bounds {
         Point low, high;
+        float opacity;
     };
-    std::vector<Box> blockers_;
+    std::vector<Blocker> blockers_;
     std::vector<Bounds> relative_;
     std::vector<std::uint8_t> pixels_;
     Point eye_{}, lastEye_{};
@@ -35,11 +54,11 @@ class SightFog {
     void updateBlockers() {
         relative_.clear();
         relative_.reserve(blockers_.size());
-        for (const auto& box : blockers_) {
+        for (const auto& [box, opacity] : blockers_) {
             const auto centre = box.centre - eye_;
             const auto low = centre - box.half, high = centre + box.half;
             if (!(low.x <= 0 && low.y <= 0 && high.x >= 0 && high.y >= 0))
-                relative_.push_back({low, high});
+                relative_.push_back({low, high, opacity});
         }
         lastEye_ = eye_;
     }
@@ -61,10 +80,11 @@ class SightFog {
         dirty_ = true;
     }
 
-    void add(Point centre, Point half) {
-        if (!(half.x > 0 && half.y > 0) || !std::isfinite(centre.x + half.x) || !std::isfinite(centre.y + half.y))
+    void add(Point centre, Point half, float opacity = 1) {
+        if (!(half.x > 0 && half.y > 0 && opacity > 0) ||
+            !std::isfinite(centre.x + half.x) || !std::isfinite(centre.y + half.y))
             return;
-        blockers_.push_back({centre, half});
+        blockers_.push_back({{centre, half}, std::min(1.f, opacity)});
         dirty_ = true;
     }
 
@@ -79,14 +99,16 @@ class SightFog {
         const float depth = std::max(std::abs(delta.x), std::abs(delta.y)) / softness_;
         float amount = 0;
         for (const auto& box : relative_) {
+            if (box.opacity <= amount) continue;
             if (high.x < box.low.x || low.x > box.high.x || high.y < box.low.y || low.y > box.high.y) continue;
             float entry = 0, exit = 1;
             if (!intersect(delta.x, inverse.x, box.low.x, box.high.x, entry, exit) ||
                 !intersect(delta.y, inverse.y, box.low.y, box.high.y, entry, exit)) continue;
-            amount = std::max(amount, (1 - exit) * depth);
+            const float fade = Alpha::Engine::ViewLight2D::smooth((1 - exit) * depth);
+            amount = std::max(amount, box.opacity * fade);
             if (amount >= 1) return opacity_;
         }
-        return opacity_ * Alpha::Engine::ViewLight2D::smooth(amount);
+        return opacity_ * amount;
     }
 
     float darkness(Point receiver, const Box& blocker) const {

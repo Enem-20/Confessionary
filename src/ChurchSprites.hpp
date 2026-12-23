@@ -169,14 +169,11 @@ class ChurchSprites {
                 auto& item = items_[items_.size() - 1];
                 item.casts = obj.getComponent<Components::ShadowCaster>() != nullptr;
                 item.visionSurface = art->visionSurface;
-                if (auto* obstacle = obj.getComponent<Components::Obstacle>())
+                auto* obstacle = obj.getComponent<Components::Obstacle>();
+                if (obstacle)
                     item.fallback = Alpha::Engine::Occluder2D{{obstacle->x, obstacle->y},
                         {obstacle->width * .5f, obstacle->height * .5f}};
-                if (auto* occluder = obj.getComponent<Components::SightFogOccluder>()) {
-                    if (occluder->enabled && occluder->width > 0 && occluder->height > 0)
-                        item.fogFootprint = Alpha::Engine::Occluder2D{{occluder->x, occluder->y},
-                            {occluder->width * .5f, occluder->height * .5f}};
-                } else item.fogFootprint = item.fallback;
+                item.fogFootprint = sightFogFootprint(obj.getComponent<Components::SightFogOccluder>(), obstacle);
 #endif
             }
         }

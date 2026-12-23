@@ -24,7 +24,7 @@ struct Procession {
         };
 
         auto figure = [&](Point at, int frame, bool flip, unsigned color, float opacity) {
-            draw(sheet, at, frame, flip, color, opacity);
+            draw(sheet, at, frame, flip, lights.sightTint(at, color), opacity);
         };
         if (!visitors) {
             players(draw);

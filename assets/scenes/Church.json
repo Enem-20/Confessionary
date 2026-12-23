@@ -1201,6 +1201,19 @@
       "material": "materials/altar_table.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.55
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -1382,6 +1395,19 @@
       "material": "materials/church_pew.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -1449,6 +1475,19 @@
       "color": "#ffffff",
       "material": "materials/church_pew.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -1518,6 +1557,19 @@
       "material": "materials/church_pew.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -1585,6 +1637,19 @@
       "color": "#ffffff",
       "material": "materials/church_pew.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -1654,6 +1719,19 @@
       "material": "materials/church_pew.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -1721,6 +1799,19 @@
       "color": "#ffffff",
       "material": "materials/church_pew.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -1790,6 +1881,19 @@
       "material": "materials/church_pew.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -1857,6 +1961,19 @@
       "color": "#ffffff",
       "material": "materials/church_pew.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -1926,6 +2043,19 @@
       "material": "materials/church_pew.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -1993,6 +2123,19 @@
       "color": "#ffffff",
       "material": "materials/church_pew.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
@@ -2083,6 +2226,19 @@
       "material": "materials/church_pew.mat",
       "components": [
         {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
+        {
           "type": "Obstacle",
           "fields": [
             {
@@ -2150,6 +2306,19 @@
       "color": "#ffffff",
       "material": "materials/church_pew.mat",
       "components": [
+        {
+          "type": "SightFogOccluder",
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            }
+          ]
+        },
         {
           "type": "Obstacle",
           "fields": [
