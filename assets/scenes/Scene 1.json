@@ -1,4 +1,6 @@
 {
+  "canvasHeight": 240,
+  "canvasWidth": 320,
   "name": "Scene 1",
   "objects": [
     {
@@ -30,7 +32,7 @@
       "depth": 100,
       "height": 100,
       "id": 619136061,
-      "material": "",
+      "material": "materials/Mercedes_GLS_2437596239289009040/15__2020_Mercedes_Benz_GLS450_w.mat",
       "model": "models/uploads_files_2787791_Mercedes+Benz+GLS+580.obj",
       "name": "Model",
       "origin": "",

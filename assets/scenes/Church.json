@@ -1,78 +1,103 @@
 {
+  "canvasHeight": 240,
+  "canvasWidth": 320,
   "name": "Church",
   "objects": [
     {
-      "name": "Bottom",
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [],
+          "material": "",
+          "type": "Group"
+        }
+      ],
+      "depth": 100,
+      "height": 1,
       "id": 3,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "Bottom",
+      "origin": "",
       "parent": 26,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
       "x": 160,
       "y": 195,
-      "width": 1,
-      "height": 1,
-      "color": "#ffffff",
-      "material": "materials/Empty.mat",
-      "components": [
-        {
-          "type": "Group",
-          "fields": []
-        }
-      ]
+      "z": 0
     },
     {
-      "name": "Candelabrums",
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [],
+          "material": "",
+          "type": "Group"
+        }
+      ],
+      "depth": 100,
+      "height": 1,
       "id": 9,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "Candelabrums",
+      "origin": "",
       "parent": 23,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
       "x": 160,
       "y": 155,
-      "width": 1,
-      "height": 1,
-      "color": "#ffffff",
-      "material": "materials/Empty.mat",
-      "components": [
-        {
-          "type": "Group",
-          "fields": []
-        }
-      ]
+      "z": 0
     },
     {
-      "name": "BackColumns",
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [],
+          "material": "",
+          "type": "Group"
+        }
+      ],
+      "depth": 100,
+      "height": 1,
       "id": 10,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "BackColumns",
+      "origin": "",
       "parent": 23,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
       "x": 160,
       "y": 155,
-      "width": 1,
-      "height": 1,
-      "color": "#ffffff",
-      "material": "materials/Empty.mat",
-      "components": [
-        {
-          "type": "Group",
-          "fields": []
-        }
-      ]
+      "z": 0
     },
     {
-      "name": "MainCamera",
-      "id": 12,
-      "parent": 0,
-      "role": "Rectangle",
-      "x": 158,
-      "y": 140,
-      "width": 1,
-      "height": 1,
       "color": "#ffffff",
-      "material": "materials/Empty.mat",
       "components": [
         {
-          "type": "View2D",
           "fields": [
             {
               "name": "originY",
-              "value": 155
+              "value": 155.0
             },
             {
               "name": "halfHeight",
@@ -80,86 +105,120 @@
             },
             {
               "name": "r",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "g",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "b",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "cameraZ",
-              "value": -20
+              "value": -20.0
             },
             {
               "name": "sky",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "fov",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "View2D"
         },
         {
-          "type": "Group",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "Group"
         }
-      ]
-    },
-    {
-      "name": "SceneLayout",
-      "id": 23,
+      ],
+      "depth": 100,
+      "height": 1,
+      "id": 12,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "MainCamera",
+      "origin": "",
       "parent": 0,
       "role": "Rectangle",
-      "x": 160,
-      "y": 155,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
       "width": 1,
-      "height": 1,
-      "color": "#ffffff",
-      "material": "materials/Empty.mat",
-      "components": [
-        {
-          "type": "Group",
-          "fields": []
-        }
-      ]
+      "x": 158,
+      "y": 140,
+      "z": 0
     },
     {
-      "name": "Benches",
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [],
+          "material": "",
+          "type": "Group"
+        }
+      ],
+      "depth": 100,
+      "height": 1,
+      "id": 23,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "SceneLayout",
+      "origin": "",
+      "parent": 0,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
+      "x": 160,
+      "y": 155,
+      "z": 0
+    },
+    {
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [],
+          "material": "",
+          "type": "Group"
+        }
+      ],
+      "depth": 100,
+      "height": 1,
       "id": 26,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "Benches",
+      "origin": "",
       "parent": 23,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
       "x": 160,
       "y": 155,
-      "width": 1,
-      "height": 1,
-      "color": "#ffffff",
-      "material": "materials/Empty.mat",
-      "components": [
-        {
-          "type": "Group",
-          "fields": []
-        }
-      ]
+      "z": 0
     },
     {
-      "name": "LevelGrid",
-      "id": 32,
-      "parent": 23,
-      "role": "Rectangle",
-      "x": 160,
-      "y": 155,
-      "width": 1,
-      "height": 1,
       "color": "#ffffff",
-      "material": "materials/Empty.mat",
       "components": [
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -179,34 +238,47 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "Boundary",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "Boundary"
         },
         {
-          "type": "Group",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "Group"
         }
-      ]
-    },
-    {
-      "name": "Church service",
-      "id": 34,
-      "parent": 0,
+      ],
+      "depth": 100,
+      "height": 1,
+      "id": 32,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "LevelGrid",
+      "origin": "",
+      "parent": 23,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
       "x": 160,
       "y": 155,
-      "width": 1,
-      "height": 1,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/Empty.mat",
       "components": [
         {
-          "type": "LightingStyle",
           "fields": [
             {
               "name": "ambient.red",
@@ -230,7 +302,7 @@
             },
             {
               "name": "lantern.red",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "lantern.green",
@@ -278,49 +350,51 @@
             },
             {
               "name": "useShader",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "priority",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "LightingStyle"
         },
         {
-          "type": "Spirituality",
           "fields": [
             {
               "name": "value",
-              "value": 65
+              "value": 65.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Spirituality"
         },
         {
-          "type": "Service",
           "fields": [
             {
               "name": "visitors",
-              "value": 5
+              "value": 5.0
             },
             {
               "name": "minimum",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "maximum",
-              "value": 4
+              "value": 4.0
             },
             {
               "name": "reward",
-              "value": 6
+              "value": 6.0
             },
             {
               "name": "penalty",
-              "value": 12
+              "value": 12.0
             },
             {
               "name": "streak",
-              "value": 3
+              "value": 3.0
             },
             {
               "name": "chance",
@@ -334,50 +408,73 @@
               "name": "brightness",
               "value": 2.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "Service"
         },
         {
-          "type": "Group",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "Group"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 1,
+      "id": 34,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "Church service",
+      "origin": "",
+      "parent": 0,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
+      "x": 160,
+      "y": 155,
+      "z": 0
     },
     {
-      "name": "Top",
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [],
+          "material": "",
+          "type": "Group"
+        }
+      ],
+      "depth": 100,
+      "height": 1,
       "id": 40,
+      "material": "materials/Empty.mat",
+      "model": "",
+      "name": "Top",
+      "origin": "",
       "parent": 26,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 1,
       "x": 160,
       "y": 152,
-      "width": 1,
-      "height": 1,
-      "color": "#ffffff",
-      "material": "materials/Empty.mat",
-      "components": [
-        {
-          "type": "Group",
-          "fields": []
-        }
-      ]
+      "z": 0
     },
     {
-      "name": "Floor",
-      "id": 7,
-      "parent": 32,
-      "role": "Rectangle",
-      "x": 140,
-      "y": 160,
-      "width": 220,
-      "height": 110,
       "color": "#ffffff",
-      "material": "materials/Floor.mat",
       "components": [
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": -20
+              "value": -20.0
             },
             {
               "name": "dx",
@@ -389,34 +486,45 @@
             },
             {
               "name": "dw",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dh",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "visionSurface",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "BackWall",
-      "id": 20,
+      ],
+      "depth": 100,
+      "height": 110,
+      "id": 7,
+      "material": "materials/Floor.mat",
+      "model": "",
+      "name": "Floor",
+      "origin": "",
       "parent": 32,
       "role": "Rectangle",
-      "x": 135,
-      "y": 65,
-      "width": 210,
-      "height": 80,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 220,
+      "x": 140,
+      "y": 160,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/BackWall.mat",
       "components": [
         {
-          "type": "WindowLight",
           "fields": [
             {
               "name": "x",
@@ -428,7 +536,7 @@
             },
             {
               "name": "spacing",
-              "value": 5
+              "value": 5.0
             },
             {
               "name": "width",
@@ -440,7 +548,7 @@
             },
             {
               "name": "drop",
-              "value": 8
+              "value": 8.0
             },
             {
               "name": "intensity",
@@ -452,16 +560,17 @@
             },
             {
               "name": "openingMask",
-              "value": 11
+              "value": 11.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "WindowLight"
         },
         {
-          "type": "TraceSite",
           "fields": [
             {
               "name": "kind",
-              "value": 3
+              "value": 3.0
             },
             {
               "name": "x",
@@ -473,16 +582,17 @@
             },
             {
               "name": "wall",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "TraceSite"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": -10
+              "value": -10.0
             },
             {
               "name": "dx",
@@ -494,38 +604,49 @@
             },
             {
               "name": "dw",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dh",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "visionSurface",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 80,
+      "id": 20,
+      "material": "materials/BackWall.mat",
+      "model": "",
+      "name": "BackWall",
+      "origin": "",
+      "parent": 32,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 210,
+      "x": 135,
+      "y": 65,
+      "z": 0
     },
     {
-      "name": "diagonal_wall_right",
-      "id": 42,
-      "parent": 18,
-      "role": "Rectangle",
-      "x": 262,
-      "y": 82,
-      "width": 51,
-      "height": 125,
       "color": "#ffffff",
-      "material": "materials/wall_diagonal.mat",
       "components": [
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dx",
@@ -545,26 +666,37 @@
             },
             {
               "name": "visionSurface",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 125,
+      "id": 42,
+      "material": "materials/wall_diagonal.mat",
+      "model": "",
+      "name": "diagonal_wall_right",
+      "origin": "",
+      "parent": 18,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 51,
+      "x": 262,
+      "y": 82,
+      "z": 0
     },
     {
-      "name": "pillar_thin (3)",
-      "id": 1,
-      "parent": 10,
-      "role": "Rectangle",
-      "x": 44,
-      "y": 78,
-      "width": 21,
-      "height": 102,
       "color": "#ffffff",
-      "material": "materials/pillar_thin.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "x",
@@ -582,10 +714,11 @@
               "name": "height",
               "value": 0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -605,20 +738,22 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 10
+              "value": 10.0
             },
             {
               "name": "dx",
@@ -636,24 +771,35 @@
               "name": "dh",
               "value": -0.125
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "pillar_thin",
-      "id": 14,
+      ],
+      "depth": 100,
+      "height": 102,
+      "id": 1,
+      "material": "materials/pillar_thin.mat",
+      "model": "",
+      "name": "pillar_thin (3)",
+      "origin": "",
       "parent": 10,
       "role": "Rectangle",
-      "x": 195,
-      "y": 78,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
       "width": 21,
-      "height": 102,
+      "x": 44,
+      "y": 78,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/pillar_thin.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "x",
@@ -671,10 +817,11 @@
               "name": "height",
               "value": 0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -694,16 +841,17 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "TraceSite",
           "fields": [
             {
               "name": "kind",
-              "value": 2
+              "value": 2.0
             },
             {
               "name": "x",
@@ -715,20 +863,22 @@
             },
             {
               "name": "wall",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "TraceSite"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 10
+              "value": 10.0
             },
             {
               "name": "dx",
@@ -746,28 +896,39 @@
               "name": "dh",
               "value": -0.125
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 102,
+      "id": 14,
+      "material": "materials/pillar_thin.mat",
+      "model": "",
+      "name": "pillar_thin",
+      "origin": "",
+      "parent": 10,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 21,
+      "x": 195,
+      "y": 78,
+      "z": 0
     },
     {
-      "name": "highground",
-      "id": 18,
-      "parent": 23,
-      "role": "Rectangle",
-      "x": 257,
-      "y": 158,
-      "width": 67,
-      "height": 76,
       "color": "#ffffff",
-      "material": "materials/floor_section.mat",
       "components": [
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 10
+              "value": 10.0
             },
             {
               "name": "dx",
@@ -787,26 +948,37 @@
             },
             {
               "name": "visionSurface",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 76,
+      "id": 18,
+      "material": "materials/floor_section.mat",
+      "model": "",
+      "name": "highground",
+      "origin": "",
+      "parent": 23,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 67,
+      "x": 257,
+      "y": 158,
+      "z": 0
     },
     {
-      "name": "pillar_thin (2)",
-      "id": 36,
-      "parent": 10,
-      "role": "Rectangle",
-      "x": 94,
-      "y": 78,
-      "width": 21,
-      "height": 102,
       "color": "#ffffff",
-      "material": "materials/pillar_thin.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "x",
@@ -824,10 +996,11 @@
               "name": "height",
               "value": 0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -847,20 +1020,22 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 10
+              "value": 10.0
             },
             {
               "name": "dx",
@@ -878,24 +1053,35 @@
               "name": "dh",
               "value": -0.125
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "pillar_thin (1)",
-      "id": 41,
+      ],
+      "depth": 100,
+      "height": 102,
+      "id": 36,
+      "material": "materials/pillar_thin.mat",
+      "model": "",
+      "name": "pillar_thin (2)",
+      "origin": "",
       "parent": 10,
       "role": "Rectangle",
-      "x": 144,
-      "y": 78,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
       "width": 21,
-      "height": 102,
+      "x": 94,
+      "y": 78,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/pillar_thin.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "x",
@@ -913,10 +1099,11 @@
               "name": "height",
               "value": 0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -936,20 +1123,22 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 10
+              "value": 10.0
             },
             {
               "name": "dx",
@@ -967,28 +1156,39 @@
               "name": "dh",
               "value": -0.125
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 102,
+      "id": 41,
+      "material": "materials/pillar_thin.mat",
+      "model": "",
+      "name": "pillar_thin (1)",
+      "origin": "",
+      "parent": 10,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 21,
+      "x": 144,
+      "y": 78,
+      "z": 0
     },
     {
-      "name": "curtain_red_0",
-      "id": 5,
-      "parent": 42,
-      "role": "Rectangle",
-      "x": 254,
-      "y": 93,
-      "width": 43,
-      "height": 93,
       "color": "#ffffff",
-      "material": "materials/curtain_red.mat",
       "components": [
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 11
+              "value": 11.0
             },
             {
               "name": "dx",
@@ -1006,28 +1206,39 @@
               "name": "dh",
               "value": 0.125
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 93,
+      "id": 5,
+      "material": "materials/curtain_red.mat",
+      "model": "",
+      "name": "curtain_red_0",
+      "origin": "",
+      "parent": 42,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 43,
+      "x": 254,
+      "y": 93,
+      "z": 0
     },
     {
-      "name": "carpet",
-      "id": 8,
-      "parent": 23,
-      "role": "Rectangle",
-      "x": 164,
-      "y": 158,
-      "width": 222,
-      "height": 28,
       "color": "#ffffff",
-      "material": "materials/carpet_red.mat",
       "components": [
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 11
+              "value": 11.0
             },
             {
               "name": "dx",
@@ -1047,26 +1258,37 @@
             },
             {
               "name": "visionSurface",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "booth",
-      "id": 25,
+      ],
+      "depth": 100,
+      "height": 28,
+      "id": 8,
+      "material": "materials/carpet_red.mat",
+      "model": "",
+      "name": "carpet",
+      "origin": "",
       "parent": 23,
       "role": "Rectangle",
-      "x": 171,
-      "y": 97,
-      "width": 33,
-      "height": 44,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 222,
+      "x": 164,
+      "y": 158,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/confessional_booth.mat",
       "components": [
         {
-          "type": "PointLight",
           "fields": [
             {
               "name": "x",
@@ -1078,15 +1300,15 @@
             },
             {
               "name": "red",
-              "value": 255
+              "value": 255.0
             },
             {
               "name": "green",
-              "value": 156
+              "value": 156.0
             },
             {
               "name": "blue",
-              "value": 92
+              "value": 92.0
             },
             {
               "name": "intensity",
@@ -1104,10 +1326,11 @@
               "name": "innerRadius",
               "value": 0.9
             }
-          ]
+          ],
+          "material": "",
+          "type": "PointLight"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -1127,25 +1350,27 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "Interactive",
           "fields": [
             {
               "name": "range",
               "value": 1.9
             }
-          ]
+          ],
+          "material": "",
+          "type": "Interactive"
         },
         {
-          "type": "TraceSite",
           "fields": [
             {
               "name": "kind",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "x",
@@ -1157,16 +1382,17 @@
             },
             {
               "name": "wall",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "TraceSite"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 11
+              "value": 11.0
             },
             {
               "name": "dx",
@@ -1184,28 +1410,39 @@
               "name": "dh",
               "value": -0.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 44,
+      "id": 25,
+      "material": "materials/confessional_booth.mat",
+      "model": "",
+      "name": "booth",
+      "origin": "",
+      "parent": 23,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 33,
+      "x": 171,
+      "y": 97,
+      "z": 0
     },
     {
-      "name": "altar_table",
-      "id": 27,
-      "parent": 18,
-      "role": "Rectangle",
-      "x": 272,
-      "y": 155,
-      "width": 16,
-      "height": 30,
       "color": "#ffffff",
-      "material": "materials/altar_table.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -1215,10 +1452,11 @@
               "name": "falloffDistance",
               "value": 3.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -1238,16 +1476,17 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 12
+              "value": 12.0
             },
             {
               "name": "dx",
@@ -1265,41 +1504,53 @@
               "name": "dh",
               "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 30,
+      "id": 27,
+      "material": "materials/altar_table.mat",
+      "model": "",
+      "name": "altar_table",
+      "origin": "",
+      "parent": 18,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 16,
+      "x": 272,
+      "y": 155,
+      "z": 0
     },
     {
-      "name": "candelabra_0",
-      "id": 35,
-      "parent": 27,
-      "role": "Rectangle",
-      "x": 269,
-      "y": 153,
-      "width": 9,
-      "height": 11,
       "color": "#ffffff",
-      "material": "materials/candelabra.mat",
       "components": [
         {
-          "type": "Relic",
           "fields": [
             {
               "name": "chalice",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Relic"
         },
         {
-          "type": "Candle",
           "fields": [
             {
               "name": "brightness",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "seed",
-              "value": 35
+              "value": 35.0
             },
             {
               "name": "x",
@@ -1309,14 +1560,15 @@
               "name": "y",
               "value": 0.40625
             }
-          ]
+          ],
+          "material": "",
+          "type": "Candle"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 15
+              "value": 15.0
             },
             {
               "name": "dx",
@@ -1334,37 +1586,49 @@
               "name": "dh",
               "value": 0.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "goblet_0",
-      "id": 15,
+      ],
+      "depth": 100,
+      "height": 11,
+      "id": 35,
+      "material": "materials/candelabra.mat",
+      "model": "",
+      "name": "candelabra_0",
+      "origin": "",
       "parent": 27,
       "role": "Rectangle",
-      "x": 272,
-      "y": 144,
-      "width": 6,
-      "height": 7,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 9,
+      "x": 269,
+      "y": 153,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/goblet.mat",
       "components": [
         {
-          "type": "Relic",
           "fields": [
             {
               "name": "chalice",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Relic"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 16
+              "value": 16.0
             },
             {
               "name": "dx",
@@ -1382,28 +1646,39 @@
               "name": "dh",
               "value": -0.125
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 7,
+      "id": 15,
+      "material": "materials/goblet.mat",
+      "model": "",
+      "name": "goblet_0",
+      "origin": "",
+      "parent": 27,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 6,
+      "x": 272,
+      "y": 144,
+      "z": 0
     },
     {
-      "name": "church_pew_0 (5)",
-      "id": 2,
-      "parent": 3,
-      "role": "Rectangle",
-      "x": 64,
-      "y": 177,
-      "width": 13,
-      "height": 31,
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -1413,10 +1688,11 @@
               "name": "falloffDistance",
               "value": 2.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -1436,20 +1712,22 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "dx",
@@ -1467,28 +1745,39 @@
               "name": "dh",
               "value": -0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 2,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (5)",
+      "origin": "",
+      "parent": 3,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
+      "x": 64,
+      "y": 177,
+      "z": 0
     },
     {
-      "name": "church_pew_0 (5)",
-      "id": 4,
-      "parent": 40,
-      "role": "Rectangle",
-      "x": 64,
-      "y": 134,
-      "width": 13,
-      "height": 31,
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -1498,10 +1787,11 @@
               "name": "falloffDistance",
               "value": 2.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -1521,20 +1811,22 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "dx",
@@ -1552,28 +1844,138 @@
               "name": "dh",
               "value": -0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "church_pew_0 (4)",
-      "id": 13,
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 4,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (5)",
+      "origin": "",
       "parent": 40,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
+      "x": 64,
+      "y": 134,
+      "z": 0
+    },
+    {
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1.0
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
+            }
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
+        },
+        {
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.063348
+            },
+            {
+              "name": "y",
+              "value": -0.368573
+            },
+            {
+              "name": "width",
+              "value": 0.679015
+            },
+            {
+              "name": "height",
+              "value": 1.795532
+            },
+            {
+              "name": "capsule",
+              "value": 0.0
+            }
+          ],
+          "material": "",
+          "type": "Obstacle"
+        },
+        {
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
+        },
+        {
+          "fields": [
+            {
+              "name": "order",
+              "value": 20.0
+            },
+            {
+              "name": "dx",
+              "value": 0.0
+            },
+            {
+              "name": "dy",
+              "value": 0.5
+            },
+            {
+              "name": "dw",
+              "value": 0.125
+            },
+            {
+              "name": "dh",
+              "value": -0.375
+            }
+          ],
+          "material": "",
+          "type": "ChurchSprite"
+        }
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 13,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (4)",
+      "origin": "",
+      "parent": 40,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
       "x": 84,
       "y": 134,
-      "width": 13,
-      "height": 31,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -1583,10 +1985,11 @@
               "name": "falloffDistance",
               "value": 2.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -1606,20 +2009,22 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "dx",
@@ -1637,368 +2042,39 @@
               "name": "dh",
               "value": -0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "church_pew_0 (1)",
+      ],
+      "depth": 100,
+      "height": 31,
       "id": 16,
-      "parent": 40,
-      "role": "Rectangle",
-      "x": 144,
-      "y": 134,
-      "width": 13,
-      "height": 31,
-      "color": "#ffffff",
       "material": "materials/church_pew.mat",
-      "components": [
-        {
-          "type": "SightFogOccluder",
-          "fields": [
-            {
-              "name": "useObstacle",
-              "value": 1
-            },
-            {
-              "name": "opacity",
-              "value": 0.35
-            },
-            {
-              "name": "falloffDistance",
-              "value": 2.1
-            }
-          ]
-        },
-        {
-          "type": "Obstacle",
-          "fields": [
-            {
-              "name": "x",
-              "value": 0.063348
-            },
-            {
-              "name": "y",
-              "value": -0.368573
-            },
-            {
-              "name": "width",
-              "value": 0.679015
-            },
-            {
-              "name": "height",
-              "value": 1.795532
-            },
-            {
-              "name": "capsule",
-              "value": 0
-            }
-          ]
-        },
-        {
-          "type": "ShadowCaster",
-          "fields": []
-        },
-        {
-          "type": "ChurchSprite",
-          "fields": [
-            {
-              "name": "order",
-              "value": 20
-            },
-            {
-              "name": "dx",
-              "value": 0.0
-            },
-            {
-              "name": "dy",
-              "value": 0.5
-            },
-            {
-              "name": "dw",
-              "value": 0.125
-            },
-            {
-              "name": "dh",
-              "value": -0.375
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "church_pew_0 (3)",
-      "id": 17,
-      "parent": 3,
-      "role": "Rectangle",
-      "x": 104,
-      "y": 177,
-      "width": 13,
-      "height": 31,
-      "color": "#ffffff",
-      "material": "materials/church_pew.mat",
-      "components": [
-        {
-          "type": "SightFogOccluder",
-          "fields": [
-            {
-              "name": "useObstacle",
-              "value": 1
-            },
-            {
-              "name": "opacity",
-              "value": 0.35
-            },
-            {
-              "name": "falloffDistance",
-              "value": 2.1
-            }
-          ]
-        },
-        {
-          "type": "Obstacle",
-          "fields": [
-            {
-              "name": "x",
-              "value": 0.063348
-            },
-            {
-              "name": "y",
-              "value": -0.368573
-            },
-            {
-              "name": "width",
-              "value": 0.679015
-            },
-            {
-              "name": "height",
-              "value": 1.795532
-            },
-            {
-              "name": "capsule",
-              "value": 0
-            }
-          ]
-        },
-        {
-          "type": "ShadowCaster",
-          "fields": []
-        },
-        {
-          "type": "ChurchSprite",
-          "fields": [
-            {
-              "name": "order",
-              "value": 20
-            },
-            {
-              "name": "dx",
-              "value": 0.0
-            },
-            {
-              "name": "dy",
-              "value": 0.0
-            },
-            {
-              "name": "dw",
-              "value": 0.125
-            },
-            {
-              "name": "dh",
-              "value": -0.375
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "church_pew_0 (2)",
-      "id": 19,
-      "parent": 40,
-      "role": "Rectangle",
-      "x": 124,
-      "y": 134,
-      "width": 13,
-      "height": 31,
-      "color": "#ffffff",
-      "material": "materials/church_pew.mat",
-      "components": [
-        {
-          "type": "SightFogOccluder",
-          "fields": [
-            {
-              "name": "useObstacle",
-              "value": 1
-            },
-            {
-              "name": "opacity",
-              "value": 0.35
-            },
-            {
-              "name": "falloffDistance",
-              "value": 2.1
-            }
-          ]
-        },
-        {
-          "type": "Obstacle",
-          "fields": [
-            {
-              "name": "x",
-              "value": 0.063348
-            },
-            {
-              "name": "y",
-              "value": -0.368573
-            },
-            {
-              "name": "width",
-              "value": 0.679015
-            },
-            {
-              "name": "height",
-              "value": 1.795532
-            },
-            {
-              "name": "capsule",
-              "value": 0
-            }
-          ]
-        },
-        {
-          "type": "ShadowCaster",
-          "fields": []
-        },
-        {
-          "type": "ChurchSprite",
-          "fields": [
-            {
-              "name": "order",
-              "value": 20
-            },
-            {
-              "name": "dx",
-              "value": 0.0
-            },
-            {
-              "name": "dy",
-              "value": 0.5
-            },
-            {
-              "name": "dw",
-              "value": 0.125
-            },
-            {
-              "name": "dh",
-              "value": -0.375
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "church_pew_0 (2)",
-      "id": 22,
-      "parent": 3,
-      "role": "Rectangle",
-      "x": 124,
-      "y": 177,
-      "width": 13,
-      "height": 31,
-      "color": "#ffffff",
-      "material": "materials/church_pew.mat",
-      "components": [
-        {
-          "type": "SightFogOccluder",
-          "fields": [
-            {
-              "name": "useObstacle",
-              "value": 1
-            },
-            {
-              "name": "opacity",
-              "value": 0.35
-            },
-            {
-              "name": "falloffDistance",
-              "value": 2.1
-            }
-          ]
-        },
-        {
-          "type": "Obstacle",
-          "fields": [
-            {
-              "name": "x",
-              "value": 0.063348
-            },
-            {
-              "name": "y",
-              "value": -0.368573
-            },
-            {
-              "name": "width",
-              "value": 0.679015
-            },
-            {
-              "name": "height",
-              "value": 1.795532
-            },
-            {
-              "name": "capsule",
-              "value": 0
-            }
-          ]
-        },
-        {
-          "type": "ShadowCaster",
-          "fields": []
-        },
-        {
-          "type": "ChurchSprite",
-          "fields": [
-            {
-              "name": "order",
-              "value": 20
-            },
-            {
-              "name": "dx",
-              "value": 0.0
-            },
-            {
-              "name": "dy",
-              "value": 0.0
-            },
-            {
-              "name": "dw",
-              "value": 0.125
-            },
-            {
-              "name": "dh",
-              "value": -0.375
-            }
-          ]
-        }
-      ]
-    },
-    {
+      "model": "",
       "name": "church_pew_0 (1)",
-      "id": 29,
-      "parent": 3,
+      "origin": "",
+      "parent": 40,
       "role": "Rectangle",
-      "x": 144,
-      "y": 177,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
       "width": 13,
-      "height": 31,
+      "x": 144,
+      "y": 134,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -2008,10 +2084,11 @@
               "name": "falloffDistance",
               "value": 2.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2031,20 +2108,22 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "dx",
@@ -2062,28 +2141,39 @@
               "name": "dh",
               "value": -0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 17,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (3)",
+      "origin": "",
+      "parent": 3,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
+      "x": 104,
+      "y": 177,
+      "z": 0
     },
     {
-      "name": "church_pew_0 (3)",
-      "id": 33,
-      "parent": 40,
-      "role": "Rectangle",
-      "x": 104,
-      "y": 134,
-      "width": 13,
-      "height": 31,
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -2093,10 +2183,11 @@
               "name": "falloffDistance",
               "value": 2.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2116,20 +2207,22 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "dx",
@@ -2147,28 +2240,39 @@
               "name": "dh",
               "value": -0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "church_pew_0",
-      "id": 37,
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 19,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (2)",
+      "origin": "",
       "parent": 40,
       "role": "Rectangle",
-      "x": 164,
-      "y": 134,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
       "width": 13,
-      "height": 31,
+      "x": 124,
+      "y": 134,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -2178,10 +2282,11 @@
               "name": "falloffDistance",
               "value": 2.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2201,16 +2306,314 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "TraceSite",
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
+        },
+        {
+          "fields": [
+            {
+              "name": "order",
+              "value": 20.0
+            },
+            {
+              "name": "dx",
+              "value": 0.0
+            },
+            {
+              "name": "dy",
+              "value": 0.0
+            },
+            {
+              "name": "dw",
+              "value": 0.125
+            },
+            {
+              "name": "dh",
+              "value": -0.375
+            }
+          ],
+          "material": "",
+          "type": "ChurchSprite"
+        }
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 22,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (2)",
+      "origin": "",
+      "parent": 3,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
+      "x": 124,
+      "y": 177,
+      "z": 0
+    },
+    {
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1.0
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
+            }
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
+        },
+        {
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.063348
+            },
+            {
+              "name": "y",
+              "value": -0.368573
+            },
+            {
+              "name": "width",
+              "value": 0.679015
+            },
+            {
+              "name": "height",
+              "value": 1.795532
+            },
+            {
+              "name": "capsule",
+              "value": 0.0
+            }
+          ],
+          "material": "",
+          "type": "Obstacle"
+        },
+        {
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
+        },
+        {
+          "fields": [
+            {
+              "name": "order",
+              "value": 20.0
+            },
+            {
+              "name": "dx",
+              "value": 0.0
+            },
+            {
+              "name": "dy",
+              "value": 0.0
+            },
+            {
+              "name": "dw",
+              "value": 0.125
+            },
+            {
+              "name": "dh",
+              "value": -0.375
+            }
+          ],
+          "material": "",
+          "type": "ChurchSprite"
+        }
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 29,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (1)",
+      "origin": "",
+      "parent": 3,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
+      "x": 144,
+      "y": 177,
+      "z": 0
+    },
+    {
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1.0
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
+            }
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
+        },
+        {
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.063348
+            },
+            {
+              "name": "y",
+              "value": -0.368573
+            },
+            {
+              "name": "width",
+              "value": 0.679015
+            },
+            {
+              "name": "height",
+              "value": 1.795532
+            },
+            {
+              "name": "capsule",
+              "value": 0.0
+            }
+          ],
+          "material": "",
+          "type": "Obstacle"
+        },
+        {
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
+        },
+        {
+          "fields": [
+            {
+              "name": "order",
+              "value": 20.0
+            },
+            {
+              "name": "dx",
+              "value": 0.0
+            },
+            {
+              "name": "dy",
+              "value": 0.5
+            },
+            {
+              "name": "dw",
+              "value": 0.125
+            },
+            {
+              "name": "dh",
+              "value": -0.375
+            }
+          ],
+          "material": "",
+          "type": "ChurchSprite"
+        }
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 33,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (3)",
+      "origin": "",
+      "parent": 40,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
+      "x": 104,
+      "y": 134,
+      "z": 0
+    },
+    {
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1.0
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
+            }
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
+        },
+        {
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.063348
+            },
+            {
+              "name": "y",
+              "value": -0.368573
+            },
+            {
+              "name": "width",
+              "value": 0.679015
+            },
+            {
+              "name": "height",
+              "value": 1.795532
+            },
+            {
+              "name": "capsule",
+              "value": 0.0
+            }
+          ],
+          "material": "",
+          "type": "Obstacle"
+        },
+        {
           "fields": [
             {
               "name": "kind",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "x",
@@ -2222,20 +2625,22 @@
             },
             {
               "name": "wall",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "TraceSite"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "dx",
@@ -2253,28 +2658,138 @@
               "name": "dh",
               "value": -0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 31,
+      "id": 37,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0",
+      "origin": "",
+      "parent": 40,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
+      "x": 164,
+      "y": 134,
+      "z": 0
     },
     {
-      "name": "church_pew_0 (4)",
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [
+            {
+              "name": "useObstacle",
+              "value": 1.0
+            },
+            {
+              "name": "opacity",
+              "value": 0.35
+            },
+            {
+              "name": "falloffDistance",
+              "value": 2.1
+            }
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
+        },
+        {
+          "fields": [
+            {
+              "name": "x",
+              "value": 0.063348
+            },
+            {
+              "name": "y",
+              "value": -0.368573
+            },
+            {
+              "name": "width",
+              "value": 0.679015
+            },
+            {
+              "name": "height",
+              "value": 1.795532
+            },
+            {
+              "name": "capsule",
+              "value": 0.0
+            }
+          ],
+          "material": "",
+          "type": "Obstacle"
+        },
+        {
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
+        },
+        {
+          "fields": [
+            {
+              "name": "order",
+              "value": 20.0
+            },
+            {
+              "name": "dx",
+              "value": 0.0
+            },
+            {
+              "name": "dy",
+              "value": 0.0
+            },
+            {
+              "name": "dw",
+              "value": 0.125
+            },
+            {
+              "name": "dh",
+              "value": -0.375
+            }
+          ],
+          "material": "",
+          "type": "ChurchSprite"
+        }
+      ],
+      "depth": 100,
+      "height": 31,
       "id": 38,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0 (4)",
+      "origin": "",
       "parent": 3,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
       "x": 84,
       "y": 177,
-      "width": 13,
-      "height": 31,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "useObstacle",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "opacity",
@@ -2284,10 +2799,11 @@
               "name": "falloffDistance",
               "value": 2.1
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2307,20 +2823,22 @@
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [],
+          "material": "",
+          "type": "ShadowCaster"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "dx",
@@ -2338,74 +2856,89 @@
               "name": "dh",
               "value": -0.375
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "church_pew_0",
+      ],
+      "depth": 100,
+      "height": 31,
       "id": 39,
+      "material": "materials/church_pew.mat",
+      "model": "",
+      "name": "church_pew_0",
+      "origin": "",
       "parent": 3,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 13,
       "x": 164,
       "y": 177,
-      "width": 13,
-      "height": 31,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/church_pew.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
-              "name": "useObstacle",
-              "value": 1
-            },
-            {
-              "name": "opacity",
-              "value": 0.35
-            },
-            {
-              "name": "falloffDistance",
-              "value": 2.1
+              "name": "enabled",
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
-              "value": 0.063348
+              "value": -2e-06
             },
             {
               "name": "y",
-              "value": -0.368573
+              "value": -0.719139
             },
             {
               "name": "width",
-              "value": 0.679015
+              "value": 0.780132
             },
             {
               "name": "height",
-              "value": 1.795532
+              "value": 0.350515
             },
             {
               "name": "capsule",
-              "value": 0
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "ShadowCaster",
-          "fields": []
+          "fields": [
+            {
+              "name": "brightness",
+              "value": 1.0
+            },
+            {
+              "name": "seed",
+              "value": 6.0
+            }
+          ],
+          "material": "",
+          "type": "Candle"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 20
+              "value": 22.0
             },
             {
               "name": "dx",
@@ -2417,39 +2950,51 @@
             },
             {
               "name": "dw",
-              "value": 0.125
+              "value": -0.375
             },
             {
               "name": "dh",
-              "value": -0.375
+              "value": 0.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "candlestick_stand_0 (5)",
+      ],
+      "depth": 100,
+      "height": 21,
       "id": 6,
+      "material": "materials/candlestick_stand.mat",
+      "model": "",
+      "name": "candlestick_stand_0 (5)",
+      "origin": "",
       "parent": 9,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 11,
       "x": 230,
       "y": 175,
-      "width": 11,
-      "height": 21,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/candlestick_stand.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "enabled",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2469,37 +3014,39 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "Candle",
           "fields": [
             {
               "name": "brightness",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "seed",
-              "value": 6
+              "value": 11.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Candle"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 22
+              "value": 22.0
             },
             {
               "name": "dx",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dy",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dw",
@@ -2509,33 +3056,45 @@
               "name": "dh",
               "value": 0.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "candlestick_stand_0 (3)",
+      ],
+      "depth": 100,
+      "height": 21,
       "id": 11,
+      "material": "materials/candlestick_stand.mat",
+      "model": "",
+      "name": "candlestick_stand_0 (3)",
+      "origin": "",
       "parent": 9,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 11,
       "x": 70,
       "y": 190,
-      "width": 11,
-      "height": 21,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/candlestick_stand.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "enabled",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2555,33 +3114,35 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "Candle",
           "fields": [
             {
               "name": "brightness",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "seed",
-              "value": 11
+              "value": 21.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Candle"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 22
+              "value": 22.0
             },
             {
               "name": "dx",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dy",
@@ -2595,119 +3156,45 @@
               "name": "dh",
               "value": 0.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "candlestick_stand_0 (2)",
+      ],
+      "depth": 100,
+      "height": 21,
       "id": 21,
+      "material": "materials/candlestick_stand.mat",
+      "model": "",
+      "name": "candlestick_stand_0 (2)",
+      "origin": "",
       "parent": 9,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 11,
       "x": 120,
       "y": 190,
-      "width": 11,
-      "height": 21,
-      "color": "#ffffff",
-      "material": "materials/candlestick_stand.mat",
-      "components": [
-        {
-          "type": "SightFogOccluder",
-          "fields": [
-            {
-              "name": "enabled",
-              "value": 0
-            }
-          ]
-        },
-        {
-          "type": "Obstacle",
-          "fields": [
-            {
-              "name": "x",
-              "value": -2e-06
-            },
-            {
-              "name": "y",
-              "value": -0.719139
-            },
-            {
-              "name": "width",
-              "value": 0.780132
-            },
-            {
-              "name": "height",
-              "value": 0.350515
-            },
-            {
-              "name": "capsule",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "Candle",
-          "fields": [
-            {
-              "name": "brightness",
-              "value": 1
-            },
-            {
-              "name": "seed",
-              "value": 21
-            }
-          ]
-        },
-        {
-          "type": "ChurchSprite",
-          "fields": [
-            {
-              "name": "order",
-              "value": 22
-            },
-            {
-              "name": "dx",
-              "value": 0
-            },
-            {
-              "name": "dy",
-              "value": 0.0
-            },
-            {
-              "name": "dw",
-              "value": -0.375
-            },
-            {
-              "name": "dh",
-              "value": 0.25
-            }
-          ]
-        }
-      ]
+      "z": 0
     },
     {
-      "name": "candlestick_stand_0 (4)",
-      "id": 28,
-      "parent": 9,
-      "role": "Rectangle",
-      "x": 230,
-      "y": 128,
-      "width": 11,
-      "height": 21,
       "color": "#ffffff",
-      "material": "materials/candlestick_stand.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "enabled",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2727,33 +3214,35 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "Candle",
           "fields": [
             {
               "name": "brightness",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "seed",
-              "value": 28
+              "value": 28.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Candle"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 22
+              "value": 22.0
             },
             {
               "name": "dx",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dy",
@@ -2767,33 +3256,145 @@
               "name": "dh",
               "value": 0.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "candlestick_stand_0 (1)",
-      "id": 30,
+      ],
+      "depth": 100,
+      "height": 21,
+      "id": 28,
+      "material": "materials/candlestick_stand.mat",
+      "model": "",
+      "name": "candlestick_stand_0 (4)",
+      "origin": "",
       "parent": 9,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 11,
+      "x": 230,
+      "y": 128,
+      "z": 0
+    },
+    {
+      "color": "#ffffff",
+      "components": [
+        {
+          "fields": [
+            {
+              "name": "enabled",
+              "value": 0.0
+            }
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
+        },
+        {
+          "fields": [
+            {
+              "name": "x",
+              "value": -2e-06
+            },
+            {
+              "name": "y",
+              "value": -0.719139
+            },
+            {
+              "name": "width",
+              "value": 0.780132
+            },
+            {
+              "name": "height",
+              "value": 0.350515
+            },
+            {
+              "name": "capsule",
+              "value": 1.0
+            }
+          ],
+          "material": "",
+          "type": "Obstacle"
+        },
+        {
+          "fields": [
+            {
+              "name": "brightness",
+              "value": 1.0
+            },
+            {
+              "name": "seed",
+              "value": 30.0
+            }
+          ],
+          "material": "",
+          "type": "Candle"
+        },
+        {
+          "fields": [
+            {
+              "name": "order",
+              "value": 22.0
+            },
+            {
+              "name": "dx",
+              "value": 0.0
+            },
+            {
+              "name": "dy",
+              "value": 0.5
+            },
+            {
+              "name": "dw",
+              "value": -0.375
+            },
+            {
+              "name": "dh",
+              "value": 0.25
+            }
+          ],
+          "material": "",
+          "type": "ChurchSprite"
+        }
+      ],
+      "depth": 100,
+      "height": 21,
+      "id": 30,
+      "material": "materials/candlestick_stand.mat",
+      "model": "",
+      "name": "candlestick_stand_0 (1)",
+      "origin": "",
+      "parent": 9,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 11,
       "x": 70,
       "y": 112,
-      "width": 11,
-      "height": 21,
+      "z": 0
+    },
+    {
       "color": "#ffffff",
-      "material": "materials/candlestick_stand.mat",
       "components": [
         {
-          "type": "SightFogOccluder",
           "fields": [
             {
               "name": "enabled",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "SightFogOccluder"
         },
         {
-          "type": "Obstacle",
           "fields": [
             {
               "name": "x",
@@ -2813,33 +3414,35 @@
             },
             {
               "name": "capsule",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Obstacle"
         },
         {
-          "type": "Candle",
           "fields": [
             {
               "name": "brightness",
-              "value": 1
+              "value": 1.0
             },
             {
               "name": "seed",
-              "value": 30
+              "value": 31.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Candle"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 22
+              "value": 22.0
             },
             {
               "name": "dx",
-              "value": 0
+              "value": 0.0
             },
             {
               "name": "dy",
@@ -2853,119 +3456,45 @@
               "name": "dh",
               "value": 0.25
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
-    },
-    {
-      "name": "candlestick_stand_0",
+      ],
+      "depth": 100,
+      "height": 21,
       "id": 31,
+      "material": "materials/candlestick_stand.mat",
+      "model": "",
+      "name": "candlestick_stand_0",
+      "origin": "",
       "parent": 9,
       "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 11,
       "x": 120,
       "y": 112,
-      "width": 11,
-      "height": 21,
-      "color": "#ffffff",
-      "material": "materials/candlestick_stand.mat",
-      "components": [
-        {
-          "type": "SightFogOccluder",
-          "fields": [
-            {
-              "name": "enabled",
-              "value": 0
-            }
-          ]
-        },
-        {
-          "type": "Obstacle",
-          "fields": [
-            {
-              "name": "x",
-              "value": -2e-06
-            },
-            {
-              "name": "y",
-              "value": -0.719139
-            },
-            {
-              "name": "width",
-              "value": 0.780132
-            },
-            {
-              "name": "height",
-              "value": 0.350515
-            },
-            {
-              "name": "capsule",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "Candle",
-          "fields": [
-            {
-              "name": "brightness",
-              "value": 1
-            },
-            {
-              "name": "seed",
-              "value": 31
-            }
-          ]
-        },
-        {
-          "type": "ChurchSprite",
-          "fields": [
-            {
-              "name": "order",
-              "value": 22
-            },
-            {
-              "name": "dx",
-              "value": 0
-            },
-            {
-              "name": "dy",
-              "value": 0.5
-            },
-            {
-              "name": "dw",
-              "value": -0.375
-            },
-            {
-              "name": "dh",
-              "value": 0.25
-            }
-          ]
-        }
-      ]
+      "z": 0
     },
     {
-      "name": "Player",
-      "id": 24,
-      "parent": 0,
-      "role": "Rectangle",
-      "x": 185,
-      "y": 118,
-      "width": 16,
-      "height": 22,
       "color": "#ffffff",
-      "material": "materials/walk_right.mat",
       "components": [
         {
-          "type": "PlayerInput",
           "fields": [
             {
               "name": "player",
-              "value": 0
+              "value": 0.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "PlayerInput"
         },
         {
-          "type": "Movement",
           "fields": [
             {
               "name": "speed",
@@ -2973,16 +3502,17 @@
             },
             {
               "name": "acceleration",
-              "value": 20
+              "value": 20.0
             },
             {
               "name": "deceleration",
-              "value": 25
+              "value": 25.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "Movement"
         },
         {
-          "type": "PlayerBody",
           "fields": [
             {
               "name": "width",
@@ -3000,14 +3530,15 @@
               "name": "radius",
               "value": 0.22
             }
-          ]
+          ],
+          "material": "",
+          "type": "PlayerBody"
         },
         {
-          "type": "CameraFollower",
           "fields": [
             {
               "name": "mode",
-              "value": 2
+              "value": 1.0
             },
             {
               "name": "deadZone",
@@ -3015,28 +3546,29 @@
             },
             {
               "name": "smoothSpeed",
-              "value": 5
+              "value": 5.0
             },
             {
               "name": "deadZoneSpeed",
-              "value": 1
+              "value": 1.0
             }
-          ]
+          ],
+          "material": "",
+          "type": "CameraFollower"
         },
         {
-          "type": "Vision",
           "fields": [
             {
               "name": "angle",
-              "value": 105
+              "value": 105.0
             },
             {
               "name": "radius",
-              "value": 10
+              "value": 10.0
             },
             {
               "name": "near",
-              "value": 2
+              "value": 2.0
             },
             {
               "name": "peripheral",
@@ -3054,14 +3586,15 @@
               "name": "occlusionSoftness",
               "value": 0.22
             }
-          ]
+          ],
+          "material": "",
+          "type": "Vision"
         },
         {
-          "type": "ChurchSprite",
           "fields": [
             {
               "name": "order",
-              "value": 25
+              "value": 25.0
             },
             {
               "name": "dx",
@@ -3079,9 +3612,32 @@
               "name": "dh",
               "value": 0.5
             }
-          ]
+          ],
+          "material": "",
+          "type": "ChurchSprite"
         }
-      ]
+      ],
+      "depth": 100,
+      "height": 22,
+      "id": 24,
+      "material": "materials/walk_right.mat",
+      "model": "",
+      "name": "Player",
+      "origin": "",
+      "parent": 0,
+      "role": "Rectangle",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "width": 16,
+      "x": 185,
+      "y": 118,
+      "z": 0
     }
-  ]
+  ],
+  "unitAlias": "",
+  "unitScale": 1.0
 }
