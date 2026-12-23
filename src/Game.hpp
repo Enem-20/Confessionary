@@ -5,6 +5,9 @@
 
 namespace Gameplay {
 struct Settings {
+    static Status prepareScene(const Scenes::Pending& pending, Scenes::BodyBudget& budget) {
+        return MovementSystem::prepare(pending, budget);
+    }
     static Status updateScene(Runtime& runtime, Scenes& scenes, float dt) {
         return scenes.updateSystems(runtime, dt, [](Object& object) {
             return object.getComponent<Components::Movement>() != nullptr;

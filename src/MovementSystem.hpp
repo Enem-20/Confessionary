@@ -2,6 +2,7 @@
 
 #include "ViewState.hpp"
 #include "MovementState.hpp"
+#include <LevelControls.hpp>
 #if ALPHA_GAME_OPTIONAL_SCENES
 #include "systems/optional/PathState.hpp"
 #endif
@@ -14,10 +15,43 @@ inline constexpr Point boundary[]{
 struct MovementSystem {
     static constexpr auto phase = FramePhase::Physics;
     using Resource = MovementState;
+    [[no_unique_address]] LevelControls levelControls;
 
-    Status attach(MovementState& state, Scenes& scenes, unsigned i, Object& obj, Point origin) {
+    static Status validateActor(const Object& obj) {
+        const auto* body = obj.getComponent<Components::PlayerBody>();
+        if (!obj.getComponent<Components::Movement>())
+            return body ? fail("PlayerBody requires Movement") : Status{};
         if (obj.getComponent<Components::RigidBody2D>())
             return fail("Movement and RigidBody2D cannot own the same body");
+        if (body && (!(body->radius >= 0) || (!body->radius && !(body->width > 0 && body->height > 0))))
+            return fail("Invalid PlayerBody dimensions");
+        return {};
+    }
+
+    static Status prepare(const Scenes::Pending& pending, Scenes::BodyBudget& budget) {
+        [[maybe_unused]] unsigned actors = 0;
+        for (unsigned i = 0; i < pending.size(); ++i) {
+            const auto* obj = pending.object(i);
+            if (!obj) return fail("Missing movement object");
+            if (!obj->active()) continue;
+            if (auto result = validateActor(*obj); !result) return result;
+            if (obj->getComponent<Components::Movement>()) {
+                ++actors;
+                ++budget.flat;
+            }
+            if (obj->getComponent<Components::Boundary>())
+                budget.flat += std::size(boundary);
+            if (obj->getComponent<Components::Obstacle>() && !obj->getComponent<Components::RigidBody2D>())
+                ++budget.flat;
+        }
+#if ALPHA_PS1
+        if (actors > Scenes::Storage::capacity("Movement")) return fail("Movement storage exhausted");
+#endif
+        return {};
+    }
+
+    Status attach(MovementState& state, Scenes& scenes, unsigned i, Object& obj, Point origin) {
+        if (auto result = validateActor(obj); !result) return result;
         if (state.actors.full()) return fail("Movement storage exhausted");
         MovementState::Actor actor;
         actor.index = i;
@@ -25,8 +59,6 @@ struct MovementSystem {
         actor.controller.origin = origin;
         Point size{};
         if (auto* body = obj.getComponent<Components::PlayerBody>()) {
-            if (body->radius < 0 || (!body->radius && (body->width <= 0 || body->height <= 0)))
-                return fail("Invalid PlayerBody dimensions");
             actor.offset = {body->offsetX, body->offsetY};
             if (body->radius > 0)
                 actor.controller.bodyRadius = body->radius;
@@ -103,7 +135,7 @@ struct MovementSystem {
                 actor.active = actor.paused = false;
                 actor.controller.setEnabled(false);
             }
-        if (view.camera < 0 && !controlled && !state.pathsPresent) return scenes.updateControls(runtime, dt);
+        if (view.camera < 0 && !controlled && !state.pathsPresent) return levelControls.update(runtime, scenes, dt);
         if (!simulate) {
             scenes.sync(runtime);
             return {};
