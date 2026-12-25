@@ -1,12 +1,12 @@
 #pragma once
 
-#include "ViewState.hpp"
+#include "scene/ViewState.hpp"
 #include <Alpha/Engine/Motion2D.hpp>
 #include <Alpha/Engine/LightField2D.hpp>
 
 namespace Gameplay {
 namespace Clips {
-#include "../../../assets/Clips.inc"
+#include "data/Clips.inc"
 }
 
 struct PathState {

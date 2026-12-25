@@ -5,6 +5,11 @@
       "name": "Visitor"
     }
   ],
+  "кружка": {
+      "color": "yellow",
+      "form": "circle",
+      "size": [10,5,5]
+  },
   "nodes": [
     {
       "id": "The Poor Box (Confession)",

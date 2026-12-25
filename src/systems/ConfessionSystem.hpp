@@ -1,7 +1,7 @@
 #pragma once
 
-#include "SceneTypes.hpp"
-#include "ConfessionView.hpp"
+#include "scene/SceneTypes.hpp"
+#include "confession/ConfessionView.hpp"
 
 namespace Gameplay {
 struct MovementState;

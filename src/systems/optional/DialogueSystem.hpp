@@ -1,6 +1,6 @@
 #pragma once
 
-#include "DialogueState.hpp"
+#include "dialogue/DialogueState.hpp"
 
 namespace Gameplay {
 struct DialogueSystem {

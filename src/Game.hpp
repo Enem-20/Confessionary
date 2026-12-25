@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SceneTypes.hpp"
+#include "scene/SceneTypes.hpp"
 #include <GameSystems.hpp>
 
 namespace Gameplay {

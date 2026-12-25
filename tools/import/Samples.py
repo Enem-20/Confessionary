@@ -202,4 +202,6 @@ def samples(source, dest, compiler):
                                x=160, y=120, width=1, height=1, color='#ffffff', material='materials/Empty.mat',
                                components=[component('Group'), binding]))
         yield dict(name=path.stem, objects=result)
-    (dest / 'Clips.inc').write_text(animation)
+    compiled = dest.parent / 'src/data'
+    compiled.mkdir(parents=True, exist_ok=True)
+    (compiled / 'Clips.inc').write_text(animation)

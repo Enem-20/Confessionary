@@ -10,7 +10,6 @@ else()
     set(confessionary_target "${PROJECT_NAME}")
 endif()
 file(GLOB confessionary_systems CONFIGURE_DEPENDS
-     "${CMAKE_CURRENT_SOURCE_DIR}/src/*System.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/systems/*System.cpp")
 if(alpha_optional_systems)
     file(GLOB confessionary_optional_systems CONFIGURE_DEPENDS

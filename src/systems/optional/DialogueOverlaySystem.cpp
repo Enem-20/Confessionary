@@ -1,5 +1,5 @@
 #include "DialogueOverlaySystem.hpp"
-#include "DialogueState.hpp"
+#include "dialogue/DialogueState.hpp"
 
 namespace Gameplay {
 Status DialogueOverlaySystem::draw(Runtime& runtime, Scenes& scenes, DialogueState& ui) {

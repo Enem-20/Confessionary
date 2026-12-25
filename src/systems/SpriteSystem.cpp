@@ -1,5 +1,5 @@
 #include "SpriteSystem.hpp"
-#include "VisionState.hpp"
+#include "rendering/VisionState.hpp"
 
 namespace Gameplay {
 Status SpriteSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& world, MovementState& movement,

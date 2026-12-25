@@ -1,7 +1,7 @@
 #include "ConfessionSystem.hpp"
-#include "SpriteState.hpp"
-#include "VisionState.hpp"
-#include "ConfessionController.hpp"
+#include "rendering/SpriteState.hpp"
+#include "rendering/VisionState.hpp"
+#include "confession/ConfessionController.hpp"
 
 namespace Gameplay {
 Status ConfessionSystem::start(Runtime&, Scenes&, const ServiceState& state) {

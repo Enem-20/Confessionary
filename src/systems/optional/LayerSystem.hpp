@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SceneTypes.hpp"
+#include "scene/SceneTypes.hpp"
 #include <Alpha/Engine/LightField2D.hpp>
 #include <vector>
 

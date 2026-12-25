@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ChurchLighting.hpp"
+#include "rendering/ChurchLighting.hpp"
 #include "Service.hpp"
 
 namespace Gameplay {

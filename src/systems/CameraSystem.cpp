@@ -1,7 +1,7 @@
 #include "CameraSystem.hpp"
-#include "CameraFollow.hpp"
-#include "ViewState.hpp"
-#include "ServiceState.hpp"
+#include "camera/CameraFollow.hpp"
+#include "scene/ViewState.hpp"
+#include "service/ServiceState.hpp"
 
 namespace Gameplay {
 Status CameraSystem::start(Runtime&, Scenes&, ViewState& world, MovementState& movement) {

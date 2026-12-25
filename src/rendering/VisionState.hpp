@@ -1,8 +1,8 @@
 #pragma once
 
 #include "ChurchLighting.hpp"
-#include "ViewState.hpp"
-#include "ServiceState.hpp"
+#include "scene/ViewState.hpp"
+#include "service/ServiceState.hpp"
 
 namespace Gameplay {
 struct VisionState {

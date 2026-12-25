@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ViewState.hpp"
+#include "scene/ViewState.hpp"
 
 namespace Gameplay {
 struct ViewSystem {

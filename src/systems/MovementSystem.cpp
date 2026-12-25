@@ -1,13 +1,13 @@
 #include "MovementSystem.hpp"
-#include "ViewState.hpp"
+#include "scene/ViewState.hpp"
 #if ALPHA_GAME_OPTIONAL_SCENES
-#include "systems/optional/PathState.hpp"
+#include "movement/PathState.hpp"
 #endif
 
 namespace Gameplay {
 namespace {
 constexpr Point boundary[]{
-#include "../assets/Boundary.inc"
+#include "data/Boundary.inc"
 };
 }
 

@@ -1,6 +1,6 @@
-#include "ConfessionView.hpp"
+#include "confession/ConfessionView.hpp"
 #include "PortableContracts.hpp"
-#include "ConfessionController.hpp"
+#include "confession/ConfessionController.hpp"
 #include <Alpha/Engine/FixedVisibility2D.hpp>
 #include <cstdio>
 

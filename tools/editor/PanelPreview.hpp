@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ConfessionController.hpp"
-#include "ConfessionView.hpp"
+#include "confession/ConfessionController.hpp"
+#include "confession/ConfessionView.hpp"
 
 namespace Editor {
 class PanelPreview {

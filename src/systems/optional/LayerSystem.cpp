@@ -1,7 +1,7 @@
 #include "LayerSystem.hpp"
-#include "DialogueState.hpp"
-#include "PathState.hpp"
-#include "SpriteState.hpp"
+#include "dialogue/DialogueState.hpp"
+#include "movement/PathState.hpp"
+#include "rendering/SpriteState.hpp"
 
 namespace Gameplay {
 bool LayerSystem::active(Scenes& scenes, Runtime& runtime, int index) {

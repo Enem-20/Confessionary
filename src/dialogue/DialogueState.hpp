@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ViewState.hpp"
+#include "scene/ViewState.hpp"
 #include <deque>
 
 namespace Gameplay {

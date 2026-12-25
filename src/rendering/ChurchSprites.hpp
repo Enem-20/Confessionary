@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Procession.hpp"
-#include "MovementState.hpp"
-#include "ViewState.hpp"
+#include "service/Procession.hpp"
+#include "movement/MovementState.hpp"
+#include "scene/ViewState.hpp"
 #include <bit>
 #if !ALPHA_PS1
 #include "ChurchShadows.hpp"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "PathState.hpp"
+#include "movement/PathState.hpp"
 
 namespace Gameplay {
 struct PathSystem {

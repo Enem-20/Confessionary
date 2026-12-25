@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Input.hpp"
+#include "input/Input.hpp"
 #include <Alpha/Engine/SceneLights2D.hpp>
 #if !ALPHA_PS1
 #include "SightFog.hpp"

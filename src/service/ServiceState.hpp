@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ChurchInteraction.hpp"
-#include "MovementState.hpp"
+#include "movement/MovementState.hpp"
 
 namespace Gameplay {
 struct ServiceState {

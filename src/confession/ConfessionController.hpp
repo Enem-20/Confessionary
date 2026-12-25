@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ConfessionPanel.hpp"
-#include "Service.hpp"
+#include "service/Service.hpp"
 #include <Alpha/Engine/DialogueInput.hpp>
 
 namespace Gameplay {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Service.hpp"
+#include "service/Service.hpp"
 #include <Alpha/Engine/FixedVisibility2D.hpp>
 
 inline bool portableContracts() {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Service.hpp"
+#include "service/Service.hpp"
 #include <Alpha/Engine/PanelCanvas.hpp>
 #include "ConfessionPanel.hpp"
 #include <stdio.h>
@@ -191,10 +191,10 @@ class ConfessionView {
     ConfessionPanel panel;
     bool load() {
         static constexpr unsigned char glyphs[]{
-#embed "../assets/ui/Glyphs.bin"
+#embed "../../assets/ui/Glyphs.bin"
         };
         static constexpr unsigned char metrics[]{
-#embed "../assets/ui/LiberationSans.fnt"
+#embed "../../assets/ui/LiberationSans.fnt"
         };
         return panel.layout.load() &&
                canvas_.load("ui/LiberationSans.fnt", {reinterpret_cast<const char*>(metrics), sizeof(metrics)},

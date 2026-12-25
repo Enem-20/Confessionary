@@ -1,7 +1,7 @@
 #pragma once
 
-#include "DialogueState.hpp"
-#include "MovementState.hpp"
+#include "dialogue/DialogueState.hpp"
+#include "movement/MovementState.hpp"
 #include <Alpha/Engine/Interaction2D.hpp>
 
 namespace Gameplay {

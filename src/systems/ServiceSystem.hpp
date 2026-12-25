@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ServiceState.hpp"
+#include "service/ServiceState.hpp"
 
 namespace Gameplay {
 struct ViewState;
