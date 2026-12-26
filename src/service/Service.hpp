@@ -34,6 +34,7 @@ struct Place {
     Alpha::Engine::Point2D position;
     int kind{};
     bool wall{};
+    unsigned object{~0u};
     static constexpr const char* names[]{"By the confessional", "On a pew", "Behind a pillar", "On the wall"};
     const char* name() const { return names[std::clamp(kind, 0, 3)]; }
 };
@@ -131,9 +132,13 @@ class Service {
     float change{}, elapsed{};
     static constexpr float arrival = 1.8f, departure = .35f;
 
-    bool start(Components::Service settings, Components::Spirituality& faith, unsigned seed) {
+    int roundSize() const { return int(queue_.size()); }
+    void configure(const Components::Service& settings) {
         config = settings;
         config.visitors = std::clamp(config.visitors, 1, 1024);
+    }
+    bool start(Components::Service settings, Components::Spirituality& faith, unsigned seed) {
+        configure(settings);
         faith.value = std::clamp(faith.value, 0.f, 100.f);
         state_ = seed ? seed : 1;
         call(false, faith.value);

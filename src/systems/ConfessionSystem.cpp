@@ -5,18 +5,20 @@
 
 namespace Gameplay {
 Status ConfessionSystem::start(Runtime&, Scenes&, const ServiceState& state) {
-    if (state.present() && !hud.load()) return fail("Cannot load confession interface");
+    if (state.configured() && !ready && !(ready = hud.load())) return fail("Cannot load confession interface");
     return {};
 }
 
 Status ConfessionSystem::update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, const ViewState& world,
     MovementState& movement, ServiceState& state, VisionState& vision) {
+    if (!ready && state.configured())
+        if (auto status = start(runtime, scenes, state); !status) return status;
     auto* faith = state.faith(runtime, scenes);
     if (!faith) return {};
     auto area = bounds(runtime, scenes);
     auto& service = state.service();
     auto& interaction = state.interaction;
-    auto* actor = state.participant;
+    auto* actor = state.actor(movement);
     if (!actor) return {};
     const auto& input = keys.forPlayer(actor->player);
     auto inspected = service.inspected;
@@ -41,7 +43,7 @@ Status ConfessionSystem::draw(Runtime& runtime, Scenes& scenes, const ViewState&
     if (area.w < 2 || area.h < 2) return {};
     hud.panel.layout.resize(area, 1060, 720);
     auto portrait = [&](Region r, unsigned tint) {
-        return !render.sprites.hasPlayer() || render.sprites.portrait(r, tint, world.time);
+        return render.sprites.portrait(runtime, scenes, r, tint, world.time);
     };
     auto& interaction = state.interaction;
     if (!hud.draw(runtime.draw(), state.service(), faith->value, interaction.reachable,

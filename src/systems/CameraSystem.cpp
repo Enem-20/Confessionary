@@ -15,6 +15,11 @@ Status CameraSystem::update(Runtime& runtime, Scenes& scenes, float dt, const Co
     MovementState& movement, const ServiceState& state) {
     auto* actor = movement.focus(world.player);
     if (world.camera < 0 || !actor) return {};
+    if (world.fov > 0) {
+        const auto aspect = world.view.halfWidth / world.view.halfHeight;
+        world.view.halfHeight = world.view.halfHeightAt(actor->depth, world.cameraZ, world.fov);
+        world.view.halfWidth = world.view.halfHeight * aspect;
+    }
     auto* player = scenes.object(runtime, actor->index);
     auto* camera = scenes.object(runtime, world.camera);
     if (!camera || !player) return {};

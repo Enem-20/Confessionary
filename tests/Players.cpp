@@ -1,5 +1,8 @@
 #include "../src/components/Church.hpp"
+#include "../src/components/Prototype.hpp"
 #include <SceneComponents.hpp>
+#include "rendering/ChurchSpriteBindings.hpp"
+#include "rendering/CharacterAnimation.hpp"
 #include <PlayModules.hpp>
 #include <Alpha/Engine/GameLoop.hpp>
 #include <SDL3/SDL.h>
@@ -36,6 +39,68 @@ struct Pad {
         if (id) SDL_DetachVirtualJoystick(id);
     }
 };
+
+Status checkSpriteBindings(Runtime& runtime) {
+    using namespace Gameplay;
+    const Placement props[]{{.name = "Prop", .role = Role::Rectangle},
+                            {.name = "Actor", .role = Role::Rectangle}};
+    const Level level{"Bindings", props, 2};
+    Scenes scenes;
+    scenes.source(&level, 1, 0);
+    if (auto status = scenes.start(runtime); !status) return status;
+    auto* prop = scenes.object(runtime, 0);
+    auto* actor = scenes.object(runtime, 1);
+    if (!prop || !actor) return fail("Missing sprite test objects");
+    for (auto* item : {prop, actor})
+        if (!item->addComponent(Components::ChurchSprite{}) || !item->addComponent(Material{}))
+            return fail("Cannot attach sprite test components");
+    if (!prop->addComponent(Components::Relic{}) || !actor->addComponent(Components::Movement{}))
+        return fail("Cannot attach sprite roles");
+    auto* art = prop->getComponent<Components::ChurchSprite>();
+    ChurchSpriteBindings bindings;
+    ChurchSpriteLayout layout;
+    SpriteBatch2D batch;
+    ChurchLighting lights;
+    if (auto status = layout.add(scenes, *prop, *prop->getComponent<Rectangle>(), 0, *art, {}); !status) return status;
+    if (auto status = bindings.add(1, {}); !status) return status;
+    auto refresh = [&]() -> Status {
+        if (auto status = bindings.sync(runtime, scenes, batch, layout); !status) return status;
+        layout.refreshSprites(runtime, scenes, 1, 0, lights);
+        return {};
+    };
+    if (auto status = refresh(); !status) return status;
+    if (!bindings.relic(false) || !bindings.sheet()) return fail("Missing sprite images");
+    MovementState movement;
+    if (!movement.actors.append({.index = 1})) return fail("Cannot register portrait actor");
+    CharacterAnimation animation;
+    auto* portrait = movement.find(1);
+    animation.update(bindings.characters(), movement, nullptr, portrait, false);
+    if (!bindings.sheet(animation.selected)) return fail("Missing active portrait");
+    portrait->active = false;
+    animation.update(bindings.characters(), movement, nullptr, portrait, false);
+    if (bindings.sheet(animation.selected)) return fail("Stale portrait");
+    auto* relic = prop->getComponent<Components::Relic>();
+    relic->chalice = true;
+    if (auto status = refresh(); !status) return status;
+    if (bindings.relic(false) || !bindings.relic(true)) return fail("Stale relic type");
+    relic->chalice = false;
+    art->order = 5;
+    art->dw = 10;
+    if (auto status = refresh(); !status) return status;
+    const auto& item = layout.items()[0];
+    if (item.depth != 5 || std::abs(item.extent().x - 4.2f) > .001f) return fail("Sprite layout was not updated");
+    if (!prop->removeComponent<Components::ChurchSprite>() || !actor->removeComponent<Material>())
+        return fail("Cannot remove sprite bindings");
+    if (auto status = refresh(); !status) return status;
+    if (item.visible || bindings.sheet() || bindings.relic(false)) return fail("Stale sprite bindings");
+    if (!prop->addComponent(Components::ChurchSprite{}) || !actor->addComponent(Material{}))
+        return fail("Cannot restore sprite bindings");
+    if (auto status = refresh(); !status) return status;
+    if (!item.visible || bindings.sheet().source != actor->getComponent<Material>() ||
+        bindings.relic(false).source != prop->getComponent<Material>()) return fail("Sprite did not rebind");
+    scenes.abortActivation(runtime);
+    return {};
+}
 
 Status checkPlayers(Runtime& runtime, const Editor::PlayApi* api) {
     Pad pads[3];
@@ -106,7 +171,106 @@ Status checkPlayers(Runtime& runtime, const Editor::PlayApi* api) {
     if (auto s = actor->removeComponent<Movement>(); !s) return s;
     if (auto s = step(.02f, {{{-1, 4}, {1, 0}, {0, -5}, {2.5f, 0}, {0, 1}, {}}}); !s) return s;
     if (!actor->addComponent(Movement{5, 1000, 1000})) return fail("Cannot restore movement");
-    return step(.02f, {{{-1, 5}, {1, 0}, {0, -6}, {3, 0}, {}, {}}});
+    if (auto s = step(.02f, {{{-1, 5}, {1, 0}, {0, -6}, {3, 0}, {}, {}}}); !s) return s;
+    auto* a = api->object(game.get(), runtime, 0);
+    auto* b = api->object(game.get(), runtime, 5);
+    if (auto s = a->removeComponent<Movement>(); !s) return s;
+    if (!a->addComponent(View2D{.priority = 1}) || !b->addComponent(View2D{.priority = 2}) ||
+        !a->addComponent(CameraFollower{.mode = 0}) || !b->addComponent(CameraFollower{.mode = 0}))
+        return fail("Cannot create test cameras");
+    auto follows = [&](auto* camera) {
+        camera->transform().position.x = 500;
+        if (!api->frame(game.get(), runtime, .02f)) return false;
+        return std::abs(camera->transform().position.x - 41) < .01f;
+    };
+    if (!follows(b)) return fail("New camera was not selected");
+    a->getComponent<View2D>()->priority = 3;
+    if (!follows(a)) return fail("Camera priority did not change");
+    a->setActive(false);
+    if (!follows(b)) return fail("Disabled camera retained focus");
+    b->setActive(false);
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    b->setActive(true);
+    if (!follows(b)) return fail("Reactivated camera was not selected");
+    b->getComponent<View2D>()->player = 1;
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    if (std::abs(b->transform().position.x - 120) > .01f) return fail("Camera ignored a live player change");
+    if (auto s = a->removeComponent<View2D>(); !s) return s;
+    a->setActive(true);
+    if (!a->addComponent(FollowPath{})) return fail("Cannot add path at runtime");
+    auto pathMoves = [&] {
+        a->transform().position.x = 1234;
+        return api->frame(game.get(), runtime, .02f) && a->transform().position.x != 1234;
+    };
+    if (!pathMoves()) return fail("New path ignored");
+    a->setActive(false);
+    if (pathMoves()) return fail("Disabled path still moves");
+    a->setActive(true);
+    if (!pathMoves()) return fail("Reactivated path ignored");
+    if (auto s = a->removeComponent<FollowPath>(); !s) return s;
+    if (pathMoves()) return fail("Removed path still moves");
+
+    auto* player = api->object(game.get(), runtime, 1);
+    auto& x = player->transform().position.x;
+    auto& wall = a->transform().position;
+    wall.x = x + 6;
+    wall.y = player->transform().position.y;
+    if (!a->addComponent(Obstacle{.width = .2f, .height = 2})) return fail("Cannot add wall");
+    if (!pads[0].button(SDL_GAMEPAD_BUTTON_DPAD_RIGHT, true)) return fail(SDL_GetError());
+    SDL_UpdateJoysticks();
+    SDL_UpdateGamepads();
+    auto advances = [&](bool blocked) {
+        const float start = x;
+        for (int i = 0; i < 8; ++i)
+            if (!api->frame(game.get(), runtime, .02f)) return false;
+        return blocked ? x < wall.x && x < start + 5 : x > start + 7;
+    };
+    if (!advances(true)) return fail("New wall did not block movement");
+    wall.x += 40;
+    if (!advances(false)) return fail("Moved wall left a collider");
+    wall.x = x + 6;
+    if (!advances(true)) return fail("Moved wall did not block movement");
+    a->setActive(false);
+    if (!advances(false)) return fail("Disabled wall left a collider");
+    a->setActive(true);
+    wall.x = x + 6;
+    if (!advances(true)) return fail("Reactivated wall was ignored");
+    if (auto s = a->removeComponent<Obstacle>(); !s) return s;
+    if (!advances(false)) return fail("Removed wall left a collider");
+    wall.x = x + 11;
+    auto body = player->addComponent(PlayerBody{.radius = .8f});
+    if (!body || !a->addComponent(Obstacle{.width = .2f, .height = 2})) return fail("Cannot change player shape");
+    if (!advances(true)) return fail("New player radius was ignored");
+    (*body)->radius = 0;
+    (*body)->width = .2f;
+    (*body)->height = .4f;
+    (*body)->offsetX = -.7f;
+    if (!advances(false)) return fail("Player retained previous shape");
+    if (auto s = a->removeComponent<Obstacle>(); !s) return s;
+    if (auto s = player->removeComponent<PlayerBody>(); !s) return s;
+    if (!advances(false)) return fail("Removing player shape changed position");
+    x = 32;
+    if (!advances(false) || x > 41) return fail("Controller ignored an external transform");
+    auto& location = a->transform().position;
+    location.x = 190;
+    location.y = 90;
+    if (!a->addComponent(RigidBody2D{.gravity=0, .vx=5})) return fail("Cannot create runtime rigid body");
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    if (std::abs(location.x - 191) > .01f) return fail("Runtime rigid body did not move");
+    if (auto s = a->removeComponent<RigidBody2D>(); !s) return s;
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    if (std::abs(location.x - 191) > .01f) return fail("Detached rigid body kept moving");
+    if (auto s = b->removeComponent<Service>(); !s) return s;
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    if (!a->addComponent(Service{}) || !a->addComponent(Spirituality{150})) return fail("Cannot add service");
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    if (a->getComponent<Spirituality>()->value != 100) return fail("New service was not initialized");
+    if (auto s = a->removeComponent<Spirituality>(); !s) return s;
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    if (!a->addComponent(Spirituality{-1})) return fail("Cannot restore service");
+    if (auto s = api->frame(game.get(), runtime, .02f); !s) return s;
+    if (a->getComponent<Spirituality>()->value != 0) return fail("Restored service retained detached state");
+    return {};
 }
 }
 
@@ -120,6 +284,7 @@ int main(int argc, char** argv) {
     return Game::launch(argc, argv, "Confessionary", [&](Runtime& runtime, const Game::Launch&) -> Status {
         auto api = modules.load();
         if (!api) return fail(api.error());
+        if (auto status = checkSpriteBindings(runtime); !status) return status;
         if (!SDL_InitSubSystem(SDL_INIT_GAMEPAD)) return fail(SDL_GetError());
         auto result = checkPlayers(runtime, *api);
         SDL_QuitSubSystem(SDL_INIT_GAMEPAD);

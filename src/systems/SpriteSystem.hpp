@@ -14,6 +14,6 @@ struct SpriteSystem {
     Status update(Runtime&, Scenes&, float, const Commands&, const ViewState& world, MovementState& movement,
                   const ServiceState& state, const VisionState& vision, SpriteState& render);
     Status draw(Runtime& runtime, Scenes& scenes, const ViewState& world, const ServiceState& state,
-                VisionState& vision, SpriteState& render);
+                MovementState& movement, VisionState& vision, SpriteState& render);
 };
 }

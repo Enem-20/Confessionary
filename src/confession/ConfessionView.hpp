@@ -129,7 +129,7 @@ class ConfessionView {
         snprintf(line, sizeof(line), ru_ ? "Демонов далее  %d" : "Demons next  %d", g.forecast(base));
         text(panel.layout.place(Nodes::forecast), line, 15, muted);
         snprintf(line, sizeof(line), ru_ ? "Служба %d   Исповедь %d/%d" : "Service %d   Confession %d/%d",
-                 g.round, g.position, g.config.visitors);
+                 g.round, g.position, g.roundSize());
         text(panel.layout.place(Nodes::serviceTitle), line, 17, white, 2, true);
         box(inspect, Nodes::inspect);
         snprintf(line, sizeof(line), "%s   %s   %u", small ? "R1" : "F", tr("Spirit effects"),

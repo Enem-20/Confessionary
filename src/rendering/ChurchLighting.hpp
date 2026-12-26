@@ -61,9 +61,12 @@ class ChurchLighting {
     Components::LightingStyle profile_;
     Scenes::Storage::List<Candle, "Candle"> candles_;
     Scenes::Storage::List<PointLight, "PointLight"> points_;
-    Alpha::Engine::SceneLights2D<capacity>::WithShaftCapacity<24> field_;
+    static constexpr unsigned shaftLimit = 24;
+    Alpha::Engine::SceneLights2D<capacity>::WithShaftCapacity<shaftLimit> field_;
 #if !ALPHA_PS1
+    unsigned geometryRevision_{};
     std::string shader_;
+    unsigned preset_{};
     SightFog fog_;
     Alpha::Engine::FixedVisibility2D<capacity> sight_;
     float sightCutoff_{};
@@ -107,8 +110,9 @@ class ChurchLighting {
     }
 #if !ALPHA_PS1
     void setShader(const auto& resources) {
+        if (!profile_.useShader || (preset_ == profile_.shaderPreset && !shader_.empty())) return;
+        preset_ = profile_.shaderPreset;
         shader_.clear();
-        if (!profile_.useShader) return;
         const auto path = profile_.shaderPreset == 0
             ? "materials/church-light.mat"
             : "materials/church-light-" + std::to_string(profile_.shaderPreset) + ".mat";
@@ -119,7 +123,8 @@ class ChurchLighting {
     void setBooth(Point point) {
         booth = point;
     }
-    bool bind(Alpha::Engine::GameObject& obj, Point position) {
+  private:
+    static bool shafts(Alpha::Engine::GameObject& obj, Point position, auto&& emit) {
         if (auto* window = obj.getComponent<Components::WindowLight>();
             window && window->enabled && window->intensity > 0) {
             auto sill = position + Point{window->x, window->y};
@@ -131,7 +136,7 @@ class ChurchLighting {
                     for (unsigned short i = 0; i < panes; ++i) {
                         const float offset = i - (panes - 1) * .5f;
                         const float gain = std::abs(offset) <= .5f ? 1.f : std::max(0.f, window->sideIntensity);
-                        if (!field_.shaft({sill + Point{offset * pane, 0}, window->slope, window->drop,
+                        if (!emit({sill + Point{offset * pane, 0}, window->slope, window->drop,
                                            pane * window->beamWidth, window->intensity * gain,
                                            color, window->height, i, panes}))
                             return false;
@@ -139,6 +144,29 @@ class ChurchLighting {
                 sill.x += window->spacing;
             }
         }
+        return true;
+    }
+
+  public:
+    struct Budget {
+        unsigned beams{}, obstacles{}, candles{}, points{};
+    };
+
+    bool accepts(Alpha::Engine::GameObject& obj, Point position, Budget& budget) const {
+        if (!shafts(obj, position, [&](Alpha::Engine::LightShaft2D beam) {
+                return beam.valid() && ++budget.beams <= shaftLimit;
+            })) return false;
+        if (auto* candle = obj.getComponent<Components::Candle>();
+            candle && candle->enabled && candle->brightness > 0 && ++budget.candles > candles_.max_size()) return false;
+        if (auto* light = obj.getComponent<Components::PointLight>();
+            light && light->enabled && ++budget.points > points_.max_size()) return false;
+        if (obj.getComponent<Components::Boundary>()) return true;
+        const auto* block = obj.getComponent<Components::Obstacle>();
+        return !block || (block->width >= 0 && block->height >= 0 && ++budget.obstacles <= capacity);
+    }
+
+    bool bind(Alpha::Engine::GameObject& obj, Point position) {
+        if (!shafts(obj, position, [&](Alpha::Engine::LightShaft2D beam) { return field_.shaft(beam); })) return false;
         if (auto* candle = obj.getComponent<Components::Candle>();
             candle && candle->enabled && candle->brightness > 0) {
             if (candles_.size() == candles_.max_size()) return false;
@@ -177,12 +205,28 @@ class ChurchLighting {
 #if !ALPHA_PS1
     void spriteShadows(std::span<const Alpha::Engine::Occluder2D> shapes) { field_.spriteShadows(shapes); }
     SightFog& fog() { return fog_; }
+    unsigned geometryRevision() const { return geometryRevision_; }
 #endif
-    bool load(Batch& batch) {
+    void clear() {
+        candles_.clear();
+        points_.clear();
+        field_.clear();
+        field_.clearObstacles();
+        vision = {};
+#if !ALPHA_PS1
+        ++geometryRevision_;
+        sight_.clear();
+        fog_.clear();
+#endif
+    }
+    bool configure() {
 #if !ALPHA_PS1
         fog_.configure(vision.occlusionOpacity, vision.occlusionSoftness);
         sightCutoff_ = Alpha::Engine::FixedMath::cos12(Alpha::Engine::FixedMath::phaseFromDegrees(vision.angle * -.5f)) / 4096.f;
 #endif
+        return field_.configure(vision.angle, vision.radius, vision.near, vision.peripheral);
+    }
+    bool load(Batch& batch) {
         return field_.load(batch, vision.angle, vision.radius, vision.near, vision.peripheral);
     }
     void aim(Point p, const Alpha::Engine::CameraProjection2D& camera, Region area, Point aim,

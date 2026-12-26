@@ -111,8 +111,8 @@ Status LayerSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& wor
         if (obj.getComponent<Components::HeightLayer>())
             heightLayers_.push_back(i);
         else if (offset || world.camera >= 0)
-            sprites_.push_back({i, (body->width + (offset ? offset->dw : 0)) * .1f,
-                                (body->height + (offset ? offset->dh : 0)) * .1f,
+            sprites_.push_back({i, (body->width + (offset ? offset->dw : 0)) / Coordinates::pixelsPerUnit,
+                                (body->height + (offset ? offset->dh : 0)) / Coordinates::pixelsPerUnit,
                                 offset ? offset->z : 0});
         else
             return {};
@@ -149,9 +149,7 @@ Status LayerSystem::draw(Runtime& runtime, Scenes& scenes, const ViewState& worl
         if (!obj || !active(scenes, runtime, item.index)) continue;
         auto p = world.position(*obj);
         float width = item.width * unit, height = item.height * unit, angle = 0, offset = 0;
-        if (obj->getComponent<Components::Pounce>()) {
-            auto* path = paths.find(scenes, item.index);
-            if (!path) return fail("Pounce requires FollowPath on this object or a parent");
+        if (auto* path = obj->getComponent<Components::Pounce>() ? paths.find(scenes, item.index) : nullptr) {
             using Alpha::Engine::sampleCurve;
             float t = std::fmod(world.time, 1.f);
             p = path->position + Point{sampleCurve(Clips::shiftX, t), sampleCurve(Clips::shiftY, t)};
@@ -168,7 +166,7 @@ Status LayerSystem::draw(Runtime& runtime, Scenes& scenes, const ViewState& worl
 #if ALPHA_SCENE_SPRITES
         if (auto* clip = scenes.spriteClip(item.index)) {
             auto frame = clip->settings.index(clip->count,world.time);
-            float scale = unit*.1f;
+            float scale = unit / Coordinates::pixelsPerUnit;
             canvas.ok &= clip->draw(runtime.draw(),frame,c.x,c.y,width/scale,height/scale,scale,
                                     angle+obj->transform().rotation.z,tint,0,{v.x,v.y,v.w,v.h});
             continue;

@@ -15,6 +15,7 @@ struct ConfessionSystem {
 
     static constexpr int order = 40;
     ConfessionView hud;
+    bool ready{};
     Status start(Runtime&, Scenes&, const ServiceState& state);
     Status update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, const ViewState& world,
                   MovementState& movement, ServiceState& state, VisionState& vision);

@@ -14,7 +14,7 @@ Status SpriteSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& wo
                 render.ready = true;
             }
             if (auto status =
-                    render.sprites.bind(runtime, scenes, loader, obj, shape, index, movement.find(index));
+                    render.sprites.bind(scenes, loader, obj, shape, index, movement.find(index));
                 !status)
                 return status;
         } else if (!obj.getComponent<Components::Group>())
@@ -28,17 +28,18 @@ Status SpriteSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& wo
 
 Status SpriteSystem::update(Runtime&, Scenes&, float, const Commands&, const ViewState& world, MovementState& movement,
     const ServiceState& state, const VisionState& vision, SpriteState& render) {
-    render.sprites.animate(movement.focus(world.player), state.participant, vision.lights.left());
+    render.sprites.origin(world.originY);
+    render.sprites.animate(movement, movement.focus(world.player), state.actor(movement), vision.lights.left());
     return {};
 }
 
 Status SpriteSystem::draw(Runtime& runtime, Scenes& scenes, const ViewState& world, const ServiceState& state,
-    VisionState& vision, SpriteState& render) {
+    MovementState& movement, VisionState& vision, SpriteState& render) {
     if (!render.ready) return {};
     auto area = bounds(runtime, scenes);
     if (area.w < 2 || area.h < 2) return {};
     auto* faith = state.faith(runtime, scenes);
-    return render.sprites.draw(runtime, scenes, area, world, vision.lights, state.service(), faith != nullptr,
+    return render.sprites.draw(runtime, scenes, area, world, movement, vision.lights, state.service(), faith != nullptr,
                         faith ? faith->value : 100, world.time);
 }
 }

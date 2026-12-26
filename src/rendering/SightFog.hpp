@@ -74,6 +74,11 @@ class SightFog {
     }
 
   public:
+    void clear() {
+        blockers_.clear();
+        relative_.clear();
+        dirty_ = true;
+    }
     void configure(float opacity, float softness) {
         opacity_ = std::clamp(opacity, 0.f, 1.f);
         softness_ = std::clamp(softness, .01f, 2.f);

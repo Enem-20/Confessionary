@@ -2,12 +2,11 @@
 #include <cstdio>
 
 namespace Gameplay {
-void InteractionSystem::interact(Runtime& runtime, Scenes& scenes, Object& player, bool use, const ViewState& view,
+void InteractionSystem::interact(Runtime& runtime, Scenes& scenes, Object& player, Point p, bool use, const ViewState& view,
     Contact& contact) {
     auto* input = player.getComponent<Components::Interactor>();
     auto* body = player.getComponent<Components::PlayerBody>();
     if (!input || !body) return;
-    auto p = contact.actor->position();
     for (auto i : targets_) {
         auto* obj = scenes.object(runtime, i);
         if (!obj || !obj->active()) continue;
@@ -31,42 +30,45 @@ void InteractionSystem::interact(Runtime& runtime, Scenes& scenes, Object& playe
     }
 }
 
-Status InteractionSystem::start(Runtime& runtime, Scenes& scenes, MovementState& movement) {
+Status InteractionSystem::update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, const ViewState& view, MovementState& movement) {
+    targets_.clear();
+    labels_.clear();
+    if (!runtime.mayHaveComponent<Components::Interactor>() || !runtime.mayHaveComponent<Components::PlayerBody>()) {
+        contacts_.clear();
+        return {};
+    }
+    if (auto result = targets.each(scenes, runtime, [&](unsigned i, Object&) { targets_.push_back(i); }); !result)
+        return result;
+    if (targets_.empty()) {
+        contacts_.clear();
+        return {};
+    }
+    if (auto result = labels.each(scenes, runtime, [&](unsigned i, Object&) { labels_.push_back(i); }); !result)
+        return result;
+    unsigned count = 0;
     for (auto& actor : movement.actors) {
-        auto* obj = scenes.object(runtime, actor.index);
-        if (obj && obj->getComponent<Components::Interactor>()) contacts_.push_back({&actor, {}, {}});
-    }
-    auto labels =
-        scenes.each<Components::InteractionText>(runtime, [&](unsigned i, Object&, auto&) -> Status {
-            labels_.push_back(i);
-            return {};
-        });
-    if (!labels) return labels;
-    return scenes.each<Components::Interactive, Components::Obstacle>(
-        runtime, [&](unsigned i, Object&, auto&, auto&) -> Status {
-            targets_.push_back(i);
-            return {};
-        });
-}
-
-Status InteractionSystem::update(Runtime& runtime, Scenes& scenes, float, const Commands& keys, const ViewState& view) {
-    if (targets_.empty()) return {};
-    for (auto& contact : contacts_) {
-        auto& actor = *contact.actor;
         if (!actor.active || actor.paused) continue;
-        if (auto* obj = scenes.object(runtime, actor.index))
-            interact(runtime, scenes, *obj, keys.forPlayer(actor.player).interacting, view, contact);
+        auto* obj = scenes.object(runtime, actor.index);
+        if (!obj || !obj->active() || !obj->getComponent<Components::Interactor>() ||
+            !obj->getComponent<Components::PlayerBody>()) continue;
+        if (count == contacts_.size()) contacts_.push_back({actor.index, {}, {}});
+        auto& contact = contacts_[count++];
+        if (contact.index != actor.index) contact = {actor.index, {}, {}};
+        interact(runtime, scenes, *obj, actor.position(), keys.forPlayer(actor.player).interacting, view, contact);
     }
+    contacts_.resize(count);
     return {};
 }
 
-Status InteractionSystem::draw(Runtime& runtime, Scenes& scenes, const ViewState& world, const DialogueState& ui) {
+Status InteractionSystem::draw(Runtime& runtime, Scenes& scenes, const ViewState& world, const DialogueState& ui, MovementState& movement) {
     if (labels_.empty() || contacts_.empty()) return {};
     auto v = bounds(runtime, scenes);
     if (v.w < 2 || v.h < 2) return {};
     Canvas canvas(runtime.draw(), v, ui.font);
     for (auto& contact : contacts_) {
-        auto& actor = *contact.actor;
+        auto* current = movement.find(contact.index);
+        if (!current) continue;
+        auto& actor = *current;
         if (!actor.active || actor.paused || contact.hint.empty()) continue;
         auto* player = scenes.object(runtime, actor.index);
         if (!player) continue;

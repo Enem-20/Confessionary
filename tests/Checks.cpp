@@ -279,6 +279,12 @@ bool serviceFlow() {
     if (!game.start({.chance = 1}, faith, 37) || game.forecast(faith.value) != 2 ||
         game.story.entries().size() != 5)
         return false;
+    const auto original = game.config;
+    const auto visitor = game.visitor;
+    game.configure({.visitors = 0, .brightness = 7.75f});
+    if (game.config.brightness != 7.75f || game.config.visitors != 1 || game.roundSize() != original.visitors ||
+        game.visitor != visitor || game.position != 1) return false;
+    game.configure(original);
     Alpha::Engine::UI::WidgetLayout ui;
     if (!ui.load(Confessions::ConfessionLayout::source()) || !ui.contains("history"))
         return false;
