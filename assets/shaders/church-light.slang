@@ -1,18 +1,10 @@
-#include "AlphaEngine.slangh"
-
-uniform float scatterPass;
-uniform float time;
-uniform float4 view;
-uniform float energyRange;
-uniform float glareThreshold;
+#include "LightExposure2D.slangh"
 
 float4 shade(float2 uv, float4 tint) {
-    float4 field = albedo.Sample(uv);
-    float3 light = sqrt(energyRange * field.rgb);
-    if (scatterPass < 0.5)
-        return float4(saturate(light), tint.a);
-
     float2 world = view.xy + (uv * 2.0 - 1.0) * view.zw * float2(1.0, -1.0);
+    float4 field = exposeLight(uv, world);
+    float3 light = field.rgb;
+    if (scatterPass < 0.5) return float4(saturate(light), tint.a);
     float wisps = sin(dot(world, float2(4.6, 9.8)) + time * 0.52);
     float drift = sin(dot(world, float2(-9.7, 3.1)) - time * 0.31);
     float scattering = field.a * (0.91 + 0.08 * wisps + 0.05 * drift);

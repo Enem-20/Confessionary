@@ -15,6 +15,7 @@ struct DialogueState {
     Alpha::Engine::UI::BitmapFont font;
     std::deque<Conversation> conversations;
     Alpha::Engine::UI::WidgetLayout layout;
+    Alpha::Engine::UI::PanelWidgets interaction;
     bool viewport{};
     unsigned background{};
 

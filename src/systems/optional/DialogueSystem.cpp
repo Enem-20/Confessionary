@@ -17,6 +17,9 @@ Status DialogueSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& 
             auto& c = ui.conversations.emplace_back();
             if (!DialogueAssets::load(c.dialogue) || !c.panel.load(DialogueAssets::layout))
                 return fail("Invalid conversation");
+            auto name = ui.conversations.size() == 1 ? std::string("Dialogue")
+                                                     : "Dialogue" + std::to_string(ui.conversations.size());
+            if (!c.panel.mount(runtime.ui(), name, c.dialogue)) return fail("Cannot mount " + name);
             c.player = settings->player;
             if (settings->autoStart) c.dialogue.start();
         }
@@ -30,7 +33,11 @@ Status DialogueSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& 
     if (ui.viewport) {
         if (!ui.layout.load(DialogueAssets::layout) || !ui.layout.contains("InteractionViewport"))
             return fail("Invalid interaction viewport");
-        ui.background = Canvas::layerBase(view.background, ui.layout["InteractionViewport"]);
+        auto& style = ui.layout["InteractionViewport"];
+        if (!ui.interaction.mount(runtime.ui(), "Interaction", [&](auto& widgets) {
+                return widgets.add("InteractionViewport", Alpha::Engine::UI::Group{.background=style.color});
+            })) return fail("Cannot mount interaction viewport");
+        ui.background = Canvas::layerBase(view.background, style);
     } else if (!ui.conversations.empty()) {
         auto& panel = ui.conversations.front().panel;
         ui.background = Canvas::layerBase(view.background, panel.layout[panel.roles.panel]);

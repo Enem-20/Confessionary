@@ -19,9 +19,10 @@ int main() {
         return 17;
     sight.move({4, 0});
     if (sight.fraction({-4, 0}) != .25f || sight.fraction({0, 1}) != 1) return 18;
+    UI::GameCanvas canvas;
     ConfessionView panel;
     GameFrame frame;
-    if (!panel.load()) return 1;
+    if (!panel.load() || !panel.panel.mount(canvas)) return 1;
     panel.panel.layout.resize({0, 0, 320, 240}, 1060, 720);
     auto inspect = panel.panel.inspect();
     auto history = panel.panel.sub(ConfessionPanel::Nodes::historyTitle, 3);

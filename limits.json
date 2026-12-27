@@ -8,5 +8,5 @@
     "resources": 32,
     "resourceBytes": 16384,
     "desktop": { "dynamic": true },
-    "ps1": { "dynamic": false, "drawCommands": 512, "luaInstances": 1 }
+    "ps1": { "dynamic": false, "widgets": 40, "drawCommands": 512, "luaInstances": 1 }
 }

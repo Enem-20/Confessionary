@@ -12,6 +12,8 @@
 #include "input/Commands.hpp"
 #include "movement/MotionPlan.hpp"
 #include <GameDialogue.hpp>
+#include <Alpha/Engine/DialogueView.hpp>
+#include <Alpha/Engine/JsonUI.hpp>
 #if ALPHA_PHYSICS_3D && !ALPHA_PORTABLE_3D
 #include <Alpha/Engine/Physics3D.hpp>
 #endif
@@ -151,7 +153,46 @@ bool splitKeyboard() {
            second.dialogue.confirm && solo.dialogue.confirm && solo.motion.direction.x == 0;
 }
 
+bool sharedPanels() {
+    namespace UI = Alpha::Engine::UI;
+    UI::GameCanvas canvas;
+    UI::JsonScreen overlay(canvas);
+    {
+        ConfessionPanel panel;
+        if (!panel.layout.load() || !panel.mount(canvas)) return false;
+        panel.layout.resize({0, 0, 1280, 800}, 1060, 720);
+        auto r = panel.inspect();
+        auto* inspect = canvas.widget("Confession", "inspect");
+        if (!inspect || !r.w) return false;
+        inspect->getComponent<UI::RectTransform>()->visible = false;
+        if (panel.inspect().w || panel.widgets.enabled("inspect")) return false;
+        panel.widgets.progress("spiritBar", {.value=.65f});
+        panel.widgets.caption("spiritTitle", "Church spirit", 0xffffffff, 17);
+        if (!overlay.open(R"({"type":"Canvas","screen":"overlay","children":[
+            {"type":"ProgressBar","id":"copy","width":100,"height":10,"readFrom":"Confession#spiritBar.ProgressBar.value"},
+            {"type":"Label","text":"Faith","writeTo":"Confession#spiritTitle.Label.text"}
+        ]})")) return false;
+        if (!canvas.frame(1280, 800, {}, [](int,int,int,int,unsigned){return true;})) return false;
+        if (overlay.find("copy")->getComponent<UI::ProgressBar>()->value != .65f ||
+            panel.widgets.caption("spiritTitle", "Church spirit", 0xffffffff, 17).text != "Faith") return false;
+    }
+    if (canvas.widget("Confession")) return false;
+    overlay.close();
+    Dialogue story;
+    UI::DialogueView view;
+    if (!DialogueAssets::load(story) || !view.load(DialogueAssets::layout) ||
+        !view.mount(canvas, "Dialogue", story) || !story.start()) return false;
+    auto* words = canvas.widget("Dialogue", "DialogueText");
+    if (!words || !words->getComponent<UI::Label>() || !canvas.widget("Dialogue", "DialogueOptionButton")) return false;
+    view.fit({0,0,1280,800}, story);
+    words->getComponent<UI::RectTransform>()->x += 10;
+    auto original = view.words.x;
+    view.fit({0,0,1280,800}, story);
+    return view.words.x == original + 10;
+}
+
 bool layout() {
+    if (!sharedPanels()) return false;
     Alpha::Engine::UI::WidgetLayout ui;
     if (!ui.load(DialogueAssets::layout))
         return false;

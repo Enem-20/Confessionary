@@ -6,8 +6,8 @@
 #include "confession/ConfessionController.hpp"
 
 namespace Gameplay {
-Status ConfessionSystem::start(Runtime&, Scenes&, const ServiceState& state) {
-    if (state.configured() && !ready && !(ready = hud.load())) return fail("Cannot load confession interface");
+Status ConfessionSystem::start(Runtime& runtime, Scenes&, const ServiceState& state) {
+    if (state.configured() && !ready && !(ready = hud.load() && hud.panel.mount(runtime.ui()))) return fail("Cannot load confession interface");
     return {};
 }
 

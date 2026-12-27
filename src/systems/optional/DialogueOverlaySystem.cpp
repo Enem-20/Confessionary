@@ -8,10 +8,13 @@ Status DialogueOverlaySystem::draw(Runtime& runtime, Scenes& scenes, DialogueSta
     auto area = bounds(runtime, scenes);
     if (area.w < 2 || area.h < 2) return {};
     Canvas canvas(runtime.draw(), area, ui.font);
-    if (ui.viewport) {
+    if (ui.viewport && ui.interaction.visible()) {
         const auto& style = ui.layout["InteractionViewport"];
         float scale = ui.layout.scale();
-        canvas.background(style.resolve(area, scale), style, scale);
+        auto rect = ui.interaction.place("InteractionViewport", style.resolve(area, scale));
+        auto* item = ui.interaction.find("InteractionViewport");
+        auto* group = item ? item->getComponent<Alpha::Engine::UI::Group>() : nullptr;
+        canvas.background(rect, style, scale, 0xffffffff, group ? group->background : style.color);
     }
     for (auto& c : ui.conversations)
         c.panel.draw(canvas, c.dialogue);
