@@ -44,10 +44,7 @@ Status VisionSystem::sync(Runtime& runtime, Scenes& scenes, const ViewState& wor
         }
         if (!vision.lights.bind(obj, world.position(obj))) return fail("Too many lights or obstacles");
     }
-    vision.lights.setStyle(style);
-#if !ALPHA_PS1
-    vision.lights.setShader(runtime.resources());
-#endif
+    vision.lights.setStyle(style, runtime);
     if (!vision.lights.configure()) return fail("Cannot configure scene lighting");
     inputs.commit(*revision, index, world.originY, movement.obstacleRevision);
     return {};

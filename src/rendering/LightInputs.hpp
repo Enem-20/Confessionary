@@ -1,6 +1,7 @@
 #pragma once
 
 #include "scene/ComponentWatch.hpp"
+#include <Alpha/Engine/SpriteLighting2D.hpp>
 
 namespace Gameplay {
 class LightInputs {
@@ -10,19 +11,14 @@ class LightInputs {
     ComponentWatch<Components::Candle, "Candle"> candles_;
     ComponentWatch<Components::PointLight, "PointLight"> points_;
     ComponentWatch<Components::Obstacle, "RigidBody2D"> rigid_;
-#if !ALPHA_PS1
-    ComponentWatch<Components::SightFogOccluder, "SightFogOccluder"> fog_;
-#endif
+    [[no_unique_address]] ComponentWatch<Components::SightFogOccluder, "SightFogOccluder", true,
+                                         Alpha::Engine::SpriteLighting2D::tracksOcclusion> fog_;
     unsigned long long revision_{~0ull};
     unsigned focus_{}, obstacleRevision_{};
     float originY_{};
 
     auto visit(auto fn) {
-        return fn(styles_, eyes_, windows_, candles_, points_
-#if !ALPHA_PS1
-            , fog_
-#endif
-        );
+        return fn(styles_, eyes_, windows_, candles_, points_, fog_);
     }
 
   public:

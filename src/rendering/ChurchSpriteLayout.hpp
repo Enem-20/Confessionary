@@ -41,17 +41,11 @@ class ChurchSpriteLayout {
         const Components::ChurchSprite* art{};
         bool visible{true};
         Batch::Placement placement{};
-#if !ALPHA_PS1
-        bool casts{}, visionSurface{};
-        std::optional<Alpha::Engine::Occluder2D> fallback;
-        std::optional<Alpha::Engine::Occluder2D> fogFootprint;
-#endif
+        [[no_unique_address]] Alpha::Engine::SpriteLighting2D::Surface surface{};
     };
 
   private:
-#if !ALPHA_PS1
     unsigned geometryRevision_{};
-#endif
     unsigned hierarchy_{}, obstacles_{};
     bool dirty_{true};
     Scenes::Storage::Objects<Item> items_;
@@ -98,11 +92,9 @@ class ChurchSpriteLayout {
     }
 
     void refreshSprites(Runtime& runtime, const Scenes& scenes, float unit, unsigned obstacles,
-                        [[maybe_unused]] const ChurchLighting& lights) {
-#if !ALPHA_PS1
+                        const ChurchLighting& lights) {
         const bool changed = geometryRevision_ != lights.geometryRevision();
         geometryRevision_ = lights.geometryRevision();
-#endif
         const bool resized = unit_ != unit;
         bool reorder = dirty_ || hierarchy_ != scenes.hierarchyRevision() || obstacles_ != obstacles;
         hierarchy_ = scenes.hierarchyRevision();
@@ -112,15 +104,11 @@ class ChurchSpriteLayout {
             const bool wasVisible = item.visible;
             item.visible = item.art && item.image && obj->active();
             if (!item.visible) continue;
-#if !ALPHA_PS1
-            if (dirty_ || changed || !wasVisible) {
-                item.casts = obj->getComponent<Components::ShadowCaster>() != nullptr;
-                auto* obstacle = obj->getComponent<Components::Obstacle>();
-                item.fallback = sightFogFootprint(nullptr, obstacle);
-                item.fogFootprint = sightFogFootprint(obj->getComponent<Components::SightFogOccluder>(), obstacle);
-            }
-            item.visionSurface = item.art->visionSurface;
-#endif
+            item.surface.refresh(dirty_ || changed || !wasVisible, item.art->visionSurface, [&] {
+                const auto* obstacle = obj->getComponent<Components::Obstacle>();
+                return Alpha::Engine::SpriteSurface2D{obj->getComponent<Components::ShadowCaster>() != nullptr,
+                    sightFogFootprint(nullptr, obstacle), sightMask(*obj, obstacle).bounds};
+            });
             const auto position = ChurchPosition::read(*obj, item.art);
             const Point delta{item.art->dw, item.art->dh};
             const bool moved = !wasVisible || position != item.position;

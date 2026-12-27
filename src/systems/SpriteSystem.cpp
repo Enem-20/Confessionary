@@ -9,14 +9,11 @@ Status SpriteSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& wo
     render.sprites.origin(world.originY);
     auto bind = [&](unsigned index, Object& obj, const Rectangle& shape) -> Status {
         if (obj.getComponent<Components::ChurchSprite>()) {
-            if (!render.ready) {
-                if (auto status = loader.open(); !status) return status;
-                render.ready = true;
-            }
             if (auto status =
                     render.sprites.bind(scenes, loader, obj, shape, index, movement.find(index));
                 !status)
                 return status;
+            render.ready = true;
         } else if (!obj.getComponent<Components::Group>())
             return {};
         return obj.removeComponent<Rectangle>();

@@ -75,9 +75,7 @@ struct Vision {
     float angle{105}, radius{10}, near{2}, peripheral{.36f}, eye{.3f};
     float occlusionOpacity{}, occlusionSoftness{.2f};
 };
-#if !ALPHA_PS1
 struct LightingStyle {
-#endif
     struct LightingAmbient {
         float red{.32f}, green{.46f}, blue{.85f};
         float intensity{.12f}, faithGain{.16f};
@@ -101,9 +99,6 @@ struct LightingStyle {
         float speed{.014f}, variation{.018f}, drift{.51f}, shimmer{1.4f};
         float size{.075f}, spread{.065f}, brightness{230.f};
     };
-#if ALPHA_PS1
-struct LightingStyle {
-#endif
     LightingAmbient ambient;
     LightingLantern lantern;
     LightingShadows shadows;

@@ -2,22 +2,18 @@
   "buildPresets": [
     {
       "configurePreset": "linux",
-      "jobs": 5,
       "name": "linux"
     },
     {
       "configurePreset": "linux-debug",
-      "jobs": 5,
       "name": "linux-debug"
     },
     {
       "configurePreset": "linux-editor",
-      "jobs": 5,
       "name": "linux-editor"
     },
     {
       "configurePreset": "linux-release",
-      "jobs": 5,
       "name": "linux-release"
     },
     {
@@ -46,7 +42,6 @@
     },
     {
       "configurePreset": "ps1",
-      "jobs": 5,
       "name": "ps1",
       "targets": [
         "ConfessionaryDisc"

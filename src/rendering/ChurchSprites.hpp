@@ -3,10 +3,6 @@
 #include "service/Procession.hpp"
 #include "ChurchSpriteBindings.hpp"
 #include "CharacterAnimation.hpp"
-#include <bit>
-#if !ALPHA_PS1
-#include "ChurchShadows.hpp"
-#endif
 
 namespace Gameplay {
 class ChurchSprites {
@@ -21,9 +17,6 @@ class ChurchSprites {
     ChurchSpriteBindings bindings_;
     CharacterAnimation animation_;
     Batch batch_;
-#if !ALPHA_PS1
-    ChurchShadows shadows_;
-#endif
   public:
     using Loader = Batch::Loader;
     void origin(float y) { layout_.origin(y); }
@@ -55,11 +48,7 @@ class ChurchSprites {
     Status draw(Runtime& runtime, const Scenes& scenes, Region v, const ViewState& camera,
                 MovementState& movement, ChurchLighting& lights, const Service& g, bool visitors, float faith, float time) {
         if (auto status = bindings_.sync(runtime, scenes, batch_, layout_); !status) return status;
-#if ALPHA_PS1
-        if (auto status = batch_.begin(runtime.draw(), v, camera.background); !status) return status;
-#else
         if (auto status = batch_.begin(runtime, v, camera.background); !status) return status;
-#endif
         float unit = v.h / (camera.view.halfHeight * 2);
         auto project = [&](Point pos) { return camera.view.project(pos, v.x, v.y, v.w, v.h); };
         layout_.refreshSprites(runtime, scenes, unit, movement.obstacleRevision, lights);
@@ -68,48 +57,28 @@ class ChurchSprites {
         auto drawItem = [&](const ChurchSpriteLayout::Item& item, unsigned tint) {
             return batch_.draw(item.image, item.placement.project(ox, oy), tint);
         };
-#if !ALPHA_PS1
-        auto& fog = lights.fog();
-        const bool fogEnabled = fog.enabled();
-        if (fogEnabled) {
-            for (const auto& item : layout_.items())
-                if (item.visible && item.visionSurface && !drawItem(item, item.tint))
-                    return Alpha::Engine::fail("Cannot draw church surfaces");
-            if (!fog.draw(batch_.frame(), v, camera.view)) return Alpha::Engine::fail("Cannot draw sight fog");
-        }
-#endif
-        for (auto& item : layout_.items()) {
+        auto& surfaces = lights.surfaces();
+        if (!surfaces.begin(batch_, v, camera.view, [&] {
+                for (const auto& item : layout_.items())
+                    if (item.visible && item.surface.behindFog() && !drawItem(item, item.tint)) return false;
+                return true;
+            })) return Alpha::Engine::fail("Cannot draw sight fog");
+        for (const auto& item : layout_.items()) {
             if (!item.visible) continue;
-#if !ALPHA_PS1
-            const auto centre = layout_.centre(item);
-            if (item.casts)
-                shadows_.add(item.image.source, centre, item.extent(), 0, false, item.fallback);
-            if (fogEnabled) {
-                if (item.visionSurface) continue;
-                const Point foot = centre - Point{0, item.extent().y * .5f};
-                const auto darkness = item.fogFootprint
-                    ? fog.darkness(foot, {centre + item.fogFootprint->centre, item.fogFootprint->half})
-                    : fog.darkness(foot);
-                const unsigned shade = unsigned((1 - darkness) * 255 + .5f);
-                if (!drawItem(item, Alpha::Engine::detail::modulate(item.tint, shade * 0x010101)))
-                    return Alpha::Engine::fail("Cannot draw church props");
-                continue;
+            if (!surfaces.draw(item.surface, item.image, layout_.centre(item), item.extent(), item.tint,
+                               [&](unsigned tint) { return drawItem(item, tint); }))
+                return Alpha::Engine::fail("Cannot draw church");
+        }
+        lights.finishShadows(runtime, [&](auto cast) {
+            for (const auto& sprite : bindings_.characters()) {
+                const auto* actor = movement.find(sprite.index);
+                if (!actor || !actor->active || actor->paused) continue;
+                auto* obj = scenes.object(runtime, sprite.index);
+                if (obj && obj->getComponent<Components::ShadowCaster>())
+                    cast(sprite.image, actor->position() + Procession::figureOffset, Procession::figureSize,
+                         unsigned(sprite.stride), sprite.left);
             }
-#endif
-            if (!drawItem(item, item.tint)) return Alpha::Engine::fail("Cannot draw church");
-        }
-#if !ALPHA_PS1
-        for (const auto& sprite : bindings_.characters()) {
-            const auto* current = movement.find(sprite.index);
-            if (!current) continue;
-            auto& actor = *current;
-            auto* obj = scenes.object(runtime, sprite.index);
-            if (obj && obj->getComponent<Components::ShadowCaster>() && actor.active && !actor.paused)
-                shadows_.add(sprite.image.source, actor.position() + Procession::figureOffset, Procession::figureSize,
-                             unsigned(sprite.stride), sprite.left);
-        }
-        shadows_.update(runtime.resources(), runtime.assetRevision(), lights);
-#endif
+        });
         auto actors = [&] {
             auto players = [&](auto&& figure) {
                 for (const auto& sprite : bindings_.characters()) {

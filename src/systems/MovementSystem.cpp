@@ -50,7 +50,7 @@ Status MovementSystem::validateActor(const Object& obj) {
 }
 
 Status MovementSystem::prepare(const Scenes::Pending& pending, Scenes::BodyBudget& budget) {
-    [[maybe_unused]] unsigned actors = 0;
+    unsigned actors = 0;
     for (unsigned i = 0; i < pending.size(); ++i) {
         const auto* obj = pending.object(i);
         if (!obj) return fail("Missing movement object");
@@ -65,9 +65,7 @@ Status MovementSystem::prepare(const Scenes::Pending& pending, Scenes::BodyBudge
         if (obj->getComponent<Components::Obstacle>() && !obj->getComponent<Components::RigidBody2D>())
             ++budget.flat;
     }
-#if ALPHA_PS1
-    if (actors > Scenes::Storage::capacity("Movement")) return fail("Movement storage exhausted");
-#endif
+    if (!Scenes::Storage::accepts<"Movement">(actors)) return fail("Movement storage exhausted");
     return {};
 }
 

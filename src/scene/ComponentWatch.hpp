@@ -4,7 +4,7 @@
 #include <cstring>
 
 namespace Gameplay {
-template<class T, Alpha::Engine::Levels::ComponentName Name, bool Spatial = true>
+template<class T, Alpha::Engine::Levels::ComponentName Name, bool Spatial = true, bool Enabled = true>
 class ComponentWatch {
     static_assert(std::is_trivially_copyable_v<T>);
     struct Location {
@@ -54,5 +54,12 @@ class ComponentWatch {
         }
         return false;
     }
+};
+template<class T, Alpha::Engine::Levels::ComponentName Name, bool Spatial>
+class ComponentWatch<T, Name, Spatial, false> {
+  public:
+    void clear() {}
+    bool capture(Object&) { return true; }
+    bool changed() const { return false; }
 };
 }

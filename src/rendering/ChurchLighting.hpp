@@ -2,21 +2,15 @@
 
 #include "input/Input.hpp"
 #include <Alpha/Engine/SceneLights2D.hpp>
-#if !ALPHA_PS1
+#include <Alpha/Engine/LightShader2D.hpp>
 #include "SightFog.hpp"
-#include <string>
-#include <string_view>
-#endif
+#include <stdio.h>
 
 namespace Gameplay {
 class ChurchLighting {
     using Batch = Alpha::Engine::SpriteBatch2D;
-#if ALPHA_PS1
     static constexpr unsigned capacity = std::max(Alpha::Engine::GameLimits::objects + 2,
         Scenes::Storage::capacity("Candle") + Scenes::Storage::capacity("PointLight"));
-#else
-    static constexpr unsigned capacity = 2 * Alpha::Engine::GameLimits::objects;
-#endif
     static unsigned rgb(int r, int g, int b) {
         auto channel = [](int value) { return unsigned(std::clamp(value, 0, 255)); };
         return channel(r) << 16 | channel(g) << 8 | channel(b);
@@ -24,9 +18,7 @@ class ChurchLighting {
     struct Style {
         const Components::LightingStyle& profile;
         float brightness, faith, time;
-#if !ALPHA_PS1
         std::string_view shader;
-#endif
         Alpha::Engine::Vec3 ambient() const {
             const auto& color = profile.ambient;
             const float gain = brightness * (color.intensity + color.faithGain * faith);
@@ -34,16 +26,14 @@ class ChurchLighting {
         }
         float overlayFrame() const { return std::floor(time * 20.f); }
         float lanternStrength() const { return brightness * profile.lantern.intensity; }
-#if !ALPHA_PS1
         std::string_view lightShader() const { return profile.useShader ? shader : std::string_view{}; }
-        Alpha::Engine::DesktopLightSettings2D lighting() const {
+        Alpha::Engine::LightSettings2D lighting() const {
             const auto& s = profile.shadows;
             const auto& l = profile.lantern;
             return {{{s.lightOpacity, s.lightEmitterRadius}, s.windowSpread},
                     {s.lanternOpacity, s.lanternEmitterRadius},
                     {l.red, l.green, l.blue}, l.radius, l.innerRadius};
         }
-#endif
         unsigned coneColor() const { return 0x887451; }
         float coneGain() const { return brightness * (.24f + .2f * faith); }
         const auto& dust() const { return profile.dust; }
@@ -63,14 +53,8 @@ class ChurchLighting {
     Scenes::Storage::List<PointLight, "PointLight"> points_;
     static constexpr unsigned shaftLimit = 24;
     Alpha::Engine::SceneLights2D<capacity>::WithShaftCapacity<shaftLimit> field_;
-#if !ALPHA_PS1
-    unsigned geometryRevision_{};
-    std::string shader_;
-    unsigned preset_{};
-    SightFog fog_;
-    Alpha::Engine::FixedVisibility2D<capacity> sight_;
-    float sightCutoff_{};
-#endif
+    [[no_unique_address]] Alpha::Engine::SpriteLighting2D surfaces_;
+    [[no_unique_address]] Alpha::Engine::LightShader2D shader_;
     Point direction_{-1, 0}, pointer_{}, lantern_{};
     bool usingStick_{};
     float faith_{-1}, brightness_{-1};
@@ -78,7 +62,7 @@ class ChurchLighting {
   public:
     Components::Vision vision;
     Point booth{};
-    void setStyle(Components::LightingStyle profile) {
+    void setStyle(Components::LightingStyle profile, const Alpha::Engine::Runtime& runtime) {
         auto unit = [](float value) { return std::clamp(value, 0.f, 1.f); };
         auto& a = profile.ambient;
         a.red = unit(a.red);
@@ -107,19 +91,13 @@ class ChurchLighting {
         profile.dust.brightness = std::max(0.f, profile.dust.brightness);
         profile_ = profile;
         brightness_ = -1;
+        char path[64];
+        shader_.select(runtime, profile_.useShader, profile_.shaderPreset, [&](unsigned preset) {
+            if (!preset) return "materials/church-light.mat";
+            sprintf(path, "materials/church-light-%u.mat", preset);
+            return static_cast<const char*>(path);
+        });
     }
-#if !ALPHA_PS1
-    void setShader(const auto& resources) {
-        if (!profile_.useShader || (preset_ == profile_.shaderPreset && !shader_.empty())) return;
-        preset_ = profile_.shaderPreset;
-        shader_.clear();
-        const auto path = profile_.shaderPreset == 0
-            ? "materials/church-light.mat"
-            : "materials/church-light-" + std::to_string(profile_.shaderPreset) + ".mat";
-        auto asset = resources.template load<Alpha::Engine::Material>(path);
-        if (asset) shader_ = (*asset)->shader;
-    }
-#endif
     void setBooth(Point point) {
         booth = point;
     }
@@ -181,49 +159,28 @@ class ChurchLighting {
         }
         if (obj.getComponent<Components::Boundary>()) return true;
         const auto* block = obj.getComponent<Components::Obstacle>();
-#if !ALPHA_PS1
-        const auto* fog = obj.getComponent<Components::SightFogOccluder>();
-        const auto footprint = sightFogFootprint(fog, block);
-        if (footprint) {
-            if (fog) fog_.add(position + footprint->centre, footprint->half, fog->opacity, fog->falloffDistance);
-            else fog_.add(position + footprint->centre, footprint->half);
-        }
-#endif
-        if (block) {
-            const Point centre = position + Point{block->x, block->y};
-            const Point half{block->width * .5f, block->height * .5f};
-            bool casts = obj.getComponent<Components::ShadowCaster>() != nullptr;
-#if !ALPHA_PS1
-            casts &= obj.getComponent<Components::ChurchSprite>() == nullptr;
-            const bool partial = footprint && fog && fog->opacity < 1;
-            if (!partial && !sight_.add(centre, half)) return false;
-#endif
-            return field_.obstacle(centre, half, casts);
-        }
-        return true;
+        Alpha::Engine::Occluder2D bounds{};
+        if (block) bounds = {{block->x, block->y}, {block->width * .5f, block->height * .5f}};
+        bool casts = block && obj.getComponent<Components::ShadowCaster>();
+        return surfaces_.bind(field_, position, block ? &bounds : nullptr, casts, [&] {
+            return std::pair{obj.getComponent<Components::ChurchSprite>() != nullptr, sightMask(obj, block)};
+        });
     }
-#if !ALPHA_PS1
-    void spriteShadows(std::span<const Alpha::Engine::Occluder2D> shapes) { field_.spriteShadows(shapes); }
-    SightFog& fog() { return fog_; }
-    unsigned geometryRevision() const { return geometryRevision_; }
-#endif
+    auto& surfaces() { return surfaces_; }
+    unsigned geometryRevision() const { return surfaces_.revision(); }
+    void finishShadows(const Alpha::Engine::Runtime& runtime, auto actors) {
+        surfaces_.finish(runtime, field_, actors);
+    }
     void clear() {
         candles_.clear();
         points_.clear();
         field_.clear();
         field_.clearObstacles();
         vision = {};
-#if !ALPHA_PS1
-        ++geometryRevision_;
-        sight_.clear();
-        fog_.clear();
-#endif
+        surfaces_.clear();
     }
     bool configure() {
-#if !ALPHA_PS1
-        fog_.configure(vision.occlusionOpacity, vision.occlusionSoftness);
-        sightCutoff_ = Alpha::Engine::FixedMath::cos12(Alpha::Engine::FixedMath::phaseFromDegrees(vision.angle * -.5f)) / 4096.f;
-#endif
+        surfaces_.configure(vision.occlusionOpacity, vision.occlusionSoftness);
         return field_.configure(vision.angle, vision.radius, vision.near, vision.peripheral);
     }
     bool load(Batch& batch) {
@@ -232,10 +189,7 @@ class ChurchLighting {
     void aim(Point p, const Alpha::Engine::CameraProjection2D& camera, Region area, Point aim,
              Alpha::Engine::PointerInput input, bool tracking) {
         Point origin = p + Point{0, vision.eye};
-#if !ALPHA_PS1
-        fog_.aim(origin);
-        if (origin != sight_.origin) sight_.move(origin);
-#endif
+        surfaces_.aim(origin);
         lantern_ = p + Point{profile_.lantern.x, profile_.lantern.y};
         Point pointer{input.x, input.y};
         if (tracking && aim.dot(aim) > .05f) {
@@ -253,21 +207,9 @@ class ChurchLighting {
     }
     bool left() const { return direction_.x < 0; }
     bool visible(Point p) const {
-#if ALPHA_PS1
         return field_.visible(p);
-#else
-        return sight_.sees(p, direction_, sightCutoff_, std::max(1.f, vision.radius), vision.near);
-#endif
     }
-    unsigned sightTint(Point p, unsigned tint) const {
-#if ALPHA_PS1
-        static_cast<void>(p);
-        return tint;
-#else
-        const auto shade = unsigned((1 - fog_.darkness(p)) * 255 + .5f);
-        return Alpha::Engine::detail::modulate(tint, shade * 0x010101);
-#endif
-    }
+    unsigned sightTint(Point p, unsigned tint) const { return surfaces_.tint(p, tint); }
     static unsigned tint(unsigned color) { return decltype(field_)::tint(color, 0x8e849e); }
     bool draw(Batch& batch, Region area, const Alpha::Engine::CameraProjection2D& camera, float faith,
               float brightness, float time, auto&& actors) {
@@ -287,11 +229,7 @@ class ChurchLighting {
             faith_ = faith;
             brightness_ = brightness;
         }
-#if !ALPHA_PS1
-        const Style style{profile_, brightness, faith, time, shader_};
-#else
-        const Style style{profile_, brightness, faith, time};
-#endif
+        const Style style{profile_, brightness, faith, time, shader_.name()};
         return field_.draw(batch, area, camera, lantern_, style, actors);
     }
 };
