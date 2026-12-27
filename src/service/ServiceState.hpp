@@ -1,5 +1,7 @@
 #pragma once
 
+#include "components/Service.hpp"
+#include "components/Spirituality.hpp"
 #include "ChurchInteraction.hpp"
 #include "movement/MovementState.hpp"
 

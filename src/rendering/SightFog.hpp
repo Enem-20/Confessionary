@@ -1,6 +1,7 @@
 #pragma once
 
-#include "components/Church.hpp"
+#include "components/Obstacle.hpp"
+#include "components/SightFogOccluder.hpp"
 #include <Alpha/Engine/SpriteLighting2D.hpp>
 
 namespace Gameplay {

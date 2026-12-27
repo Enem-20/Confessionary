@@ -1,16 +1,9 @@
 #pragma once
 
-#include <Scenes.hpp>
-#include "components/Church.hpp"
-#include "components/Prototype.hpp"
-#include <Alpha/Engine/Controller2D.hpp>
-#include <Alpha/Engine/CameraProjection2D.hpp>
+#include "components/DialoguePanel.hpp"
+#include "components/PlayerInput.hpp"
 #include "Commands.hpp"
-#include <Alpha/Engine/Display2D.hpp>
-#if ALPHA_GAME_OPTIONAL_SCENES
-#include <Alpha/Engine/DialogueView.hpp>
-#include <GameDialogue.hpp>
-#endif
+#include <Scenes.hpp>
 
 namespace Gameplay {
 struct Input {
@@ -28,16 +21,4 @@ struct Input {
         return frame;
     }
 };
-
-using Point = Alpha::Engine::Point2D;
-using Region = Alpha::Engine::UI::WidgetArea;
-#if ALPHA_GAME_OPTIONAL_SCENES
-using Canvas = Alpha::Engine::UI::WidgetCanvas;
-#endif
-using Physics = Alpha::Engine::Physics::Controller2D;
-using Barrier = Alpha::Engine::Physics::Barrier2D;
-
-inline Region bounds(Alpha::Engine::Runtime& runtime, const Scenes& scenes) {
-    return Alpha::Engine::UI::viewport(runtime, scenes);
-}
 }

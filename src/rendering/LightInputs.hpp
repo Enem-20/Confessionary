@@ -1,5 +1,12 @@
 #pragma once
 
+#include "components/Candle.hpp"
+#include "components/LightingStyle.hpp"
+#include "components/Obstacle.hpp"
+#include "components/PointLight.hpp"
+#include "components/SightFogOccluder.hpp"
+#include "components/Vision.hpp"
+#include "components/WindowLight.hpp"
 #include "scene/ComponentWatch.hpp"
 #include <Alpha/Engine/SpriteLighting2D.hpp>
 

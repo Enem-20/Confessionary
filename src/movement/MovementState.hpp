@@ -1,5 +1,6 @@
 #pragma once
 
+#include "movement/Controller.hpp"
 #include "scene/Coordinates.hpp"
 #include "scene/SceneTypes.hpp"
 
@@ -12,19 +13,16 @@ struct MovementState {
         Point offset{}, displacement{}, direction{}, box{}, pixel{};
         float depth{};
         bool paused{}, active{true};
-        Components::Movement config;
+        struct Drive {
+            float speed{}, acceleration{}, deceleration{};
+        } config;
         Point position() const { return controller.position(); }
         Point anchor(Object& obj) const {
             const auto& p = obj.transform().position;
             return Point{p.x / Coordinates::pixelsPerUnit - controller.origin.x, controller.origin.y - p.y / Coordinates::pixelsPerUnit} + offset;
         }
         bool walking() const { return controller.velocity.length() > .02f; }
-        void bind(Object& obj) {
-            auto* binding = obj.getComponent<Components::PlayerInput>();
-            player = binding ? binding->player : -1;
-            auto* sprite = obj.getComponent<Components::SpriteOffset>();
-            depth = sprite ? sprite->z : 0;
-        }
+        void bind(Object& obj);
     };
     Scenes::Storage::Indexed<Actor, "Movement"> actors;
     unsigned obstacleRevision{};

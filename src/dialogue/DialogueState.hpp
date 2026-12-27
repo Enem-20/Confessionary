@@ -1,9 +1,11 @@
 #pragma once
 
 #include "scene/ViewState.hpp"
+#include <Alpha/Engine/DialogueView.hpp>
 #include <deque>
 
 namespace Gameplay {
+using Canvas = Alpha::Engine::UI::WidgetCanvas;
 struct DialogueState {
     struct Conversation {
         Alpha::Engine::UI::DialogueView panel;

@@ -1,4 +1,6 @@
 #include "ConfessionSystem.hpp"
+#include "scene/Viewport.hpp"
+#include "input/Commands.hpp"
 #include "rendering/SpriteState.hpp"
 #include "rendering/VisionState.hpp"
 #include "confession/ConfessionController.hpp"

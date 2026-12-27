@@ -1,10 +1,11 @@
 #pragma once
 
 #include "movement/MotionFrame.hpp"
-#include "movement/MovementState.hpp"
-#include "scene/ViewState.hpp"
+#include "scene/SceneTypes.hpp"
 
 namespace Gameplay {
+struct MovementState;
+struct ViewState;
 struct PathState;
 struct PhysicsSystem {
     static constexpr auto phase = FramePhase::Physics;

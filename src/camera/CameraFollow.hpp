@@ -1,6 +1,6 @@
 #pragma once
 
-#include "components/Church.hpp"
+#include "components/CameraFollower.hpp"
 #include <Alpha/Engine/CameraProjection2D.hpp>
 #include <algorithm>
 #include <cmath>

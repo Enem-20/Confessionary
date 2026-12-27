@@ -1,4 +1,7 @@
 #include "SpriteSystem.hpp"
+#include "components/ChurchSprite.hpp"
+#include "components/Group.hpp"
+#include "scene/Viewport.hpp"
 #include "rendering/VisionState.hpp"
 
 namespace Gameplay {

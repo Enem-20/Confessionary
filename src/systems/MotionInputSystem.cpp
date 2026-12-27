@@ -1,4 +1,8 @@
 #include "MotionInputSystem.hpp"
+#include "components/Velocity.hpp"
+#include "input/Commands.hpp"
+#include "movement/MovementState.hpp"
+#include "scene/ViewState.hpp"
 #if ALPHA_GAME_OPTIONAL_SCENES
 #include "movement/PathState.hpp"
 #endif

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "components/View2D.hpp"
 #include "scene/ViewState.hpp"
 
 namespace Gameplay {

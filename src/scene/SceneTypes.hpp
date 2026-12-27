@@ -1,9 +1,12 @@
 #pragma once
 
-#include "input/Input.hpp"
+#include <Scenes.hpp>
+#include <Alpha/Engine/Point2D.hpp>
 #include <Alpha/Engine/SceneApplication.hpp>
 
 namespace Gameplay {
+struct Commands;
+using Point = Alpha::Engine::Point2D;
 using Runtime = Alpha::Engine::Runtime;
 using Status = Alpha::Engine::Status;
 using Object = Alpha::Engine::GameObject;

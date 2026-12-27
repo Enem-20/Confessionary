@@ -1,5 +1,8 @@
 #pragma once
 
+#include "components/ChurchSprite.hpp"
+#include "components/Movement.hpp"
+#include "components/Relic.hpp"
 #include "ChurchSpriteLayout.hpp"
 
 namespace Gameplay {

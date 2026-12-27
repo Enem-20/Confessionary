@@ -1,11 +1,12 @@
 #pragma once
 
+#include "scene/Viewport.hpp"
+#include "dialogue/DialogueState.hpp"
 #include "scene/SceneTypes.hpp"
 #include <Alpha/Engine/LightField2D.hpp>
 #include <vector>
 
 namespace Gameplay {
-struct DialogueState;
 struct PathState;
 struct SpriteState;
 struct ViewState;

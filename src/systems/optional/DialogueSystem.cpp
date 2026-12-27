@@ -1,4 +1,11 @@
 #include "DialogueSystem.hpp"
+#include "components/DialoguePanel.hpp"
+#include "components/InteractionText.hpp"
+#include "components/ViewportPanel.hpp"
+#include "scene/Viewport.hpp"
+#include "input/Commands.hpp"
+#include "dialogue/DialogueState.hpp"
+#include <GameDialogue.hpp>
 
 namespace Gameplay {
 Status DialogueSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& view, DialogueState& ui) {

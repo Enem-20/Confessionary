@@ -1,4 +1,14 @@
 #include "InteractionSystem.hpp"
+#include "components/InteractionText.hpp"
+#include "components/Interactive.hpp"
+#include "components/Interactor.hpp"
+#include "components/Obstacle.hpp"
+#include "components/PlayerBody.hpp"
+#include "scene/Viewport.hpp"
+#include "movement/Controller.hpp"
+#include "input/Commands.hpp"
+#include "dialogue/DialogueState.hpp"
+#include "movement/MovementState.hpp"
 #include <cstdio>
 
 namespace Gameplay {

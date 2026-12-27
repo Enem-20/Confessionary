@@ -1,6 +1,17 @@
 #pragma once
 
-#include "input/Input.hpp"
+#include "components/Boundary.hpp"
+#include "components/Candle.hpp"
+#include "components/ChurchSprite.hpp"
+#include "components/LightingStyle.hpp"
+#include "components/Obstacle.hpp"
+#include "components/PointLight.hpp"
+#include "components/ShadowCaster.hpp"
+#include "components/Vision.hpp"
+#include "components/WindowLight.hpp"
+#include "scene/Viewport.hpp"
+#include "scene/SceneTypes.hpp"
+#include <Alpha/Engine/CameraProjection2D.hpp>
 #include <Alpha/Engine/SceneLights2D.hpp>
 #include <Alpha/Engine/LightShader2D.hpp>
 #include "SightFog.hpp"

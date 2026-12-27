@@ -1,4 +1,6 @@
 #include "PhysicsSystem.hpp"
+#include "movement/MovementState.hpp"
+#include "scene/ViewState.hpp"
 #if ALPHA_GAME_OPTIONAL_SCENES
 #include "movement/PathState.hpp"
 #endif

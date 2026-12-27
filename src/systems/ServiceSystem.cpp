@@ -1,4 +1,7 @@
 #include "ServiceSystem.hpp"
+#include "components/Service.hpp"
+#include "components/Spirituality.hpp"
+#include "input/Commands.hpp"
 
 namespace Gameplay {
 Status ServiceSystem::prepare(const Scenes::Pending& pending, Scenes::BodyBudget&) {

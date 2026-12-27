@@ -1,4 +1,8 @@
 #include "VisionSystem.hpp"
+#include "components/LightingStyle.hpp"
+#include "components/Vision.hpp"
+#include "scene/Viewport.hpp"
+#include "input/Commands.hpp"
 
 namespace Gameplay {
 Status VisionSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& world, MovementState& movement,

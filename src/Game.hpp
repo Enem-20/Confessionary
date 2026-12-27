@@ -1,5 +1,7 @@
 #pragma once
 
+#include "components/Movement.hpp"
+#include "input/Input.hpp"
 #include "scene/Coordinates.hpp"
 #include "scene/SceneTypes.hpp"
 #include <GameSystems.hpp>

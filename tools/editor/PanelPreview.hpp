@@ -1,5 +1,6 @@
 #pragma once
 
+#include "components/Spirituality.hpp"
 #include "confession/ConfessionController.hpp"
 #include "confession/ConfessionView.hpp"
 

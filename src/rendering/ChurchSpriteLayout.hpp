@@ -1,5 +1,8 @@
 #pragma once
 
+#include "components/ChurchSprite.hpp"
+#include "components/Obstacle.hpp"
+#include "components/ShadowCaster.hpp"
 #include "ChurchLighting.hpp"
 #include "scene/ViewState.hpp"
 

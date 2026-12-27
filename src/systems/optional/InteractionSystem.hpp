@@ -1,10 +1,17 @@
 #pragma once
 
-#include "dialogue/DialogueState.hpp"
-#include "movement/MovementState.hpp"
+#include "components/InteractionText.hpp"
+#include "components/Interactive.hpp"
+#include "components/Obstacle.hpp"
+#include "scene/SceneTypes.hpp"
+#include <vector>
 #include <Alpha/Engine/Interaction2D.hpp>
 
 namespace Gameplay {
+struct MovementState;
+struct ViewState;
+struct DialogueState;
+
 class InteractionSystem {
     using Interactions = Alpha::Engine::Physics::Interaction2D;
     struct Contact {

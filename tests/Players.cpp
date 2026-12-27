@@ -1,5 +1,14 @@
-#include "../src/components/Church.hpp"
-#include "../src/components/Prototype.hpp"
+#include "components/CameraFollower.hpp"
+#include "components/ChurchSprite.hpp"
+#include "components/Movement.hpp"
+#include "components/PlayerInput.hpp"
+#include "components/Relic.hpp"
+#include "components/View2D.hpp"
+#include "components/FollowPath.hpp"
+#include "components/Obstacle.hpp"
+#include "components/PlayerBody.hpp"
+#include "components/Service.hpp"
+#include "components/Spirituality.hpp"
 #include <SceneComponents.hpp>
 #include "rendering/ChurchSpriteBindings.hpp"
 #include "rendering/CharacterAnimation.hpp"
@@ -10,6 +19,7 @@
 #include <cmath>
 #include <iostream>
 #include <memory>
+#include <vector>
 
 namespace {
 using namespace Alpha::Engine;
@@ -103,6 +113,18 @@ Status checkSpriteBindings(Runtime& runtime) {
 }
 
 Status checkPlayers(Runtime& runtime, const Editor::PlayApi* api) {
+    std::vector<Editor::ComponentSource> types;
+    api->describe(types);
+    bool found = false;
+    for (const auto& type : types) {
+        if (type.value.type != "Movement") continue;
+        if (type.path != "src/components/Movement.hpp") return fail("Wrong Movement source");
+        for (const auto& field : type.value.fields)
+            if (field.name == "acceleration")
+                found = field.value == Gameplay::Components::Movement{}.acceleration;
+    }
+    if (!found) return fail("Wrong Movement default in inspector");
+
     Pad pads[3];
     for (int i = 0; auto& pad : pads)
         if (!pad.open(i++)) return fail(SDL_GetError());
@@ -130,6 +152,14 @@ Status checkPlayers(Runtime& runtime, const Editor::PlayApi* api) {
     std::unique_ptr<void, decltype(api->destroy)> game(api->create(&scene, 1, 0), api->destroy);
     if (!game) return fail("Cannot create multiplayer test");
     if (auto status = api->start(game.get(), runtime); !status) return status;
+
+    auto* firstActor = api->object(game.get(), runtime, 0);
+    if (!firstActor || api->current(firstActor, movement, {"acceleration", -1}) != 1000)
+        return fail("Scene acceleration must override the Movement default");
+    if (!api->assign(firstActor, movement, {"acceleration", 12}) ||
+        api->current(firstActor, movement, {"acceleration", -1}) != 12 ||
+        !api->assign(firstActor, movement, {"acceleration", 1000}))
+        return fail("Cannot edit Movement acceleration");
 
     struct Offset { float x, y; };
     using Displacements = std::array<Offset, std::size(objects)>;

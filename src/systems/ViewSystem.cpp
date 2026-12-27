@@ -1,4 +1,6 @@
 #include "ViewSystem.hpp"
+#include "components/View2D.hpp"
+#include "scene/Viewport.hpp"
 
 namespace Gameplay {
 Status ViewSystem::select(Runtime& runtime, Scenes& scenes, ViewState& state) {

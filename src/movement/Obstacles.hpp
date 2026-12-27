@@ -1,5 +1,7 @@
 #pragma once
 
+#include "components/Obstacle.hpp"
+#include "movement/Controller.hpp"
 #include "scene/ViewState.hpp"
 
 namespace Gameplay {

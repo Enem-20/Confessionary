@@ -1,4 +1,6 @@
 #include "PathSystem.hpp"
+#include "components/FollowPath.hpp"
+#include "input/Commands.hpp"
 
 namespace Gameplay {
 Status PathSystem::start(Runtime& runtime, Scenes& scenes, PathState& paths) {

@@ -1,6 +1,10 @@
 #pragma once
 
-#include "input/Input.hpp"
+#include "scene/Viewport.hpp"
+#include "scene/SceneTypes.hpp"
+#include "movement/Controller.hpp"
+#include <Alpha/Engine/CameraProjection2D.hpp>
+#include <Alpha/Engine/DialogueInput.hpp>
 #include "Service.hpp"
 
 namespace Gameplay {

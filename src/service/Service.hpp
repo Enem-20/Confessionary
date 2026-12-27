@@ -1,6 +1,7 @@
 #pragma once
 
-#include "components/Church.hpp"
+#include "components/Service.hpp"
+#include "components/Spirituality.hpp"
 #include <Alpha/Engine/FixedDialogue.hpp>
 #include <Alpha/Engine/GameList.hpp>
 #include <Alpha/Engine/Point2D.hpp>

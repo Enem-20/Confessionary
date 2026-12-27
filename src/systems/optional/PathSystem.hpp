@@ -1,5 +1,6 @@
 #pragma once
 
+#include "components/FollowPath.hpp"
 #include "movement/PathState.hpp"
 
 namespace Gameplay {

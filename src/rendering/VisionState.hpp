@@ -1,5 +1,7 @@
 #pragma once
 
+#include "scene/Viewport.hpp"
+#include "input/Commands.hpp"
 #include "ChurchLighting.hpp"
 #include "scene/ViewState.hpp"
 #include "service/ServiceState.hpp"

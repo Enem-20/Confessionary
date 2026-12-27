@@ -1,5 +1,8 @@
 #pragma once
 
+#include "components/Service.hpp"
+#include "components/Spirituality.hpp"
+#include "components/TraceSite.hpp"
 #include "ServiceState.hpp"
 #include "scene/ComponentWatch.hpp"
 

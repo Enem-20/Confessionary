@@ -1,3 +1,8 @@
+#include "components/CameraFollower.hpp"
+#include "components/Movement.hpp"
+#include "components/Obstacle.hpp"
+#include "components/Spirituality.hpp"
+#include "movement/Controller.hpp"
 #include "camera/CameraFollow.hpp"
 #include "service/Service.hpp"
 #include "PortableContracts.hpp"

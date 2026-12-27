@@ -1,4 +1,5 @@
 #include "DialogueOverlaySystem.hpp"
+#include "scene/Viewport.hpp"
 #include "dialogue/DialogueState.hpp"
 
 namespace Gameplay {

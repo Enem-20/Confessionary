@@ -1,4 +1,5 @@
 #include "CameraSystem.hpp"
+#include "components/CameraFollower.hpp"
 #include "camera/CameraFollow.hpp"
 #include "scene/ViewState.hpp"
 #include "service/ServiceState.hpp"

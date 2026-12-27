@@ -4,6 +4,7 @@
 #include "movement/Obstacles.hpp"
 
 namespace Gameplay {
+namespace Components { struct Movement; }
 struct ViewState;
 
 struct MovementSystem {

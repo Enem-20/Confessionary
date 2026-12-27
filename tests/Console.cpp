@@ -1,3 +1,6 @@
+#include "components/Service.hpp"
+#include "components/Spirituality.hpp"
+#include "input/Commands.hpp"
 #include "confession/ConfessionView.hpp"
 #include "PortableContracts.hpp"
 #include "confession/ConfessionController.hpp"

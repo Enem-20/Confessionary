@@ -1,5 +1,6 @@
 #pragma once
 
+#include "components/Spirituality.hpp"
 #include "ConfessionPanel.hpp"
 #include "service/Service.hpp"
 #include <Alpha/Engine/DialogueInput.hpp>

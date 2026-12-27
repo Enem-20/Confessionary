@@ -1,6 +1,9 @@
 #pragma once
 
+#include "components/ChurchSprite.hpp"
+#include "components/SpriteOffset.hpp"
 #include "Coordinates.hpp"
+#include <Alpha/Engine/CameraProjection2D.hpp>
 #include "SceneTypes.hpp"
 
 namespace Gameplay {

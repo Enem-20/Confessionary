@@ -1,5 +1,8 @@
 #pragma once
 
+#include "scene/Viewport.hpp"
+#include "scene/SceneTypes.hpp"
+#include <Alpha/Engine/CameraProjection2D.hpp>
 #include "rendering/ChurchLighting.hpp"
 #include "Service.hpp"
 

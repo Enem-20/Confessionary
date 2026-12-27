@@ -1,5 +1,6 @@
 #pragma once
 
+#include "components/FollowPath.hpp"
 #include "scene/ViewState.hpp"
 #include <Alpha/Engine/Motion2D.hpp>
 #include <Alpha/Engine/LightField2D.hpp>

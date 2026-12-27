@@ -1,5 +1,9 @@
 #pragma once
 
+#include "components/Interactive.hpp"
+#include "components/Obstacle.hpp"
+#include "components/TraceSite.hpp"
+#include "movement/Controller.hpp"
 #include "ServiceState.hpp"
 #include "scene/ViewState.hpp"
 

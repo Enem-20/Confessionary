@@ -1,4 +1,11 @@
 #include "MovementSystem.hpp"
+#include "components/Boundary.hpp"
+#include "components/Movement.hpp"
+#include "components/Obstacle.hpp"
+#include "components/PlayerBody.hpp"
+#include "movement/Controller.hpp"
+#include "components/PlayerInput.hpp"
+#include "components/SpriteOffset.hpp"
 #include "scene/ViewState.hpp"
 
 namespace Gameplay {
@@ -37,6 +44,13 @@ Status validateBody(const Object& obj, const Components::PlayerBody* body) {
 constexpr Point boundary[]{
 #include "data/Boundary.inc"
 };
+}
+
+void MovementState::Actor::bind(Object& obj) {
+    auto* binding = obj.getComponent<Components::PlayerInput>();
+    player = binding ? binding->player : -1;
+    auto* sprite = obj.getComponent<Components::SpriteOffset>();
+    depth = sprite ? sprite->z : 0;
 }
 
 Status MovementSystem::validateActor(const Object& obj) {
@@ -134,7 +148,7 @@ Status MovementSystem::update(Runtime& runtime, Scenes& scenes, float, const Com
             actor.controller.teleport(actor.anchor(obj));
             actor.pixel = pixel;
         }
-        actor.config = movement;
+        actor.config = {movement.speed, movement.acceleration, movement.deceleration};
         return {};
     };
     return movers.each(scenes, runtime, control);
