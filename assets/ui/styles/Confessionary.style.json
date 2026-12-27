@@ -1,0 +1,51 @@
+{
+  "name": "Confessionary",
+  "roles": {
+    "Hud": {
+      "color": "#0d0d0eca"
+    },
+    "Tool": {
+      "color": "#353537ff"
+    },
+    "Panel": {
+      "color": "#141415f5"
+    },
+    "Portrait": {
+      "color": "#3a3837ff"
+    },
+    "Close": {
+      "color": "#bbbbbbff"
+    },
+    "Body": {
+      "color": "#eeeeeeff"
+    },
+    "History": {
+      "color": "#00000052"
+    },
+    "Button": {
+      "color": "#eeeeeeff",
+      "normal": "#353537ff",
+      "highlighted": "#505053ff",
+      "pressed": "#606065ff"
+    },
+    "DialogueButton": {
+      "color": "#ffffffff",
+      "normal": "#ffffffff",
+      "highlighted": "#f5f5f5ff",
+      "pressed": "#c8c8c8ff",
+      "selected": "#f5f5f5ff",
+      "disabled": "#c8c8c880"
+    },
+    "DialogueBody": {
+      "color": "#ffffffff"
+    },
+    "DialoguePanel": {
+      "color": "#ffffff64",
+      "spriteFill": "#d6d6d6ff"
+    },
+    "ButtonText": {
+      "color": "#323232ff"
+    }
+  },
+  "palettes": {}
+}
