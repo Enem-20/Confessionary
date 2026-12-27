@@ -5,6 +5,7 @@
 #include <Alpha/Engine/Controller2D.hpp>
 #include "confession/ConfessionPanel.hpp"
 #include "input/Commands.hpp"
+#include "movement/MotionPlan.hpp"
 #include <GameDialogue.hpp>
 #if ALPHA_PHYSICS_3D && !ALPHA_PORTABLE_3D
 #include <Alpha/Engine/Physics3D.hpp>
@@ -13,6 +14,11 @@
 #include <set>
 
 using namespace Gameplay;
+static_assert(motionPlan(false, false, false, false, true) == MotionPlan::Level);
+static_assert(motionPlan(false, false, false, true, false) == MotionPlan::FixedStep);
+static_assert(motionPlan(false, true, false, false, false) == MotionPlan::Sync);
+static_assert(motionPlan(true, true, true, false, false) == MotionPlan::FixedStep);
+static_assert(motionPlan(true, false, false, false, true) == MotionPlan::FixedStep);
 using Physics = Alpha::Engine::Physics::Controller2D;
 using Dialogue = Alpha::Engine::Dialogue;
 inline constexpr Alpha::Engine::Point2D boundary[]{

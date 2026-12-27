@@ -1,8 +1,5 @@
 #include "MovementSystem.hpp"
 #include "scene/ViewState.hpp"
-#if ALPHA_GAME_OPTIONAL_SCENES
-#include "movement/PathState.hpp"
-#endif
 
 namespace Gameplay {
 namespace {
@@ -107,21 +104,8 @@ Status MovementSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& 
     });
 }
 
-Status MovementSystem::update(Runtime& runtime, Scenes& scenes, float dt, const Commands& keys, const ViewState& view,
-#if ALPHA_GAME_OPTIONAL_SCENES
-    PathState& paths,
-#endif
-    MovementState& state) {
-#if ALPHA_GAME_OPTIONAL_SCENES
-    const bool pathsPresent = paths.moving;
-#else
-    constexpr bool pathsPresent = false;
-#endif
-    bool simulate = pathsPresent || runtime.mayHaveComponent<Components::RigidBody2D>();
-#if ALPHA_PHYSICS_3D
-    simulate |= runtime.mayHaveComponent<Components::RigidBody3D>();
-#endif
-    bool controlled = false;
+Status MovementSystem::update(Runtime& runtime, Scenes& scenes, float, const Commands&, const ViewState& view,
+                              MovementState& state) {
     state.actors.eraseIf([&](MovementState::Actor& actor) {
         auto* obj = scenes.object(runtime, actor.index);
         if (obj && obj->active() && obj->getComponent<Components::Movement>()) return false;
@@ -140,7 +124,6 @@ Status MovementSystem::update(Runtime& runtime, Scenes& scenes, float dt, const 
         const auto origin = Coordinates{view.originY}.origin();
         const bool shifted = !Coordinates::same(actor.controller.origin, origin);
         actor.controller.origin = origin;
-        controlled = true;
         actor.bind(obj);
         const auto* body = obj.getComponent<Components::PlayerBody>();
         if (auto status = validateBody(obj, body); !status) return status;
@@ -151,55 +134,9 @@ Status MovementSystem::update(Runtime& runtime, Scenes& scenes, float dt, const 
             actor.controller.teleport(actor.anchor(obj));
             actor.pixel = pixel;
         }
-        if (actor.paused) {
-            actor.displacement = {};
-            return {};
-        }
-        simulate = true;
         actor.config = movement;
-        actor.displacement = actor.position();
-        actor.direction = keys.forPlayer(actor.player).motion.direction;
-        if (actor.player < 0 && movement.speed > 0)
-            if (auto* velocity = obj.getComponent<Components::Velocity>())
-                actor.direction = Point{velocity->x, -velocity->y} * (1.f / (Coordinates::pixelsPerUnit * movement.speed));
         return {};
     };
-    if (auto status = movers.each(scenes, runtime, control); !status) return status;
-    if (view.camera < 0 && !controlled && !pathsPresent) return levelControls.update(runtime, scenes, dt);
-    if (!simulate) {
-        scenes.sync(runtime);
-        return {};
-    }
-    auto result = scenes.simulate(
-        runtime, dt,
-        [&](float step) {
-            for (auto& actor : state.actors) {
-                if (!actor.active) continue;
-                if (!actor.paused)
-                    actor.controller.steer(actor.direction, actor.config, step);
-                else
-                    actor.controller.stop();
-            }
-#if ALPHA_GAME_OPTIONAL_SCENES
-            paths.step(runtime, scenes, step);
-#endif
-        },
-        .02f);
-    if (!result) return result;
-#if ALPHA_GAME_OPTIONAL_SCENES
-    paths.sync(runtime, scenes, view);
-#endif
-    for (auto& actor : state.actors) {
-        if (!actor.active || actor.paused) continue;
-        auto p = actor.position();
-        actor.displacement = p - actor.displacement;
-        auto& transform = scenes.object(runtime, actor.index)->transform().position;
-        auto pixel = Coordinates{view.originY}.pixels(p - actor.offset);
-        actor.pixel = pixel;
-        transform.x = pixel.x;
-        transform.y = pixel.y;
-    }
-    scenes.sync(runtime);
-    return {};
+    return movers.each(scenes, runtime, control);
 }
 }

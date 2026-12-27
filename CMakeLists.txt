@@ -17,7 +17,7 @@ include(cmake/BuildGame.cmake)
 
 if(ALPHA_EDITOR AND ALPHA_GAME_GAMEPAD AND NOT CMAKE_CROSSCOMPILING)
     enable_testing()
-    add_executable(ConfessionaryPlayerChecks tests/Players.cpp)
+    add_executable(ConfessionaryPlayerChecks tests/Players.cpp "${alpha_levels}/SceneConstruction.cpp")
     target_compile_features(ConfessionaryPlayerChecks PRIVATE cxx_std_26)
     target_include_directories(ConfessionaryPlayerChecks PRIVATE "${editor_sources}"
         "$<TARGET_PROPERTY:ConfessionaryPlay,INCLUDE_DIRECTORIES>")

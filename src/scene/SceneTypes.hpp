@@ -12,6 +12,8 @@ using FramePhase = Alpha::Engine::Game::Phase;
 using Alpha::Engine::Game::between;
 
 namespace Phases {
+inline constexpr auto Bodies = between<FramePhase::Simulation, FramePhase::Physics>();
+inline constexpr auto MotionInput = between<Bodies, FramePhase::Physics>();
 inline constexpr auto Service = between<FramePhase::Physics, FramePhase::Animation>();
 inline constexpr auto Vision = between<FramePhase::Camera, FramePhase::Rendering>();
 inline constexpr auto Sprites = between<Vision, FramePhase::Rendering>();

@@ -51,6 +51,7 @@ class ChurchSprites {
         if (auto status = batch_.begin(runtime, v, camera.background); !status) return status;
         float unit = v.h / (camera.view.halfHeight * 2);
         auto project = [&](Point pos) { return camera.view.project(pos, v.x, v.y, v.w, v.h); };
+        lights.refreshMaterial(runtime);
         layout_.refreshSprites(runtime, scenes, unit, movement.obstacleRevision, lights);
         auto origin = project({});
         int ox = int(origin.x * 256) + 128, oy = int(origin.y * 256) + 128;

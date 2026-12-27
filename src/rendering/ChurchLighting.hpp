@@ -62,7 +62,7 @@ class ChurchLighting {
   public:
     Components::Vision vision;
     Point booth{};
-    void setStyle(Components::LightingStyle profile, const Alpha::Engine::Runtime& runtime) {
+    void setStyle(Components::LightingStyle profile) {
         auto unit = [](float value) { return std::clamp(value, 0.f, 1.f); };
         auto& a = profile.ambient;
         a.red = unit(a.red);
@@ -91,6 +91,8 @@ class ChurchLighting {
         profile.dust.brightness = std::max(0.f, profile.dust.brightness);
         profile_ = profile;
         brightness_ = -1;
+    }
+    void refreshMaterial(const Alpha::Engine::Runtime& runtime) {
         char path[64];
         shader_.select(runtime, profile_.useShader, profile_.shaderPreset, [&](unsigned preset) {
             if (!preset) return "materials/church-light.mat";
