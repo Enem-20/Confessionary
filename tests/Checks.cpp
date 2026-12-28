@@ -14,6 +14,10 @@
 #include <GameDialogue.hpp>
 #include <Alpha/Engine/DialogueView.hpp>
 #include <Alpha/Engine/JsonUI.hpp>
+#if ALPHA_GAMEPAD
+#include <Alpha/Engine/Gamepad.hpp>
+#include <SDL3/SDL.h>
+#endif
 #if ALPHA_PHYSICS_3D && !ALPHA_PORTABLE_3D
 #include <Alpha/Engine/Physics3D.hpp>
 #endif
