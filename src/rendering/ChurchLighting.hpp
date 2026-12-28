@@ -218,6 +218,7 @@ class ChurchLighting {
         }
         field_.aim(origin, direction_);
     }
+    Point direction() const { return direction_; }
     bool left() const { return direction_.x < 0; }
     bool visible(Point p) const {
         return field_.visible(p);
