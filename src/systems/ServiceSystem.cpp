@@ -33,7 +33,7 @@ Status ServiceSystem::update(Runtime& runtime, Scenes& scenes, float dt, const C
     MovementState& movement, ServiceState& state) {
     if (auto status = sync(runtime, scenes, view, movement, state); !status) return status;
     if (!state.configured()) return {};
-    sessions.tick(runtime, scenes, view, dt, state);
+    sessions.tick(runtime, scenes, dt, state);
     auto* participant = state.actor(movement);
     auto& service = state.service();
     if (service.inside || service.inspected) {

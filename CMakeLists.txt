@@ -5,6 +5,12 @@ if(ALPHA_GROUP)
     return()
 endif()
 
+if(ALPHA_GAME_PROFILE STREQUAL "megadrive")
+    project(Confessionary LANGUAGES CXX ASM)
+    include(megadrive/Build.cmake)
+    return()
+endif()
+
 project(Confessionary LANGUAGES C CXX)
 if(ALPHA_EXPECTED_SDK_TARGET)
     include("${AlphaEngine_DIR}/SDKManifest.cmake")

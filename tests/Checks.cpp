@@ -5,6 +5,7 @@
 #include "movement/Controller.hpp"
 #include "camera/CameraFollow.hpp"
 #include "service/Service.hpp"
+#include "movement/BoundaryShapes.hpp"
 #include "PortableContracts.hpp"
 #include <Alpha/Engine/Visibility2D.hpp>
 #include <Alpha/Engine/Controller2D.hpp>
@@ -32,9 +33,8 @@ static_assert(motionPlan(true, true, true, false, false) == MotionPlan::FixedSte
 static_assert(motionPlan(true, false, false, false, true) == MotionPlan::FixedStep);
 using Physics = Alpha::Engine::Physics::Controller2D;
 using Dialogue = Alpha::Engine::Dialogue;
-inline constexpr Alpha::Engine::Point2D boundary[]{
-#include "data/Boundary.inc"
-};
+inline constexpr auto boundary = boundaryShape({});
+static_assert(boundary.size() >= 3);
 
 bool dialogue() {
     Dialogue story;
@@ -272,13 +272,16 @@ bool controllerInput() {
     bool passed{};
     {
         Alpha::Engine::Gamepad pad;
-        auto idle = pad.read();
+        // The physical controller may already occupy port 0.
+        const int player = SDL_GetJoystickPlayerIndex(joystick);
+        auto read = [&] { return pad.readPort(player < 0 ? 0u : unsigned(player)); };
+        auto idle = read();
         SDL_SetJoystickVirtualAxis(joystick, SDL_GAMEPAD_AXIS_LEFTY, -32768);
         SDL_SetJoystickVirtualButton(joystick, SDL_GAMEPAD_BUTTON_NORTH, true);
         SDL_SetJoystickVirtualAxis(joystick, SDL_GAMEPAD_AXIS_RIGHTX, 32767);
         SDL_UpdateJoysticks();
-        auto event = pad.read();
-        auto held = pad.read();
+        auto event = read();
+        auto held = read();
         passed = !idle.northPressed && event.stick.y > .98f && event.aim.x > .98f && event.northPressed &&
                  event.northDown && !held.northPressed && held.northDown;
         auto fromPad = [](Alpha::Engine::GameInput pad) {
@@ -289,7 +292,7 @@ bool controllerInput() {
         auto key = [&](SDL_GamepadButton button, bool down) {
             SDL_SetJoystickVirtualButton(joystick, button, down);
             SDL_UpdateJoysticks();
-            return fromPad(pad.read().buttons);
+            return fromPad(read().buttons);
         };
         passed &= fromPad(event.buttons).dialogue.enter;
         key(SDL_GAMEPAD_BUTTON_NORTH, false);
@@ -329,6 +332,11 @@ bool visibility() {
 }
 
 bool serviceFlow() {
+    Components::Service rules;
+    auto win = resolveChoice(true, true, 99, rules.streak - 1, rules);
+    auto loss = resolveChoice(true, false, 1, rules.streak - 1, rules);
+    if (!win.succeeded || !win.blessed || win.streak || win.faith != 100 ||
+        loss.succeeded || loss.blessed || loss.streak || loss.faith != 0) return false;
     Service game;
     Components::Spirituality faith{65};
     game.sites.push_back({{}, 0, false});

@@ -39,10 +39,11 @@ Status ConfessionSystem::update(Runtime& runtime, Scenes& scenes, float, const C
 }
 
 Status ConfessionSystem::draw(Runtime& runtime, Scenes& scenes, const ViewState& world, ServiceState& state, SpriteState& render) {
-    auto* faith = state.faith(runtime, scenes);
-    if (!faith) return {};
+    if (!state.present()) return {};
     auto area = bounds(runtime, scenes);
     if (area.w < 2 || area.h < 2) return {};
+    auto* faith = state.faith(runtime, scenes);
+    if (!faith) return {};
     hud.panel.layout.resize(area, 1060, 720);
     auto portrait = [&](Region r, unsigned tint) {
         return render.sprites.portrait(runtime, scenes, r, tint, world.time);

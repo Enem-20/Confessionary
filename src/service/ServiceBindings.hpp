@@ -16,6 +16,7 @@ public:
     static unsigned nearest(const Scenes& scenes, const ServiceState& state, unsigned object, Point point,
                             Scope scope = Scope::Enabled) {
         auto eligible = [&](unsigned i) { return scope == Scope::All || state.sessions[i].enabled; };
+        if (state.sessions.size() == 1) return eligible(0) ? 0u : ~0u;
         for (int parent = int(object); parent >= 0; parent = scenes.parent(parent))
             for (unsigned i = 0; i < state.sessions.size(); ++i)
                 if (state.sessions[i].owner == parent && eligible(i)) return i;

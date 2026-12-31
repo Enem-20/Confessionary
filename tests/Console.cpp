@@ -30,6 +30,24 @@ int main() {
     auto first = panel.panel.row(0, 3);
     auto last = panel.panel.row(2, 3);
     if (first.y != 157 || last.y != 201 || first.w != 286 || last.h != 19) return 20;
+    // Changing only the forecast must invalidate the cached glyph commands.
+    {
+        Service g;
+        auto forecast = [&](int demons) {
+            g.configure({.visitors = 3, .minimum = demons, .maximum = demons});
+            frame.begin();
+            if (!panel.draw(frame, g, 50, false, 0, false, [](auto, unsigned) { return true; })) return 0u;
+            unsigned signature = 1;
+            const auto view = frame.frame();
+            for (unsigned i = 0; i < view.count; ++i) {
+                const auto& command = view.commands[i];
+                signature = signature * 31 + command.u + (unsigned(command.v) << 8);
+            }
+            return signature;
+        };
+        const unsigned one = forecast(1), two = forecast(2);
+        if (!one || !two || one == two || two != forecast(2)) return 22;
+    }
     unsigned maximum{}, pages{}, portraits{};
     for (bool ru : {false, true}) {
         for (unsigned root : Confessions::roots) {

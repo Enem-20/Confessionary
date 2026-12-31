@@ -76,15 +76,12 @@ public:
         return {};
     }
 
-    static void tick(Runtime& runtime, Scenes& scenes, const ViewState& view, float dt, ServiceState& state) {
+    // Called immediately after sync, which tracks membership, enabled state and location.
+    static void tick(Runtime& runtime, Scenes& scenes, float dt, ServiceState& state) {
         for (auto& session : state.sessions) {
+            if (!session.enabled) continue;
             auto* obj = scenes.object(runtime, session.owner);
-            auto* spirit = obj && obj->active() && obj->getComponent<Components::Service>()
-                ? obj->getComponent<Components::Spirituality>() : nullptr;
-            session.enabled = spirit != nullptr;
-            if (!spirit) continue;
-            session.centre = view.position(*obj);
-            session.service.tick(dt, spirit->value);
+            session.service.tick(dt, obj->getComponent<Components::Spirituality>()->value);
         }
     }
 };

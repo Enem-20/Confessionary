@@ -1,6 +1,6 @@
 #pragma once
 
-#include "components/Service.hpp"
+#include "ConfessionRules.hpp"
 #include "components/Spirituality.hpp"
 #include <Alpha/Engine/FixedDialogue.hpp>
 #include <Alpha/Engine/GameList.hpp>
@@ -17,18 +17,11 @@ template <class T, unsigned N> using List = Alpha::Engine::GameList<T, N>;
 using Turn = std::pair<unsigned, int>;
 }
 
-enum class Visitor { Parishioner, Penitent, Impostor, Apparition };
-enum class Phase { Arriving, Listening, Result, Intrusion, Departing };
-
 struct Finding {
     unsigned id{};
     int kind{}, site{-1}, visits{};
     float amount{};
     bool factor{};
-    static constexpr const char* names[]{
-        "Pilgrim's candles",         "Cursed candles", "Blessed chalice", "Desecrated chalice",
-        "Mark of the three candles", "Inverted mark",  "Church bells",    "Whispers"};
-    const char* name() const { return names[kind]; }
 };
 
 struct Place {
@@ -36,8 +29,6 @@ struct Place {
     int kind{};
     bool wall{};
     unsigned object{~0u};
-    static constexpr const char* names[]{"By the confessional", "On a pew", "Behind a pillar", "On the wall"};
-    const char* name() const { return names[std::clamp(kind, 0, 3)]; }
 };
 
 struct Spirit {
@@ -84,23 +75,16 @@ class Service {
     }
     int random(int n) { return int((std::uint64_t(next()) * n) >> 32); }
     float chance() { return float(next() >> 8) / 16777216; }
-    Confessions::List<Visitor, 1024> queue_;
+    VisitorQueue queue_;
     int consecutive_{};
     void call(bool intrusion, float base) {
         if (!intrusion) {
-            if (position == int(queue_.size())) {
+            if (position == queue_.size()) {
                 ++round;
                 position = 0;
-                int demons = forecast(base);
-                queue_.resize(config.visitors);
-                std::fill(queue_.begin(), queue_.end(), Visitor::Parishioner);
-                int first = random(2);
-                for (int i = 0; i < demons; ++i)
-                    queue_[i] = (i + first) % 2 ? Visitor::Penitent : Visitor::Impostor;
-                for (int i = config.visitors - 1; i > 0; --i)
-                    std::swap(queue_[i], queue_[random(i + 1)]);
+                queue_.prepare(config.visitors, forecast(base), [this](int n) { return random(n); });
             }
-            visitor = queue_[position++];
+            visitor = queue_.at(position++);
         } else
             visitor = Visitor::Apparition;
         phase = Phase::Arriving;
@@ -133,7 +117,7 @@ class Service {
     float change{}, elapsed{};
     static constexpr float arrival = 1.8f, departure = .35f;
 
-    int roundSize() const { return int(queue_.size()); }
+    int roundSize() const { return queue_.size(); }
     void configure(const Components::Service& settings) {
         config = settings;
         config.visitors = std::clamp(config.visitors, 1, 1024);
@@ -145,10 +129,11 @@ class Service {
         call(false, faith.value);
         return true;
     }
-    int forecast(float base) const {
+    int forecast(float base) const { return forecastForSpirit(spirit.value(base)); }
+    int forecastForSpirit(float valueNow) const {
         int lo = std::clamp(config.minimum, 0, config.visitors);
         int hi = std::clamp(config.maximum, lo, config.visitors);
-        float value = hi + (lo - hi) * (spirit.value(base) * .01f);
+        float value = hi + (lo - hi) * (valueNow * .01f);
         int whole = int(value);
         float fraction = value - whole;
         return whole + (fraction > .5f || (fraction == .5f && (whole & 1)));
@@ -157,11 +142,10 @@ class Service {
         return visitor == Visitor::Penitent || visitor == Visitor::Apparition ||
                (visitor == Visitor::Impostor && (phase == Phase::Result || phase == Phase::Departing));
     }
-    const char* verdict() const {
-        if (visitor == Visitor::Impostor)
-            return succeeded ? "The impostor was banished." : "The demon deceived you.";
-        if (!succeeded) return "You drove away a penitent.";
-        return demon() ? "The demon repented." : "The sins were forgiven.";
+    Verdict verdict() const {
+        if (visitor == Visitor::Impostor) return succeeded ? Verdict::Banished : Verdict::Deceived;
+        if (!succeeded) return Verdict::DrivenAway;
+        return demon() ? Verdict::Repented : Verdict::Forgiven;
     }
     bool talking() const {
         return inside && !inspected && (phase == Phase::Listening || phase == Phase::Result);
@@ -198,17 +182,13 @@ class Service {
         auto action = story.advance(disguised);
         if (action.empty()) return;
         phase = Phase::Result;
-        succeeded = (action == "banish") == disguised;
-        consecutive_ = succeeded ? consecutive_ + 1 : 0;
+        const auto outcome = resolveChoice(action == "banish", disguised, faith.value, consecutive_, config);
+        succeeded = outcome.succeeded;
+        consecutive_ = outcome.streak;
         spirit.expire();
-        auto old = faith.value;
-        faith.value = std::clamp(old + (succeeded ? config.reward : -config.penalty), 0.f, 100.f);
-        change = faith.value - old;
-        blessed = consecutive_ >= std::max(1, config.streak);
-        if (blessed) {
-            consecutive_ = 0;
-            blessed = spirit.add({0, 6, -1, 4, 1.15f, true}) != 0;
-        }
+        change = outcome.faith - faith.value;
+        faith.value = outcome.faith;
+        blessed = outcome.blessed && spirit.add({0, 6, -1, 4, 1.15f, true}) != 0;
         leaveTrace();
     }
     void proceed() {

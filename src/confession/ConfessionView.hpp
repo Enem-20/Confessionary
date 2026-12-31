@@ -15,12 +15,37 @@ class ConfessionView {
     struct State {
         Phase phase;
         Visitor visitor;
-        int round, position, focus;
-        unsigned node, inspected, effects, nearby, history, lastEffect;
-        float base;
-        bool inside, ru, reachable, clean;
+        int round, position, focus, hover, roundSize;
+        unsigned node, inspected, effects, nearby, history;
+        bool inside, ru, reachable, clean, succeeded, blessed;
+        int x, y, width, height;
+        int spirit{}, forecast{}, kind{-1}, site{-1}, visits{};
+        float change{}, amount{};
+        bool factor{};
+        std::array<Confessions::Turn, 3> replies{};
         bool operator==(const State&) const = default;
     };
+
+    static const char* findingName(int kind) {
+        static constexpr const char* names[]{
+            "Pilgrim's candles", "Cursed candles", "Blessed chalice", "Desecrated chalice",
+            "Mark of the three candles", "Inverted mark", "Church bells", "Whispers"};
+        return names[std::clamp(kind, 0, 7)];
+    }
+    static const char* siteName(int kind) {
+        static constexpr const char* names[]{"By the confessional", "On a pew", "Behind a pillar", "On the wall"};
+        return names[std::clamp(kind, 0, 3)];
+    }
+    static const char* verdictText(Verdict verdict) {
+        switch (verdict) {
+        case Verdict::Banished: return "The impostor was banished.";
+        case Verdict::Deceived: return "The demon deceived you.";
+        case Verdict::DrivenAway: return "You drove away a penitent.";
+        case Verdict::Repented: return "The demon repented.";
+        case Verdict::Forgiven: return "The sins were forgiven.";
+        }
+        return "";
+    }
 
     Alpha::Engine::UI::PanelCanvas canvas_;
     Alpha::Engine::UI::PanelCache<State, 320> cache_;
@@ -91,12 +116,12 @@ class ConfessionView {
         if (result) {
             char trace[150]{};
             if (auto* f = g.spirit.find(g.leftBehind))
-                snprintf(trace, sizeof(trace), "%s  %s%d", tr(f->name()), f->amount > 0 ? "+" : "",
+                snprintf(trace, sizeof(trace), "%s  %s%d", tr(findingName(f->kind)), f->amount > 0 ? "+" : "",
                          int(f->amount));
             auto event = g.blessed     ? tr("The bells lift the spirit.")
                          : g.succeeded ? ""
                                        : tr("A shadow appeared at the altar.");
-            snprintf(line, sizeof(line), "%s%s%s%s%s", tr(g.verdict()), *trace ? "\n" : "", trace,
+            snprintf(line, sizeof(line), "%s%s%s%s%s", tr(verdictText(g.verdict())), *trace ? "\n" : "", trace,
                      *event ? "\n" : "", event);
         }
         caption("line", panel.sub(Nodes::line, n), result ? line : g.story.text(), 22);
@@ -133,13 +158,15 @@ class ConfessionView {
             caption(panel.choice(i), {r.x + gap, r.y, r.w - gap - px(small ? 4 : 12), r.h}, label, 18, active ? white : muted);
         }
     }
-    void hud(const Service& g, float base, bool reachable, unsigned nearby, bool clean) {
+    void hud(const Service& g, const State& state) {
+        const auto reachable = state.reachable, clean = state.clean;
+        const auto nearby = state.nearby;
         auto p = panel.place(Nodes::spirit), q = panel.place(Nodes::service),
              inspect = panel.inspect();
         box(p, Nodes::spirit);
         box(q, Nodes::service);
         char line[240];
-        int value = int(g.spirit.value(base) + .5f);
+        int value = state.spirit;
         caption("spiritTitle", panel.place(Nodes::spiritTitle), tr("Church spirit"), 17, white, 1, true);
         snprintf(line, sizeof(line), "%d / 100", value);
         caption("spiritValue", panel.place(Nodes::spiritValue), line, 17, gold, 4);
@@ -149,7 +176,7 @@ class ConfessionView {
         canvas_.box(bar, progress.track >> 8);
         bar.w = int(bar.w * std::clamp(progress.value, 0.f, 1.f) + .0001f);
         canvas_.box(bar, progress.fill >> 8);
-        snprintf(line, sizeof(line), ru_ ? "Демонов далее  %d" : "Demons next  %d", g.forecast(base));
+        snprintf(line, sizeof(line), ru_ ? "Демонов далее  %d" : "Demons next  %d", state.forecast);
         caption("forecast", panel.place(Nodes::forecast), line, 15, muted);
         snprintf(line, sizeof(line), ru_ ? "Служба %d   Исповедь %d/%d" : "Service %d   Confession %d/%d",
                  g.round, g.position, g.roundSize());
@@ -164,7 +191,7 @@ class ConfessionView {
             auto* effect = g.spirit.find(g.inspected);
             bool intrusion = g.phase == Phase::Intrusion;
             caption("noticeTitle", panel.place(Nodes::noticeTitle),
-                 tr(effect      ? effect->name()
+                 tr(effect      ? findingName(effect->kind)
                     : intrusion ? "Intrusion"
                                 : "Confessional"),
                  21, gold, 1, true);
@@ -176,7 +203,7 @@ class ConfessionView {
             };
             if (effect) {
                 auto* site = effect->site < 0 ? nullptr : &g.sites[effect->site];
-                snprintf(line, sizeof(line), "%s   %s%d%s    %s %d", tr(site ? site->name() : "Event"),
+                snprintf(line, sizeof(line), "%s   %s%d%s    %s %d", tr(site ? siteName(site->kind) : "Event"),
                          effect->amount < 0 ? "" : "+", effect->factor ? 15 : int(effect->amount),
                          effect->factor ? "%" : "", ru_ ? "Осталось" : "Remaining", effect->visits);
                 caption("details", panel.place(Nodes::details), line, 18);
@@ -230,23 +257,38 @@ class ConfessionView {
         if (!panel.widgets.visible()) return true;
         ru_ = g.story.secondLanguage();
         if (!canvas_.begin(frame, panel.layout.area)) return false;
-        State state{g.phase,         g.visitor,
-                    g.round,         g.position,
-                    panel.focus,     g.story.id(),
-                    g.inspected,     unsigned(g.spirit.effects.size()),
-                    nearby,          g.history.size(),
-                    g.spirit.serial, base,
-                    g.inside,        ru_,
-                    reachable,       clean};
+        const auto area = panel.layout.area;
+        State state{g.phase, g.visitor, g.round, g.position, panel.focus, panel.hover, g.roundSize(),
+                    g.story.id(), g.inspected, unsigned(g.spirit.effects.size()), nearby, unsigned(g.history.size()),
+                    g.inside, ru_, reachable, clean, g.succeeded, g.blessed, area.x, area.y, area.w, area.h};
+        const bool talking = g.talking();
+        if (!talking) {
+            const float spirit = g.spirit.value(base);
+            state.spirit = int(spirit + .5f);
+            state.forecast = g.forecastForSpirit(spirit);
+        }
+#if ALPHA_PS1
+        if (talking) {
+            state.change = g.change;
+            std::copy(g.history.begin(), g.history.end(), state.replies.begin());
+        }
+        if (const auto* effect = g.spirit.find(talking ? g.leftBehind : g.inspected)) {
+            state.kind = effect->kind;
+            state.amount = effect->amount;
+            state.visits = effect->visits;
+            state.factor = effect->factor;
+            if (effect->site >= 0) state.site = std::clamp(g.sites[effect->site].kind, 0, 3);
+        }
+#endif
         if (!cache_.draw(frame, state, [&] {
-                if (g.talking())
+                if (talking)
                     conversation(g);
                 else
-                    hud(g, base, reachable, nearby, clean);
+                    hud(g, state);
                 return canvas_.ok();
             }, !panel.widgets.observed()))
             return false;
-        if (!g.talking()) return true;
+        if (!talking) return true;
         auto image = portrait_;
         return image.w < 1 || image.h < 1 || portrait(image, g.demon() ? 0xff5745 : 0xffffff);
     }

@@ -1,5 +1,5 @@
 #include "MovementSystem.hpp"
-#include "components/Boundary.hpp"
+#include "movement/BoundaryShapes.hpp"
 #include "components/Movement.hpp"
 #include "components/Obstacle.hpp"
 #include "components/PlayerBody.hpp"
@@ -40,10 +40,6 @@ Status validateBody(const Object& obj, const Components::PlayerBody* body) {
         return fail("Invalid PlayerBody dimensions");
     return {};
 }
-
-constexpr Point boundary[]{
-#include "data/Boundary.inc"
-};
 }
 
 void MovementState::Actor::bind(Object& obj) {
@@ -71,8 +67,11 @@ Status MovementSystem::prepare(const Scenes::Pending& pending, Scenes::BodyBudge
             ++actors;
             ++budget.flat;
         }
-        if (obj->getComponent<Components::Boundary>())
-            budget.flat += std::size(boundary);
+        if (auto* marker = obj->getComponent<Components::Boundary>()) {
+            const auto shape = boundaryShape(*marker);
+            if (shape.empty()) return fail("Unknown boundary contour");
+            budget.flat += shape.size();
+        }
         if (obj->getComponent<Components::Obstacle>() && !obj->getComponent<Components::RigidBody2D>())
             ++budget.flat;
     }
@@ -111,9 +110,11 @@ Status MovementSystem::start(Runtime& runtime, Scenes& scenes, const ViewState& 
             if (auto status = attach(state, scenes, i, obj, geometry.origin); !status) return status;
         } else if (obj.getComponent<Components::PlayerBody>())
             return fail("PlayerBody requires Movement");
-        if (obj.getComponent<Components::Boundary>() &&
-            !geometry.boundary(scenes.physics.plane(), view.position(obj), boundary))
-            return fail("Cannot create boundary");
+        if (auto* marker = obj.getComponent<Components::Boundary>()) {
+            const auto shape = boundaryShape(*marker);
+            if (shape.empty() || !geometry.boundary(scenes.physics.plane(), view.position(obj), shape))
+                return fail("Cannot create boundary");
+        }
         return {};
     });
 }
