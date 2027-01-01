@@ -31,6 +31,8 @@ static void sound(auto& audio, Cue cue) {
 }
 
 constexpr unsigned marks = Font::first - 8;
+constexpr auto goodMark = MD::TileMaterial::fromIndex(marks, 3);
+constexpr auto badMark = MD::TileMaterial::fromIndex(marks + 4, 3);
 constexpr unsigned visitors = marks - 8*figure.frames;
 static_assert(scene.tileCount <= visitors);
 
@@ -57,7 +59,8 @@ consteval Guests guestTiles() {
     }
     return guests;
 }
-constexpr MD::TileActor guest{0,0,0,figure.anchorX,figure.anchorY,0x6000 | visitors,figure.frames};
+constexpr MD::TileActor guest{0,0,0,figure.anchorX,figure.anchorY,
+                              MD::TileMaterial::fromIndex(visitors, 3).attributes(),figure.frames};
 static void uploadMarks() {
     static constexpr auto guests = guestTiles();
     static constexpr MD::Word ramp[]{0x200,0x642,0x864,0xa86,0xca8,0xeca,0xeee};
@@ -138,7 +141,7 @@ struct Application {
         guest.draw(layer,x+scene.offsetX,y+scene.offsetY,frame,service.apparition());
         for (int i = 0; i < 2; ++i)
             guest.draw(layer, 102-18*i+scene.offsetX,158+scene.offsetY,2,false);
-        if (service.demon()) layer.sprite(x-8+scene.offsetX,y-31+scene.offsetY,0x6000 | (marks+4));
+        if (service.demon()) layer.sprite(x-8+scene.offsetX,y-31+scene.offsetY,badMark);
     }
 
     Status frame(Host& game, float dt) {
@@ -153,7 +156,7 @@ struct Application {
             auto& layer = game.draw();
             player.draw(layer);
             service.eachTrace([&](int x,int y,bool good) {
-                layer.sprite(x-8+scene.offsetX,y-8+scene.offsetY,0x6000 | (marks+(good ? 0 : 4)));
+                layer.sprite(x-8+scene.offsetX,y-8+scene.offsetY,good ? goodMark : badMark);
             });
             procession(layer);
         }

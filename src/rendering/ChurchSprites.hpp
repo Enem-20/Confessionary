@@ -12,7 +12,6 @@ class ChurchSprites {
     using Runtime = Alpha::Engine::Runtime;
     using Status = Alpha::Engine::Status;
     using Object = Alpha::Engine::GameObject;
-    using Material = Alpha::Engine::Material;
     using Rectangle = Alpha::Engine::Rectangle;
 
     using Batch = Alpha::Engine::SpriteBatch2D;
@@ -31,12 +30,11 @@ class ChurchSprites {
     }
     Status bind(const Scenes& scenes, Loader& loader, Object& obj, const Rectangle& shape,
                 unsigned i, MovementState::Actor* actor) {
-        using Alpha::Engine::fail;
         if (auto* art = obj.getComponent<Components::ChurchSprite>()) {
-            auto image = loader.load(batch_, obj.getComponent<Material>());
-            if (!image) return fail(image.error());
-            if (actor) return bindings_.add(i, *image);
-            return layout_.add(scenes, obj, shape, i, *art, *image);
+            Batch::Image image;
+            if (auto s = loader.load(batch_, Batch::material(&obj), image); !s) return s;
+            if (actor) return bindings_.add(i, image);
+            return layout_.add(scenes, obj, shape, i, *art, image);
         }
 
         return {};

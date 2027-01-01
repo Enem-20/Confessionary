@@ -24,7 +24,7 @@ class ChurchSpriteBindings {
     unsigned long long revision_{~0ull};
 
     static Status refresh(Batch& batch, Batch::Image& image, Object* obj) {
-        return batch.refresh(image, obj ? obj->getComponent<Alpha::Engine::Material>() : nullptr);
+        return batch.refresh(image, Batch::material(obj));
     }
 
   public:
