@@ -1,0 +1,1 @@
+{"android":{"arm64":true,"armv7":true,"luaJit":true,"minApi":21,"optimization":"AUTO","signing":"DEBUG","targetApi":36,"universal":true},"platforms":["linux","windows","android","ps1","megadrive"]}

@@ -1,5 +1,7 @@
 #pragma once
 
 namespace Gameplay::Components {
-struct Group {};
+struct Group {
+    static constexpr char editorGroup[] = "Scene";
+};
 }

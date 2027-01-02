@@ -1,5 +1,7 @@
 #pragma once
 
 namespace Gameplay::Components {
-struct Pounce {};
+struct Pounce {
+    static constexpr char editorGroup[] = "Sprites";
+};
 }

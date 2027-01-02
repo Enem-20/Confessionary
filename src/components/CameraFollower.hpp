@@ -2,6 +2,7 @@
 
 namespace Gameplay::Components {
 struct CameraFollower {
+    static constexpr char editorGroup[] = "View & Vision";
     static const CameraFollower defaults;
     enum class Mode : int { Instant = 0, Smooth = 1, DeadZone = 2 };
 

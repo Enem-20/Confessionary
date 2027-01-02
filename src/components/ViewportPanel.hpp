@@ -1,5 +1,7 @@
 #pragma once
 
 namespace Gameplay::Components {
-struct ViewportPanel {};
+struct ViewportPanel {
+    static constexpr char editorGroup[] = "Interaction";
+};
 }

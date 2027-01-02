@@ -2,6 +2,7 @@
 
 namespace Gameplay::Components {
 struct LightingStyle {
+    static constexpr char editorGroup[] = "Lighting";
     static const LightingStyle defaults;
     struct LightingAmbient {
         float red{defaults.ambient.red}, green{defaults.ambient.green}, blue{defaults.ambient.blue};

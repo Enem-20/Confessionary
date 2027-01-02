@@ -1,5 +1,7 @@
 #pragma once
 
 namespace Gameplay::Components {
-struct ShadowCaster {};
+struct ShadowCaster {
+    static constexpr char editorGroup[] = "Sprites";
+};
 }
